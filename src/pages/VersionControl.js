@@ -280,31 +280,47 @@ const StrategyGrid = styled.div`
   gap: var(--space-400);
 `;
 
-/** Matches the WhatsNew hello pc 1.2.0 entry (Nov 17, 2026). */
+/** Matches the WhatsNew hello pc 1.3.0 entry (Nov 25, 2026). */
 const CURRENT_RELEASE = {
-  version: '1.2.0',
-  date: 'November 17, 2026',
-  title: 'hello pc 1.2.0',
+  version: '1.3.0',
+  date: 'November 25, 2026',
+  title: 'hello pc 1.3.0',
   release: 'major',
   summary:
-    'Code library aligned with the Figma 1.2.0 library; React package @cake-admin/cakeand 4.3.0.',
+    'Code library aligned with the Figma 1.3.0 library; React package @cake-admin/cakeand 4.4.0.',
   body: [
-    'hello pc 1.2.0 brings the code library in line with the Figma 1.2.0 library, and the React package @cake-admin/cakeand 4.3.0 is now available.',
-    'It adds AI, Link, and Rating components, a destructive option and an inverse style for buttons, refreshed toasts and breadcrumbs, and the new Figma 1.2.0 color tokens. Nothing was removed, so existing projects can update in place.',
+    'hello pc 1.3.0 brings the code library in line with the Figma 1.3.0 library, and the React package @cake-admin/cakeand 4.4.0 is now available.',
+    'It adds Side Sheet, Empty State, Document Tile, a rebuilt Table with filters and a Data Card, new AI reply components, and more, along with the Figma 1.3.0 color tokens and Windows high-contrast fixes. Nothing was removed, so existing projects can update in place.',
   ],
   changes: [
-    { type: 'Added', text: 'AI query input, mode toggle, context menu, and file attachment components' },
-    { type: 'Added', text: 'Link and Rating components' },
-    { type: 'Added', text: 'Destructive intent and inverse tone for Button and IconButton' },
-    { type: 'Added', text: 'Control, inverse, AI, and link color tokens from Figma 1.2.0' },
-    { type: 'Added', text: 'Surface fallbacks for shells without Mica, rounded corners, or borders' },
-    { type: 'Changed', text: 'Toasts sit on the inverse surface with inverse buttons' },
-    { type: 'Changed', text: 'Breadcrumb crumbs are underlined links; the current page is plain text' },
-    { type: 'Changed', text: 'Button icons size to the button: 18px on XS/S, 24px on M/L' },
+    { type: 'Added', text: 'Side Sheet, Empty State, and Document Tile components' },
+    { type: 'Added', text: 'Table filters (Filter Menu, Filter Rule Builder, Filter Bar), grouped rows, and Data Card' },
+    { type: 'Added', text: 'AI Button, AI Sources, AI Feedback, and AI Message Response components' },
+    { type: 'Added', text: 'Section Header, Field and Field Group, Textarea, Star Rating, Thumbs Rating, Window Title Bar, and Avatar Group' },
+    { type: 'Added', text: 'Control hover and star rating color tokens from Figma 1.3.0' },
+    { type: 'Changed', text: 'Table uses native table semantics and shows a selection count in the action bar' },
+    { type: 'Changed', text: 'Primary tonal buttons use the tonal overlay tokens' },
+    { type: 'Fixed', text: 'Hover, disabled, and validation states stay readable in Windows high contrast' },
   ],
 };
 
 const PRIOR_RELEASES = [
+  {
+    version: '1.2.0',
+    date: 'November 17, 2026',
+    description:
+      'Code library aligned with the Figma 1.2.0 library; React package @cake-admin/cakeand 4.3.0.',
+    changes: [
+      { type: 'Added', text: 'AI query input, mode toggle, context menu, and file attachment components' },
+      { type: 'Added', text: 'Link and Rating components' },
+      { type: 'Added', text: 'Destructive intent and inverse tone for Button and IconButton' },
+      { type: 'Added', text: 'Control, inverse, AI, and link color tokens from Figma 1.2.0' },
+      { type: 'Added', text: 'Surface fallbacks for shells without Mica, rounded corners, or borders' },
+      { type: 'Changed', text: 'Toasts sit on the inverse surface with inverse buttons' },
+      { type: 'Changed', text: 'Breadcrumb crumbs are underlined links; the current page is plain text' },
+      { type: 'Changed', text: 'Button icons size to the button: 18px on XS/S, 24px on M/L' },
+    ],
+  },
   {
     version: '1.0.0',
     date: 'August 13, 2026',
