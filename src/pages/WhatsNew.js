@@ -218,6 +218,34 @@ const LegacyHeading = styled.h2`
 /** Posts at or after the AI guidelines announcement (and the 1.0.0 release). */
 const CURRENT_POSTS = [
   {
+    id: 'hellopc-1-3-0',
+    title: 'hello pc 1.3.0',
+    date: 'November 25, 2026',
+    release: 'major',
+    body: [
+      'hello pc 1.3.0 brings the code library in line with the Figma 1.3.0 library, and the React package @cake-admin/cakeand 4.4.0 is now available.',
+      'This release adds more than a dozen components, from side sheets, empty states, and document tiles to a rebuilt table with filters, plus new pieces for AI replies. Nothing was removed, so existing projects can update in place. Storybook is already updated; install 4.4.0 to get everything in your project.',
+    ],
+    changes: [
+      'New Side Sheet: a full-height panel that slides in from the right to view or edit a record without leaving the page',
+      'New Empty State: first-use, no-results, error, no-access, and success messages in two sizes',
+      'New Document Tile: files in tile or compact layouts, with upload states and multi-select',
+      'Table 1.3.0: native table semantics, grouped rows, a selection count in the action bar, and filters (Filter Menu, Filter Rule Builder, Filter Bar), plus a Data Card to frame tables, charts, and KPIs',
+      'New AI pieces: AI Button, AI Sources, AI Feedback, and AI Message Response for assistant replies',
+      'New Section Header, Field and Field Group, Textarea, Star Rating and Thumbs Rating, Window Title Bar, and Avatar Group',
+      'Color tokens updated to Figma 1.3.0, with control hover and star rating colors',
+      'Windows high contrast: hover, disabled, and validation states stay readable across inputs, menus, tabs, and buttons',
+    ],
+    links: [
+      { label: 'Browse components', to: '/components' },
+      { label: 'Open Storybook', href: STORYBOOK_PATH },
+      {
+        label: 'Get package 4.4.0',
+        href: 'https://github.com/cake-admin/cakev2/releases/tag/v4.4.0',
+      },
+    ],
+  },
+  {
     id: 'hellopc-1-2-0',
     title: 'hello pc 1.2.0',
     date: 'November 17, 2026',
