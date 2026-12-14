@@ -5767,6 +5767,126 @@
             "SHAPE_FILL"
           ]
         }
+      },
+      "thumbDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4627451002597809,
+            0.46666666865348816,
+            0.48627451062202454
+          ],
+          "alpha": 1,
+          "hex": "#76777C"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:24",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "cool neutral/50",
+            "targetVariableSetName": "hellopc hero"
+          }
+        }
+      },
+      "tick": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5568627715110779,
+            0.5607843399047852,
+            0.5803921818733215
+          ],
+          "alpha": 1,
+          "hex": "#8E8F94"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:26",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "cool neutral/60",
+            "targetVariableSetName": "hellopc hero"
+          }
+        }
+      },
+      "tickOnPrimary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4588235318660736,
+            0.5254902243614197,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#7586FF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:28",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "indigo/60",
+            "targetVariableSetName": "hellopc hero"
+          }
+        }
+      },
+      "tickDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.364705890417099,
+            0.3686274588108063,
+            0.38823530077934265
+          ],
+          "alpha": 1,
+          "hex": "#5D5E63"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:30",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "cool neutral/40",
+            "targetVariableSetName": "hellopc hero"
+          }
+        }
+      },
+      "tickOnDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6666666865348816,
+            0.6666666865348816,
+            0.686274528503418
+          ],
+          "alpha": 1,
+          "hex": "#AAAAAF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:32",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "cool neutral/70",
+            "targetVariableSetName": "hellopc hero"
+          }
+        }
       }
     },
     "ai": {

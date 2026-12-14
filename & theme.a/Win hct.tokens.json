@@ -5807,6 +5807,126 @@
             "targetVariableSetName": "win hct system"
           }
         }
+      },
+      "thumbDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6509803921568628,
+            0.6509803921568628,
+            0.6509803921568628
+          ],
+          "alpha": 1,
+          "hex": "#A6A6A6"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:24",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorGrayTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "tick": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:26",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorWindowColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "tickOnPrimary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:28",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorWindowColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "tickDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:30",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorWindowColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "tickOnDisabled": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21970:32",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorWindowColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
       }
     },
     "ai": {

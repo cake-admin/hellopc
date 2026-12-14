@@ -197,12 +197,9 @@ const Content = styled(RadixSelect.Content)`
   box-shadow: var(--elevation-3);
   overflow: hidden;
 
-  /* HCT elevation tokens collapse to the canvas color — add a real border. */
-  :root[data-theme='win hct'] &,
-  [data-theme='win hct'] & {
-    border: var(--border-width-100) solid var(--color-stroke-border);
-    box-shadow: none;
-  }
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
 `;
 
 const Viewport = styled(RadixSelect.Viewport)`

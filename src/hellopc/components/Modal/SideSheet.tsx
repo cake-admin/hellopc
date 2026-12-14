@@ -37,6 +37,9 @@ const Content = styled(Dialog.Content)<{ $size: SideSheetSize }>`
      corners round. */
   border-radius: var(--radius-300) 0 0 var(--radius-300);
   background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   /* Figma elevation/5 — the top of the scale, for surfaces with a scrim. */
   box-shadow: var(--elevation-5);
   font-family: var(--font-family);
@@ -112,7 +115,6 @@ const TabBar = styled.div<{ $density: SideSheetDensity }>`
   flex: none;
   padding: 0
     ${(p) => (p.$density === 'compact' ? 'var(--spacing-300)' : 'var(--spacing-500)')};
-  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
 `;
 
 const Body = styled.div<{ $density: SideSheetDensity }>`

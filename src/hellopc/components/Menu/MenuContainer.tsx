@@ -22,9 +22,9 @@ const Surface = styled.div`
   position: relative;
   overflow: hidden;
   background: var(--color-surface-container);
-  /* Figma win.htc.border: transparent in light/dark, white in win hct, where
-     forced colors strip the shadow — the edge keeps the menu visible. */
-  border: var(--border-width-100) solid var(--color-stroke-border-hidden);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   border-radius: var(--radius-300);
   box-shadow: var(--elevation-3);
 `;

@@ -92,16 +92,19 @@ export interface CalendarProps {
 
 type DayTone = 'empty' | 'outside' | 'inRange' | 'start' | 'end' | 'selected';
 
-/** 7×32px columns + 6×2px gaps + 8px body padding on each side = 252px. */
+/** 7×32px columns + 6×2px gaps + 8px body padding + 1px border on each side = 254px. */
 const Panel = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: calc((7 * var(--spacing-600)) + (6 * var(--spacing-025)) + (2 * var(--spacing-100)));
+  width: calc((7 * var(--spacing-600)) + (6 * var(--spacing-025)) + (2 * var(--spacing-100)) + (2 * var(--border-width-100)));
   max-width: 100%;
   overflow: hidden;
   border-radius: var(--radius-400);
   background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   box-shadow: var(--elevation-3);
   font-family: var(--font-family);
   color: var(--color-content-primary);

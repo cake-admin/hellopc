@@ -71,9 +71,13 @@ const Root = styled.div`
 `;
 
 const Card = styled.section`
+  box-sizing: border-box;
   overflow: hidden;
   border-radius: var(--radius-200);
   background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   box-shadow: var(--elevation-3);
   /*
    * Figma's "surfaces/container blur" effect has a 90-radius blur. CSS's

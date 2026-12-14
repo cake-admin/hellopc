@@ -163,6 +163,11 @@
   --color-control-selected-fill-hover: #152fc5;
   --color-control-selected-fill-press: #001a98;
   --color-control-selected-fill: #3049eb;
+  --color-control-thumb-disabled: #aaaaaf;
+  --color-control-tick-disabled: #aaaaaf;
+  --color-control-tick-on-disabled: #76777c;
+  --color-control-tick-on-primary: #7586ff;
+  --color-control-tick: #8e8f94;
   --color-control-track-primary: #f0efff;
   --color-control-track: #f1eff2;
   --color-data-series1-container: #cdd1ff;
@@ -567,6 +572,11 @@
   --color-control-selected-fill-hover: #98a4ff;
   --color-control-selected-fill-press: #7586ff;
   --color-control-selected-fill: #bcc3ff;
+  --color-control-thumb-disabled: #76777c;
+  --color-control-tick-disabled: #5d5e63;
+  --color-control-tick-on-disabled: #aaaaaf;
+  --color-control-tick-on-primary: #7586ff;
+  --color-control-tick: #8e8f94;
   --color-control-track-primary: rgba(117, 134, 255, 0.3);
   --color-control-track: #2f3033;
   --color-data-series1-container: #cdd1ff;
@@ -885,6 +895,11 @@
   --color-control-selected-fill-hover: var(--win-hct-highlight);
   --color-control-selected-fill-press: var(--win-hct-highlight);
   --color-control-selected-fill: var(--win-hct-highlight);
+  --color-control-thumb-disabled: var(--win-hct-gray-text);
+  --color-control-tick-disabled: var(--win-hct-window);
+  --color-control-tick-on-disabled: var(--win-hct-window);
+  --color-control-tick-on-primary: var(--win-hct-window);
+  --color-control-tick: var(--win-hct-window);
   --color-control-track-primary: var(--win-hct-window);
   --color-control-track: var(--win-hct-window);
   --color-data-series1-container: var(--win-hct-window);

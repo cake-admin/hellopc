@@ -142,7 +142,8 @@ part of v1.
 | header action | consumer Button, usually \`size="sm"\` (32px) | same |
 | close | IconButton \`size="sm"\` (32px, 24px icon) \`intent="secondary"\` \`variant="ghost"\` | same |
 | tabs | HorizontalTabs \`size="default"\` (48px), \`--spacing-500\` side inset | \`size="compact"\` (~36px), \`--spacing-300\` inset |
-| rules (under tabs, over footer) | \`--border-width-100\` \`--color-stroke-border\` | same |
+| rule over footer (no rule under the tabs) | \`--border-width-100\` \`--color-stroke-border\` | same |
+| sheet edge | \`--border-width-100\` \`--color-stroke-border-pop\` (grey in dark, WindowText in win hct) | same |
 | content padding | \`--spacing-500\` (24px) | \`--spacing-300\` (16px) |
 | footer | ModalFooter \`divider\`, \`--spacing-300\` / \`--spacing-500\` (16/24px), actions gap \`--spacing-100\` | ModalFooter \`density="compact"\` — \`--spacing-200\` / \`--spacing-300\` (12/16px) |
 

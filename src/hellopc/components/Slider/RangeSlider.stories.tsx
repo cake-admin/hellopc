@@ -50,8 +50,9 @@ Hover, keyboard focus, and dragging expose each thumb's current-value marker.
 | Part | Tokens |
 | --- | --- |
 | inactive track | \`--color-stroke-border\`; disabled \`--color-disabled-fill\` |
-| selected range + thumbs | \`--color-primary-fill\`; disabled \`--color-disabled-fill-inverse\` |
-| hover / focus / press state layer | \`--color-primary-overlay-hover\`, \`--color-primary-overlay-press\` |
+| selected range + thumbs | \`--color-primary-fill\`; disabled \`--color-control-thumb-disabled\` (solid; GrayText in win hct) |
+| hover / focus / press state layer | \`--color-primary-overlay-hover\`, \`--color-primary-overlay-press\`; thumb steps to \`--color-on-tint-primary-fill\` so it stays distinct from the halo (HighlightText on Highlight in win hct) |
+| ticks | \`--color-control-tick\`, \`--color-control-tick-on-primary\` on the active range; disabled \`--color-control-tick-disabled\`, \`--color-control-tick-on-disabled\` (all solid; Window cutouts in win hct) |
 | thumb elevation | \`--elevation-0\` |
 | markers | \`--color-primary-fill\`, \`--color-content-on-primary\`, \`--radius-1000\`, \`--spacing-050\`, \`--spacing-100\` |
 | endpoint labels | \`--font-family\`, \`--type-size-body\`, \`--color-content-primary\` |

@@ -76,7 +76,7 @@ const ActiveRange = styled(RadixSlider.Range)`
   background: var(--color-primary-fill);
 
   ${Control}[data-disabled] & {
-    background: var(--color-disabled-fill-inverse);
+    background: var(--color-control-thumb-disabled);
   }
 `;
 
@@ -94,7 +94,19 @@ const Tick = styled.span`
   width: var(--spacing-025);
   height: var(--spacing-025);
   border-radius: var(--radius-1000);
-  background: var(--color-surface-container);
+  background: var(--color-control-tick);
+
+  &[data-active] {
+    background: var(--color-control-tick-on-primary);
+  }
+
+  ${Control}[data-disabled] & {
+    background: var(--color-control-tick-disabled);
+  }
+
+  ${Control}[data-disabled] &[data-active] {
+    background: var(--color-control-tick-on-disabled);
+  }
 `;
 
 const Marker = styled.span`
@@ -143,6 +155,25 @@ const Thumb = styled(RadixSlider.Thumb)`
     pointer-events: none;
   }
 
+  /* The thumb steps to the on-tint color while its halo shows, so it stays
+     distinct from the halo (win hct: HighlightText thumb on a Highlight halo). */
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background: var(--color-on-tint-primary-fill);
+  }
+
+  /* Repaints the thumb above its halo (::before), so the halo reads as a
+     ring around the thumb rather than covering it. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    pointer-events: none;
+  }
+
   &:hover::before,
   &:focus-visible::before {
     background: var(--color-primary-overlay-hover);
@@ -163,7 +194,7 @@ const Thumb = styled(RadixSlider.Thumb)`
   }
 
   &[data-disabled] {
-    background: var(--color-disabled-fill-inverse);
+    background: var(--color-control-thumb-disabled);
     box-shadow: none;
     cursor: not-allowed;
   }
@@ -332,9 +363,13 @@ const SliderBase = React.forwardRef<HTMLSpanElement, SliderBaseProps>(
             <ActiveRange />
             {type === 'discrete' ? (
               <Ticks aria-hidden>
-                {Array.from({ length: marks }, (_, index) => (
-                  <Tick key={index} />
-                ))}
+                {Array.from({ length: marks }, (_, index) => {
+                  const position = min + ((max - min) * index) / (marks - 1);
+                  const low = range ? currentValue[0] : min;
+                  const high = range ? currentValue[1] : currentValue[0];
+                  const active = position >= low && position <= high;
+                  return <Tick key={index} data-active={active ? '' : undefined} />;
+                })}
               </Ticks>
             ) : null}
           </Track>

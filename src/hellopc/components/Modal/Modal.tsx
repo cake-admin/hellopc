@@ -43,6 +43,9 @@ const Content = styled(Dialog.Content)`
   transform: translate(-50%, -50%);
   border-radius: var(--radius-400);
   background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   /* Figma elevation/5 — the top of the scale, for surfaces with a scrim. */
   box-shadow: var(--elevation-5);
   animation: ${contentIn} 180ms ease;

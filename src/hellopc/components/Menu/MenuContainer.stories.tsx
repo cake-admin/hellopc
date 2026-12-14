@@ -56,7 +56,7 @@ are actual menu items.
 | surface | \`--color-surface-container\` |
 | corner | \`--radius-300\` |
 | shadow | \`--elevation-3\` (Figma \`elevation/3\`) |
-| edge | \`--border-width-100\` \`--color-stroke-border-hidden\` — transparent in light/dark, white in win hct |
+| edge | \`--border-width-100\` \`--color-stroke-border-pop\` — blends into the light surface, grey edge in dark, WindowText in win hct |
 | content slot | \`--spacing-100\` (padding), \`--spacing-050\` (row gap) |
 | scrollbar track inset | \`--spacing-050\` |
 | scrollbar thumb | \`--color-stroke-border-high\`, \`--radius-050\` |
