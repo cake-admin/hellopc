@@ -47,14 +47,17 @@ content; do not nest another button inside it.
 <SimpleTooltip trigger={<InfoIcon />} triggerAriaLabel="About storage">Stored locally</SimpleTooltip>
 <SimpleTooltip trigger="Long label" maxWidth={200}>A longer explanation that wraps.</SimpleTooltip>
 <SimpleTooltip trigger="Delayed" delayDuration={500}>Opens after half a second</SimpleTooltip>
+<SimpleTooltip trigger="Pointing" side="bottom" align="start" arrow>Arrow on the top-start edge</SimpleTooltip>
 \`\`\`
 
 ## Design tokens used
 
 | Part | Tokens |
 | --- | --- |
-| inverse surface | \`--color-surface-inverse-container\` |
-| text | \`--color-content-inverse\`, \`--font-family\`, \`--type-size-caption\`, \`--font-weight-regular\` |
+| inverse surface | \`--color-inverse-surface-container-blur\`, 45px backdrop blur |
+| edge | 1px \`--color-inverse-stroke-border-hidden\` (transparent in light/dark, WindowText in win hct) |
+| text | \`--color-inverse-content-primary\`, \`--font-family\`, \`--type-size-caption\`, \`--font-weight-regular\` |
+| arrow (\`arrow\`) | 14 × 6px soft triangle with a rounded tip, \`--color-inverse-surface-container-blur\` |
 | padding / shape | \`--spacing-100\` vertical, \`--spacing-200\` horizontal, \`--radius-200\` |
 | elevation | \`--elevation-2\` (Figma \`elevation/2\`) |
 | trigger focus ring | \`--border-width-200\`, \`--color-primary-fill\`, \`--spacing-025\` offset |
@@ -114,6 +117,7 @@ content; do not nest another button inside it.
     },
     sideOffset: { control: 'number', table: { category: 'Appearance' } },
     maxWidth: { control: 'text', table: { category: 'Appearance' } },
+    arrow: { control: 'boolean', table: { category: 'Appearance' } },
     onOpenChange: { action: 'openChange', table: { category: 'Events' } },
   },
 } satisfies Meta<typeof SimpleTooltip>;
@@ -161,6 +165,38 @@ export const Placements: Story = {
           {side} tooltip
         </SimpleTooltip>
       ))}
+    </div>
+  ),
+};
+
+export const ArrowPlacements: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'Figma 1.4.0 arrow placements: `arrow` adds a soft arrow on the edge facing the trigger, and ' +
+          '`side` × `align` give the 12 placements (top/bottom/left/right × start/center/end). ' +
+          'Without `arrow` the tooltip matches Figma `arrow=none`.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 200px)', gap: 96, padding: 96 }}>
+      {(['top', 'bottom', 'left', 'right'] as const).flatMap((side) =>
+        (['start', 'center', 'end'] as const).map((align) => (
+          <SimpleTooltip
+            key={`${side}-${align}`}
+            trigger={<TriggerLabel>{`${side} ${align}`}</TriggerLabel>}
+            side={side}
+            align={align}
+            arrow
+            defaultOpen
+          >
+            Tooltip text
+          </SimpleTooltip>
+        )),
+      )}
     </div>
   ),
 };

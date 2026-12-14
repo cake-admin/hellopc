@@ -2,6 +2,8 @@ import React from 'react';
 import { Tooltip as RadixTooltip } from 'radix-ui';
 import styled from 'styled-components';
 
+import { ARROW_HEIGHT, ARROW_WIDTH, SoftArrowSvg } from './SoftArrow';
+
 const Trigger = styled(RadixTooltip.Trigger)`
   all: unset;
   display: inline-flex;
@@ -20,8 +22,14 @@ const Content = styled(RadixTooltip.Content)`
   box-sizing: border-box;
   padding: var(--spacing-100) var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surface-inverse-container);
-  color: var(--color-content-inverse);
+  /* Figma 1.4.0 hellopc.simple.tooltip: the color/inverse/* set, like toasts.
+     The 1px inverse/stroke/borderHidden edge is transparent in light/dark and
+     WindowText in win hct, where shadows don't render. */
+  border: var(--border-width-100) solid var(--color-inverse-stroke-border-hidden);
+  background: var(--color-inverse-surface-container-blur);
+  backdrop-filter: blur(45px);
+  -webkit-backdrop-filter: blur(45px);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
@@ -88,6 +96,14 @@ export interface SimpleTooltipProps {
   sideOffset?: number;
   /** Maximum tooltip width (number = px). @default 280 */
   maxWidth?: number | string;
+  /**
+   * Shows the soft arrow pointing at the trigger (Figma 1.4.0 `arrow`
+   * placements). It sits on the edge facing the trigger, so `side="top"` puts
+   * it on the bottom edge; `align` moves it to the start or end. Off by default
+   * (Figma `arrow=none`).
+   * @default false
+   */
+  arrow?: boolean;
 }
 
 /**
@@ -111,6 +127,7 @@ export const SimpleTooltip = React.forwardRef<HTMLDivElement, SimpleTooltipProps
       align = 'center',
       sideOffset = 8,
       maxWidth = 280,
+      arrow = false,
     },
     ref,
   ) => (
@@ -134,9 +151,16 @@ export const SimpleTooltip = React.forwardRef<HTMLDivElement, SimpleTooltipProps
             side={side}
             align={align}
             sideOffset={sideOffset}
+            /* Keeps the arrow 9px from the corner at start/end, like Figma. */
+            arrowPadding={9}
             style={{ maxWidth }}
           >
             {children}
+            {arrow ? (
+              <RadixTooltip.Arrow asChild width={ARROW_WIDTH} height={ARROW_HEIGHT}>
+                <SoftArrowSvg surface="var(--color-inverse-surface-container-blur)" />
+              </RadixTooltip.Arrow>
+            ) : null}
           </Content>
         </RadixTooltip.Portal>
       </RadixTooltip.Root>

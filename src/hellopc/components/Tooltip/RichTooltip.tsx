@@ -3,6 +3,7 @@ import { Popover as RadixPopover } from 'radix-ui';
 import { X } from 'lucide-react';
 import styled from 'styled-components';
 
+import { SoftArrowSvg } from './SoftArrow';
 import { Button } from '../Button/Button';
 import { IconButton } from '../Button/IconButton';
 
@@ -27,9 +28,13 @@ const Content = styled(RadixPopover.Content)`
   gap: var(--spacing-300);
   padding: var(--spacing-500);
   border-radius: var(--radius-400);
-  background: var(--color-surface-container-blur-high);
-  color: var(--color-content-primary);
+  /* Figma 1.4.0 hellopc.rich.tooltip: the color/inverse/* set (blurred inverse
+     surface, inverse text and buttons) with the win hct edge. */
+  border: var(--border-width-100) solid var(--color-inverse-stroke-border-hidden);
+  background: var(--color-inverse-surface-container-blur);
+  color: var(--color-inverse-content-primary);
   backdrop-filter: blur(45px);
+  -webkit-backdrop-filter: blur(45px);
 
   /* Figma node 128:8611 — deliberately stronger than Simple Tooltip's
      elevation/2; the exported values are exactly elevation/5. */
@@ -73,7 +78,7 @@ const Title = styled.h2`
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--color-content-primary);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-medium);
@@ -82,7 +87,7 @@ const Title = styled.h2`
 
 const Body = styled.div`
   width: 100%;
-  color: var(--color-content-primary);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -106,10 +111,14 @@ const Footer = styled.div`
   padding-top: var(--spacing-100);
 `;
 
-const Stepper = styled.span`
+/** Leading footer slot (Figma "slot checkbox"), e.g. a "Don't show again"
+ *  checkbox. Takes the remaining width so the actions stay right-aligned. */
+const FooterStart = styled.span`
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
-  color: var(--color-content-primary);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -145,10 +154,25 @@ export interface RichTooltipProps {
   showClose?: boolean;
   /** Shows the step/action footer. @default true */
   showFooter?: boolean;
-  /** Shows the leading progress text in the footer. @default true */
+  /**
+   * Leading footer content (Figma "slot checkbox"), such as a "Don't show
+   * again" checkbox. Empty by default.
+   */
+  footerStart?: React.ReactNode;
+  /**
+   * @deprecated hello pc 1.4.0 removed the rich tooltip stepper; this is
+   * ignored. Use `footerStart`, or Coach Mark for step-by-step onboarding.
+   */
   showStepper?: boolean;
-  /** Footer progress text. @default 'Step 1 of 4' */
+  /** @deprecated Ignored since hello pc 1.4.0 — see `showStepper`. */
   stepperText?: React.ReactNode;
+  /**
+   * Shows the soft arrow pointing at the trigger (Figma 1.4.0 `arrow`
+   * placements). It sits on the edge facing the trigger; `align` moves it to
+   * the start or end. Off by default (Figma `arrow=none`).
+   * @default false
+   */
+  arrow?: boolean;
   /** Replaces the default secondary and primary Buttons. */
   actions?: React.ReactNode;
   /** Secondary Button label. @default 'Secondary' */
@@ -195,8 +219,8 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
       showTitle = true,
       showClose = true,
       showFooter = true,
-      showStepper = true,
-      stepperText = 'Step 1 of 4',
+      footerStart,
+      arrow = false,
       actions,
       secondaryActionLabel = 'Secondary',
       primaryActionLabel = 'Primary',
@@ -225,10 +249,10 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
 
     const defaultActions = (
       <>
-        <Button size="md" intent="secondary" variant="ghost" onClick={onSecondaryAction}>
+        <Button size="md" intent="secondary" variant="ghost" tone="inverse" onClick={onSecondaryAction}>
           {secondaryActionLabel}
         </Button>
-        <Button size="md" onClick={onPrimaryAction}>
+        <Button size="md" tone="inverse" onClick={onPrimaryAction}>
           {primaryActionLabel}
         </Button>
       </>
@@ -245,6 +269,7 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
             side={side}
             align={align}
             sideOffset={sideOffset}
+            arrowPadding={20}
             aria-labelledby={showHeader && showTitle ? titleId : undefined}
             aria-describedby={bodyId}
             style={{ width, maxWidth: 'calc(100vw - var(--spacing-500) * 2)' }}
@@ -258,6 +283,7 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
                       size="sm"
                       intent="secondary"
                       variant="ghost"
+                      tone="inverse"
                       label="Close tooltip"
                       icon={<X />}
                       onClick={() => {
@@ -270,9 +296,14 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
               ) : null}
               <Body id={bodyId}>{children}</Body>
             </Main>
+            {arrow ? (
+              <RadixPopover.Arrow asChild width={22} height={9}>
+                <SoftArrowSvg surface="var(--color-inverse-surface-container-blur)" />
+              </RadixPopover.Arrow>
+            ) : null}
             {showFooter ? (
               <Footer>
-                {showStepper ? <Stepper>{stepperText}</Stepper> : <Stepper aria-hidden />}
+                <FooterStart>{footerStart}</FooterStart>
                 <Actions>{actions ?? defaultActions}</Actions>
               </Footer>
             ) : null}
