@@ -229,7 +229,7 @@ const DayButton = styled.button<{ $tone: DayTone }>`
             background: var(--color-secondary-overlay);
             /* Equal to text-icon-primary in light and dark; dark on the solid
                highlight win hct paints for the overlay. */
-            color: var(--color-content-on-surface);
+            color: var(--color-on-tint-on-surface);
           `
         : p.$tone === 'outside'
           ? css`

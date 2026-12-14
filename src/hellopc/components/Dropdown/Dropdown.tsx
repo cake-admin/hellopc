@@ -236,7 +236,7 @@ const Item = styled(RadixSelect.Item)`
   /* Highlighted (pointer/keyboard) — Figma menu-item hover. */
   &[data-highlighted] {
     background: var(--color-tonal-secondary-overlay-hover);
-    color: var(--color-content-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
   /* Press — Figma menu-item press. */
@@ -246,30 +246,10 @@ const Item = styled(RadixSelect.Item)`
 
   /* Current selection — no Figma checkmark; the value carries emphasis. */
   &[data-state='checked'] {
-    color: var(--color-content-on-tonal-secondary);
     font-weight: var(--font-weight-medium);
   }
-
-  /*
-   * win hct maps on-tonal-secondary → #202020 (text-on-white-overlay) while the
-   * menu surface stays #202020, so a checked item with no fill becomes invisible.
-   * Keep primary text at rest; highlighted still gets the solid white overlay.
-   */
-  :root[data-theme='win hct'] &[data-state='checked']:not([data-highlighted]),
-  [data-theme='win hct'] &[data-state='checked']:not([data-highlighted]) {
+  &[data-state='checked']:not([data-highlighted]) {
     color: var(--color-content-primary);
-  }
-
-  :root[data-theme='win hct'] &[data-highlighted],
-  [data-theme='win hct'] &[data-highlighted] {
-    background: var(--color-surface-inverse-container);
-    color: var(--color-content-inverse);
-  }
-
-  :root[data-theme='win hct'] &:active:not([data-disabled]),
-  [data-theme='win hct'] &:active:not([data-disabled]) {
-    background: var(--color-primary-fill);
-    color: var(--color-content-on-primary);
   }
 
   &[data-disabled] {

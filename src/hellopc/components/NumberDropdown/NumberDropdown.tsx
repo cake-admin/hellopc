@@ -237,7 +237,7 @@ const Item = styled(RadixSelect.Item)`
      added for consistency with Dropdown's item interaction feedback. */
   &[data-highlighted] {
     background: var(--color-tonal-secondary-overlay-hover);
-    color: var(--color-content-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
   /* Current selection — a persistent primary-tonal wash, per the Figma menu

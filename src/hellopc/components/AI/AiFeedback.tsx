@@ -55,9 +55,11 @@ const Thumb = styled(RadixToggleGroup.Item)`
 
   &:hover {
     background: var(--color-secondary-overlay);
+    color: var(--color-on-tint-secondary-fill);
   }
   &:active {
     background: var(--color-secondary-overlay-hover);
+    color: var(--color-on-tint-secondary-fill);
   }
   &[data-state='on'] {
     background: var(--color-tonal-secondary-overlay);

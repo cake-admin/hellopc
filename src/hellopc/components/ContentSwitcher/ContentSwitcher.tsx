@@ -35,85 +35,51 @@ const Track = styled(RadixToggleGroup.Root)<{
   align-items: center;
   gap: var(--spacing-025);
   border-radius: var(--radius-1000);
+  /* Figma hellopc.content.switcher: control/track(Primary) fill with a 1px
+     inside stroke/borderHidden (transparent in light/dark, visible in win
+     hct, so the track edge shows on Window). */
   background: ${(p) =>
-    p.$intent === 'primary'
-      ? 'var(--color-primary-overlay)'
-      : 'var(--color-secondary-overlay)'};
+    p.$intent === 'primary' ? 'var(--color-control-track-primary)' : 'var(--color-control-track)'};
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-stroke-border-hidden);
   /* Figma insets the medium track by 2px; the small track sits flush. */
   padding: ${(p) => (p.$size === 'md' ? 'var(--spacing-025)' : '0')};
+`;
 
-  /*
-   * Dark + Windows HCT: overlay washes collapse or sit too close to the canvas,
-   * so the track edge disappears. Keep a real stroke from existing tokens.
-   * HCT also maps primary/secondary overlays to solid white — swap the track to
-   * the container surface so ghost labels (often white) stay readable.
-   */
-  :root[data-theme='dark.a'] &,
-  [data-theme='dark.a'] & {
-    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-stroke-border);
+/** Segment colors bound to Figma hellopc.content.switcher. Selected primary
+ *  uses control/selectedFill + control/onSelected; selected secondary keeps the
+ *  secondary fill button tokens. Unselected labels rest on content/accentPrimary
+ *  (primary) or content/primary / accentSecondary (secondary); hover and press
+ *  keep the ghost button ladder (Highlight + HighlightText in win hct).
+ *  `&&` lifts specificity above the Button/IconButton variant styles. */
+const segmentColors = (intent: ContentSwitcherIntent, iconOnly: boolean) => css`
+  &&[data-state='on']:not(:disabled) {
+    ${intent === 'primary'
+      ? css`
+          background: var(--color-control-selected-fill);
+          color: var(--color-control-on-selected);
+          box-shadow: ${SELECTED_SHADOW}, inset 0 0 0 var(--border-width-100) var(--color-button-primary-border);
+        `
+      : css`
+          background: var(--color-button-secondary-fill);
+          color: var(--color-button-on-secondary-fill);
+          box-shadow: ${SELECTED_SHADOW}, inset 0 0 0 var(--border-width-100) var(--color-button-secondary-border);
+        `}
   }
-
-  :root[data-theme='win hct'] &,
-  [data-theme='win hct'] & {
-    background: var(--color-surface-container);
-    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-stroke-border);
+  &&[data-state='off']:not(:disabled):not(:hover):not(:active) {
+    color: ${intent === 'primary'
+      ? 'var(--color-content-accent-primary)'
+      : iconOnly
+        ? 'var(--color-content-accent-secondary)'
+        : 'var(--color-content-primary)'};
   }
 `;
 
-/**
- * Shared dark / HCT segment treatments (Dropdown-style inverse hover + primary
- * edge). Button fill/ghost tokens alone lose contrast when overlays flatten.
- */
-const segmentContrastFixes = css`
-  /*
-   * Unselected hover: inverse surface + inverse ink + primary border so the
-   * wash is never light-on-light (dark) or white-on-white (HCT).
-   */
-  :root[data-theme='dark.a'] &:not([data-state='on']):hover:not(:disabled),
-  [data-theme='dark.a'] &:not([data-state='on']):hover:not(:disabled),
-  :root[data-theme='win hct'] &:not([data-state='on']):hover:not(:disabled),
-  [data-theme='win hct'] &:not([data-state='on']):hover:not(:disabled) {
-    background: var(--color-surface-inverse-container);
-    color: var(--color-content-inverse);
-    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
-  }
-
-  /*
-   * Selected: elevation-0 collapses under HCT; keep fill tokens from Button but
-   * add a primary edge. Dark keeps the same edge so the pill reads against the
-   * track when shadows are soft.
-   */
-  :root[data-theme='dark.a'] &[data-state='on'],
-  [data-theme='dark.a'] &[data-state='on'],
-  :root[data-theme='win hct'] &[data-state='on'],
-  [data-theme='win hct'] &[data-state='on'] {
-    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
-  }
-
-  :root[data-theme='dark.a'] &[data-state='on']:hover:not(:disabled),
-  [data-theme='dark.a'] &[data-state='on']:hover:not(:disabled),
-  :root[data-theme='win hct'] &[data-state='on']:hover:not(:disabled),
-  [data-theme='win hct'] &[data-state='on']:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
-  }
+const SegmentButton = styled(Button)<{ $intent: ContentSwitcherIntent }>`
+  ${(p) => segmentColors(p.$intent, false)}
 `;
 
-/** Radix puts `data-state="on"` on the selected item; that's the only hook the
- *  segments need on top of the Button/IconButton variants. */
-const SegmentButton = styled(Button)`
-  &[data-state='on'] {
-    box-shadow: ${SELECTED_SHADOW};
-  }
-
-  ${segmentContrastFixes}
-`;
-
-const SegmentIconButton = styled(IconButton)`
-  &[data-state='on'] {
-    box-shadow: ${SELECTED_SHADOW};
-  }
-
-  ${segmentContrastFixes}
+const SegmentIconButton = styled(IconButton)<{ $intent: ContentSwitcherIntent }>`
+  ${(p) => segmentColors(p.$intent, true)}
 `;
 
 export interface ContentSwitcherOption {
@@ -198,6 +164,7 @@ export const ContentSwitcher = React.forwardRef<HTMLDivElement, ContentSwitcherP
             <RadixToggleGroup.Item key={option.value} value={option.value} asChild>
               {iconOnly ? (
                 <SegmentIconButton
+                  $intent={intent}
                   label={option.label}
                   icon={option.icon}
                   size={size}
@@ -207,6 +174,7 @@ export const ContentSwitcher = React.forwardRef<HTMLDivElement, ContentSwitcherP
                 />
               ) : (
                 <SegmentButton
+                  $intent={intent}
                   size={size}
                   intent={intent}
                   variant={variant}

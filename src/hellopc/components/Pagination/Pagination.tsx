@@ -85,11 +85,11 @@ const PageButton = styled.button<{ $current: boolean }>`
 
   &:hover:not(:disabled) {
     background: var(--color-secondary-overlay-hover);
-    color: var(--color-content-on-surface);
+    color: var(--color-on-tint-on-surface);
   }
   &:active:not(:disabled) {
     background: var(--color-tonal-secondary-overlay-press);
-    color: var(--color-content-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
   &:disabled {
     cursor: not-allowed;

@@ -183,6 +183,7 @@ const RemoveButton = styled.button<{ $size: ChipSize }>`
 
   &:hover:not(:disabled) {
     background: var(--color-secondary-overlay);
+    color: var(--color-on-tint-primary);
   }
   &:disabled {
     cursor: not-allowed;

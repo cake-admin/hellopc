@@ -73,13 +73,13 @@ const Row = styled.div<{ $variant: MenuItemVariant; $selected: boolean; $disable
     !p.$disabled &&
     !p.$selected &&
     css`
-      /* The unselected hover/press overlay is solid white in win hct, so the
-         label moves to its on-overlay pair (equal to secondary in light and
-         dark). */
+      /* Hover/press tints are the Highlight fill in win hct, so the label moves
+     to its onTint pair (HighlightText there; same value as before in light
+     and dark). */
       &:hover > button,
       &:has(> button[data-highlighted]) > button,
       &:active > button {
-        color: var(--color-content-on-tonal-secondary);
+        color: var(--color-on-tint-on-tonal-secondary);
       }
     `}
 `;

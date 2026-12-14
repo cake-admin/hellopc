@@ -58,24 +58,28 @@ const Trigger = styled(RadixTabs.Trigger)`
   &:active:not(:disabled) {
     background: var(--color-tonal-secondary-overlay-press);
   }
-  /* win hct paints the hover/press overlay solid white, so the unselected
-     label switches to its on-overlay pair (same value as text-icon-primary
-     in light and dark). */
+  /* Hover/press tints are the Highlight fill in win hct, so the label moves
+     to its onTint pair (HighlightText there; same value as before in light
+     and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-content-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
-  /* Selected: the on-tonal bold label carries it — no fill at rest. */
+  /* Selected: the bold content/selected label carries it — no fill at rest
+     (Highlight text on Window in win hct). On the hover/press tonal fill the
+     label moves to on-tonal (HighlightText). */
   &[data-state='active'] {
-    color: var(--color-content-on-tonal);
+    color: var(--color-content-selected);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
     background: var(--color-tonal-overlay-hover);
+    color: var(--color-content-on-tonal);
   }
   &[data-state='active']:active:not(:disabled) {
     background: var(--color-tonal-overlay-press);
+    color: var(--color-content-on-tonal);
   }
 
   /* Figma gives the sub-item a solid disabled fill where the parent row stays

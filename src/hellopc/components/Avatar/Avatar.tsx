@@ -34,7 +34,7 @@ export type AvatarColor = 'primary' | 'teal' | 'amber' | 'violet';
  *  primary keeps primary-on-surface for the initials so they stay dark on the
  *  solid highlight win hct paints for the overlay. */
 const COLOR: Record<AvatarColor, { bg: string; fg: string }> = {
-  primary: { bg: 'var(--color-primary-overlay)', fg: 'var(--color-content-accent-primary)' },
+  primary: { bg: 'var(--color-primary-overlay)', fg: 'var(--color-on-tint-primary-fill)' },
   teal: { bg: 'var(--color-accent-teal-light)', fg: 'var(--color-accent-on-teal-light)' },
   amber: { bg: 'var(--color-accent-amber-light)', fg: 'var(--color-accent-on-amber-light)' },
   violet: { bg: 'var(--color-accent-violet-light)', fg: 'var(--color-accent-on-violet-light)' },
@@ -137,7 +137,8 @@ const Badge = styled.span`
   height: ${BADGE_SIZE}px;
   border-radius: var(--radius-1000);
   background: var(--color-success-fill);
-  box-shadow: 0 0 0 var(--border-width-100) var(--color-surface-container);
+  /* Figma stroke/cutout ring (Window in win hct) separates the dot from the photo. */
+  box-shadow: 0 0 0 var(--border-width-200) var(--color-stroke-cutout);
 `;
 
 /** Visually hidden but announced — the presence dot must not be color-only. */

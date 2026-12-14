@@ -54,12 +54,12 @@ const Trigger = styled(RadixTabs.Trigger)`
   &:active:not(:disabled) {
     background: var(--color-tonal-secondary-overlay-press);
   }
-  /* win hct paints the hover/press overlay solid white, so the unselected
-     label switches to its on-overlay pair (same value as text-icon-primary
-     in light and dark). */
+  /* Hover/press tints are the Highlight fill in win hct, so the label moves
+     to its onTint pair (HighlightText there; same value as before in light
+     and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-content-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
   /* Selected: bold label; on-tonal when a tonal fill appears (HCT-safe). */

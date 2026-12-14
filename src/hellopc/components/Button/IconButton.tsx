@@ -204,13 +204,13 @@ const inverseStyles = (intent: IconButtonIntent, variant: IconButtonVariant) =>
         &:hover:not(:disabled),
         &:focus-visible:not(:hover):not(:active) {
           background: var(--color-inverse-secondary-overlay);
-          /* Restate the glyph so the default secondary-ghost hover color does
-             not reach the inverse tone. */
-          color: var(--color-inverse-content-primary);
+          /* onTint pair of the inverse glyph: HighlightText on the Highlight
+             hover fill in win hct, same value as the glyph in light/dark. */
+          color: var(--color-on-tint-inverse-primary);
         }
         &:active:not(:disabled) {
           background: var(--color-inverse-secondary-overlay-hover);
-          color: var(--color-inverse-content-primary);
+          color: var(--color-on-tint-inverse-primary);
         }
         &:disabled {
           background: transparent;

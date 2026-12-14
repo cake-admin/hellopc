@@ -131,13 +131,20 @@ const Preview = styled.img`
   object-fit: cover;
 `;
 
-const Message = styled.p<{ $disabled: boolean }>`
+const Message = styled.p<{ $disabled: boolean; $tinted?: boolean }>`
   margin: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-helper);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
-  color: ${(p) => (p.$disabled ? 'var(--color-disabled-fill-inverse)' : 'var(--color-content-secondary)')};
+  /* On the hover/drag/loading tonal fill (Highlight in win hct) the prompt
+     moves to its onTint pair (HighlightText there; same value in light/dark). */
+  color: ${(p) =>
+    p.$disabled
+      ? 'var(--color-disabled-fill-inverse)'
+      : p.$tinted
+        ? 'var(--color-on-tint-secondary)'
+        : 'var(--color-content-secondary)'};
 `;
 
 const Spinner = styled(LoaderCircle)`
@@ -178,7 +185,7 @@ const RemoveButton = styled.button`
     background: var(--color-primary-overlay);
     /* Equal to primary in light and dark; dark on the solid highlight win hct
        paints for the overlay. */
-    color: var(--color-content-accent-primary);
+    color: var(--color-on-tint-accent-primary);
   }
 
   &:focus {
@@ -419,7 +426,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
               {isUploaded && previewUrl ? <Preview src={previewUrl} alt="" /> : <Image aria-hidden />}
             </MediaPanel>
           )}
-          <Message $disabled={disabled}>{prompt}</Message>
+          <Message $disabled={disabled} $tinted={!disabled && (hovered || dragging || isLoading)}>{prompt}</Message>
           {isUploaded ? (
             <ActionRow>
               <Button

@@ -76,7 +76,7 @@ const Root = styled.tr<{
           background: var(--color-tonal-fill-lightest);
           /* Text on the tonal highlight: equal to text-icon-primary in light and
              dark, and dark on the solid highlight win hct paints here. */
-          color: var(--color-content-on-surface);
+          color: var(--color-on-tint-on-surface);
         `
       : ''}
 

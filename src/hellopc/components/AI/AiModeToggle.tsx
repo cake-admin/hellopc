@@ -65,11 +65,11 @@ const Root = styled(RadixToggle.Root)<{ $segment: AiSegment }>`
   /* Off — matches IconButton ghost · secondary */
   &[data-state='off']:hover:not(:disabled) {
     background: var(--color-secondary-overlay);
-    color: var(--color-content-accent-secondary);
+    color: var(--color-on-tint-accent-secondary);
   }
   &[data-state='off']:active:not(:disabled) {
     background: var(--color-secondary-overlay-hover);
-    color: var(--color-content-accent-secondary);
+    color: var(--color-on-tint-accent-secondary);
   }
 
   /* On — segment surface gradient + filled glyph in the segment accent */
