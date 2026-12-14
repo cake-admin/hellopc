@@ -49,6 +49,7 @@ export * from './components/HorizontalTabs';
 export * from './components/Link';
 export * from './components/Menu';
 export * from './components/Modal';
+export * from './components/FileTypeIcon';
 export * from './components/Notification';
 export * from './components/NotificationPanel';
 export * from './components/NumberDropdown';

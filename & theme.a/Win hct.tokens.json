@@ -7265,6 +7265,260 @@
           }
         }
       }
+    },
+    "fileType": {
+      "pdf": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.984313725490196,
+            0.3411764705882353,
+            0.37254901960784315
+          ],
+          "alpha": 1,
+          "hex": "#FB575F"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1175",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "word": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.054901960784313725,
+            0.4666666666666667,
+            0.8549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#0E77DA"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1177",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "excel": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686274509803922,
+            0.38823529411764707,
+            0
+          ],
+          "alpha": 1,
+          "hex": "#5E6300"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1179",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "powerPoint": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9764705882352941,
+            0.5686274509803921,
+            0.23137254901960785
+          ],
+          "alpha": 1,
+          "hex": "#F9913B"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1181",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "txt": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.18823529411764706,
+            0.3764705882352941
+          ],
+          "alpha": 1,
+          "hex": "#003060"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1183",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "md": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3333333333333333,
+            0.37254901960784315,
+            0.44313725490196076
+          ],
+          "alpha": 1,
+          "hex": "#555F71"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1185",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "zip": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7686274509803922,
+            0.4588235294117647,
+            0.7490196078431373
+          ],
+          "alpha": 1,
+          "hex": "#C475BF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1187",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "audio": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.24313725490196078,
+            0.5254901960784314,
+            0.2627450980392157
+          ],
+          "alpha": 1,
+          "hex": "#3E8643"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1189",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "apk": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.17254901960784313,
+            0.18823529411764706,
+            0.2196078431372549
+          ],
+          "alpha": 1,
+          "hex": "#2C3038"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1191",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "folder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7098039215686275,
+            0.2196078431372549
+          ],
+          "alpha": 1,
+          "hex": "#FFB538"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1193",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "unknown": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3333333333333333,
+            0.37254901960784315,
+            0.44313725490196076
+          ],
+          "alpha": 1,
+          "hex": "#555F71"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1195",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      },
+      "onFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21934:1196",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ]
+        }
+      }
     }
   },
   "$extensions": {

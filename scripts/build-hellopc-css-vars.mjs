@@ -53,6 +53,8 @@ const fallbackFill = (mode) => `\n  /* Surface fallback fill — see Foundations
 const winHctSystem = (group, name) => {
   const system = winHct.system[group]?.[name];
   if (!system) throw new Error(`[cake-vars] win hct: no system color for color/${group}/${name} — rebuild tokens.json.`);
+  // Brand-fixed tokens (e.g. fileType/*) carry a literal hex instead.
+  if (system.startsWith('#')) return system;
   return `var(--win-hct-${kebab(system)})`;
 };
 

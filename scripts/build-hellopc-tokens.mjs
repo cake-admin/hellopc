@@ -206,6 +206,10 @@ const winHctSystemOf = (group, leaf, seen = new Set()) => {
   if (root !== 'color' || !g) return null;
   return winHctSystemOf(g, rest.join('/'), seen);
 };
+/* Groups Figma deliberately leaves un-overridden in the win hct extension:
+   brand-fixed marks (file-type icon colors) keep their light.a value, so the
+   map stores that literal hex instead of a system color. */
+const WIN_HCT_FIXED_GROUPS = new Set(['fileType']);
 const buildWinHctMap = () => {
   const out = {};
   for (const group of Object.keys(winHct).filter((k) => !isMeta(k))) {
@@ -213,6 +217,12 @@ const buildWinHctMap = () => {
     out[gKey] = {};
     for (const leaf of leafPaths(winHct[group])) {
       const system = winHctSystemOf(group, leaf);
+      if (!system && WIN_HCT_FIXED_GROUPS.has(group)) {
+        const hex = tokenAt(winHct, group, leaf)?.$value?.hex;
+        if (!hex) throw new Error(`[build:hellopc-tokens] win hct: color/${group}/${leaf} has no value.`);
+        out[gKey][camel(leaf)] = hex.toLowerCase();
+        continue;
+      }
       if (!system) {
         throw new Error(
           `[build:hellopc-tokens] win hct: color/${group}/${leaf} does not resolve to a Windows system color. ` +
