@@ -21,6 +21,15 @@ import winCanvasDark from '../assets/home/win-canvas-dark.png';
  */
 const Page = styled.div`
   --home-on-media: #ffffff;
+  /* Quicklinks glass tint over the wallpaper. color/tonal/fillLightest went
+     solid in light.a in 1.4.0 (indigo/90), which put the white ink on a pale
+     panel, so light (the default) keeps the translucent indigo/60 at 20% it had before. */
+  --home-glass: rgba(117, 134, 255, 0.2);
+
+  html[data-theme='dark.a'] &,
+  html[data-theme='win hct'] & {
+    --home-glass: var(--color-tonal-fill-lightest);
+  }
 
   position: relative;
   width: 100%;
@@ -322,7 +331,7 @@ const FeatureBody = styled.p`
 
 const Quicklinks = styled.section`
   backdrop-filter: blur(45px);
-  background: var(--color-tonal-fill-lightest);
+  background: var(--home-glass);
   box-shadow: var(--elevation-5);
   display: flex;
   align-items: stretch;
