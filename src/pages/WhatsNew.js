@@ -218,6 +218,36 @@ const LegacyHeading = styled.h2`
 /** Posts at or after the AI guidelines announcement (and the 1.0.0 release). */
 const CURRENT_POSTS = [
   {
+    id: 'hellopc-1-4-0',
+    title: 'hello pc 1.4.0',
+    date: 'December 14, 2026',
+    release: 'major',
+    body: [
+      'hello pc 1.4.0 brings the code library in line with the Figma 1.4.0 library, and the React package @cake-admin/cakeand 4.5.0 is now available.',
+      'This release renames the color tokens to clearer, role-based names and remaps every component for Windows high contrast, with all four contrast themes (Aquatic, Desert, Dusk, and Night sky). Old token names still work as aliases in this release, so existing projects can update in place. Storybook is already updated; install 4.5.0 to get everything in your project.',
+    ],
+    changes: [
+      'Color token audit: role-based names (for example color/content/primary), with the old names kept as aliases for one release',
+      'Windows high contrast: every component remapped to Windows system colors, with Aquatic, Desert, Dusk, and Night sky themes and a winHct prop on CakeProvider',
+      'New Coach Mark: onboarding callouts on the container blur surface, with 12 arrow placements and a stepper',
+      'New File Type Icon: 11 full-color file icons with their own color tokens',
+      'Document Tile: list layout for clipboard history, a system icon preview, and fixed heights and upload states',
+      'Inline Notification: an AI status and an icon slot',
+      'Tooltips: arrow placements on simple and rich tooltips; the rich tooltip stepper moved to Coach Mark',
+      'Rating: an xs size and half stars at every size',
+      'Calendar: a today marker and an inline alert; icon button outlines are now 2px',
+      'Menus, dropdowns, modals, and side sheets get a visible edge in dark and high contrast',
+    ],
+    links: [
+      { label: 'Browse components', to: '/components' },
+      { label: 'Open Storybook', href: STORYBOOK_PATH },
+      {
+        label: 'Get package 4.5.0',
+        href: 'https://github.com/cake-admin/cakev2/releases/tag/v4.5.0',
+      },
+    ],
+  },
+  {
     id: 'hellopc-1-3-0',
     title: 'hello pc 1.3.0',
     date: 'November 25, 2026',
