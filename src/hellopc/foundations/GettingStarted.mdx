@@ -205,6 +205,25 @@ only wrap a `<div>`, those popovers can jump back to light.
 Modes: `light.a` (default), `dark.a`, `win hct`. The first paint uses whatever
 is on `<html>` in `index.html`, so keep that in sync with `mode`.
 
+### Windows contrast themes
+
+`win hct` follows the four Windows contrast themes. Pick one with `winHct`:
+
+```tsx
+<CakeProvider mode="win hct" winHct="night-sky">
+  <App />
+</CakeProvider>
+```
+
+`winHct` takes `aquatic` (default), `desert`, `dusk`, `night-sky`, or `system`
+to use the colors Windows is showing. When Windows forces colors, its live
+system colors always win. For the first paint, also put the theme on `<html>`:
+`<html data-theme="win hct" data-win-hct="night-sky">`.
+
+hello pc 1.4.0 renamed many tokens (for example `--color-text-icon-primary` is now
+`--color-content-primary`). The old names still work as aliases for one
+release, so update your own CSS to the new names when you upgrade.
+
 ## Updating hello pc
 
 From a starter project:
