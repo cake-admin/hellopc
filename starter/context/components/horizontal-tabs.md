@@ -46,7 +46,7 @@ import {
 
 ## Design tokens used
 
-`--space-300`, `--space-075`, `--space-100`, `--space-050`, `--type-size-body`, `--color-text-icon-primary`, `--stroke-200`, `--color-primary-primary`, `--space-025`
+`--spacing-300`, `--spacing-075`, `--spacing-100`, `--spacing-050`, `--type-size-body`, `--color-content-primary`, `--border-width-200`, `--color-primary-fill`, `--spacing-025`
 
 ## Accessibility
 

@@ -36,7 +36,7 @@ The + button of the AI query input and the menu it opens: context types a person
 
 ## Design tokens used
 
-`--color-secondary-secondary`, `--color-surfaces-container`, `--radius-300`, `--elevation-3`, `--space-100`, `--space-050`, `--font-family`, `--type-size-body`, `--color-tonal-tonal-secondary-overlay-hover`, `--radius-200`, `--color-tonal-tonal-overlay`, `--color-text-icon-on-tonal`, `--font-weight-medium`, `--stroke-100`, `--color-stroke-border`, `--stroke-200`, `--color-primary-primary`, `--space-025`
+`--color-secondary-fill`, `--color-surface-container`, `--radius-300`, `--elevation-3`, `--spacing-100`, `--spacing-050`, `--font-family`, `--type-size-body`, `--color-tonal-secondary-overlay-hover`, `--radius-200`, `--color-tonal-overlay`, `--color-content-on-tonal`, `--font-weight-medium`, `--border-width-100`, `--color-stroke-border`, `--border-width-200`, `--color-primary-fill`, `--spacing-025`
 
 ## Accessibility
 

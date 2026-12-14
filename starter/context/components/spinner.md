@@ -34,7 +34,7 @@ Also accepts all `Omit<
 
 ## Design tokens used
 
-`--color-primary-primary`, `--color-text-icon-primary`, `--color-stroke-border-low`, `--radius-1000`
+`--color-primary-fill`, `--color-content-primary`, `--color-stroke-border-low`, `--radius-1000`
 
 ## Accessibility
 

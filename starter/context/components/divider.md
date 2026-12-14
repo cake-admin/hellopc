@@ -28,7 +28,7 @@ Also accepts all `Omit<React.ComponentPropsWithoutRef<typeof RadixSeparator.Root
 
 ## Design tokens used
 
-`--color-stroke-border`, `--stroke-100`, `--color-stroke-border-low`, `--space-025`
+`--color-stroke-border`, `--border-width-100`, `--color-stroke-border-low`, `--spacing-025`
 
 ## Accessibility
 

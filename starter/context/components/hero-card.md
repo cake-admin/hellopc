@@ -52,7 +52,7 @@ import { Button } from '@/hellopc/components/Button';
 
 ## Design tokens used
 
-`--space-600`, `--space-300`, `--space-100`, `--type-size-subject`, `--font-weight-regular`, `--color-text-icon-primary`, `--type-size-hero`, `--font-weight-bold`, `--type-size-title`
+`--spacing-600`, `--spacing-300`, `--spacing-100`, `--type-size-subject`, `--font-weight-regular`, `--color-content-primary`, `--type-size-hero`, `--font-weight-bold`, `--type-size-title`
 
 ## Accessibility
 

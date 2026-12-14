@@ -39,7 +39,7 @@ import {
 
 ## Design tokens used
 
-`--radius-300`, `--space-100`, `--space-150`, `--space-200`, `--type-size-body`, `--font-weight-medium`, `--font-weight-bold`, `--color-text-icon-primary`, `--color-text-icon-on-tonal`, `--color-text-icon-disabled`, `--color-text-icon-on-tonal-secondary`, `--color-tonal-tonal-overlay`, `--color-tonal-tonal-overlay-hover`, `--color-tonal-tonal-overlay-press`, `--color-tonal-tonal-secondary-overlay-hover`, `--color-tonal-tonal-secondary-overlay-press`, `--color-primary-primary`, `--radius-1000`, `--space-300`, `--stroke-200`
+`--radius-300`, `--spacing-100`, `--spacing-150`, `--spacing-200`, `--type-size-body`, `--font-weight-medium`, `--font-weight-bold`, `--color-content-primary`, `--color-content-on-tonal`, `--color-content-disabled`, `--color-content-on-tonal-secondary`, `--color-tonal-overlay`, `--color-tonal-overlay-hover`, `--color-tonal-overlay-press`, `--color-tonal-secondary-overlay-hover`, `--color-tonal-secondary-overlay-press`, `--color-primary-fill`, `--radius-1000`, `--spacing-300`, `--border-width-200`
 
 ## Accessibility
 

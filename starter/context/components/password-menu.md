@@ -38,7 +38,7 @@ Password Menu is static password-strength and policy feedback for an owning pass
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--radius-200`, `--elevation-3`, `--space-300`, `--space-100`, `--font-family`, `--font-weight-medium`, `--type-size-body`, `--color-text-icon-primary`, `--color-stroke-border`, `--radius-1000`, `--color-error-error`, `--color-warning-warn`, `--color-success-success`, `--stroke-100`, `--space-050`
+`--color-surface-container`, `--radius-200`, `--elevation-3`, `--spacing-300`, `--spacing-100`, `--font-family`, `--font-weight-medium`, `--type-size-body`, `--color-content-primary`, `--color-stroke-border`, `--radius-1000`, `--color-error-fill`, `--color-warning-fill`, `--color-success-fill`, `--border-width-100`, `--spacing-050`
 
 ## Accessibility
 

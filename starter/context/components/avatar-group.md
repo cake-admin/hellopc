@@ -31,7 +31,7 @@ Also accepts all `React.HTMLAttributes<HTMLDivElement>` props.
 
 ## Design tokens used
 
-`--color-primary-primary-overlay`, `--color-badge-`, `--color-badge-text-icon-on-`, `--stroke-200`, `--color-surfaces-container`, `--space-075`, `--space-100`, `--space-150`, `--color-surfaces-on-container-low`, `--color-text-icon-secondary`, `--type-size-caption`
+`--color-primary-overlay`, `--color-badge-`, `--color-badge-text-icon-on-`, `--border-width-200`, `--color-surface-container`, `--spacing-075`, `--spacing-100`, `--spacing-150`, `--color-surface-on-container-low`, `--color-content-secondary`, `--type-size-caption`
 
 ## Accessibility
 

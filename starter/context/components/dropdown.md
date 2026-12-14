@@ -5,7 +5,7 @@
 import { Dropdown } from '@cake-admin/cakeand';
 ```
 
-A single-select field, composed from the reusable form elements: Input Label above, the select trigger, and Helper String below — stacked with a --space-100 label gap and a --space-050 helper gap per the Figma auto-layout. Use Radio instead when there are only a few options and they should all be visible at once.
+A single-select field, composed from the reusable form elements: Input Label above, the select trigger, and Helper String below — stacked with a --spacing-100 label gap and a --spacing-050 helper gap per the Figma auto-layout. Use Radio instead when there are only a few options and they should all be visible at once.
 
 ## Props
 
@@ -40,14 +40,14 @@ A single-select field, composed from the reusable form elements: Input Label abo
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-text-icon-placeholder`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-text-icon-primary`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--radius-300`, `--elevation-3`, `--radius-200`, `--color-secondary-secondary`, `--color-tonal-tonal-secondary-overlay-hover`, `--color-text-icon-on-tonal-secondary`, `--color-tonal-tonal-secondary-overlay-press`, `--color-text-icon-disabled`, `--color-surfaces-inverse-container`, `--space-200`, `--space-100`, `--type-size-body`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-content-placeholder`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-content-primary`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--radius-300`, `--elevation-3`, `--radius-200`, `--color-secondary-fill`, `--color-tonal-secondary-overlay-hover`, `--color-content-on-tonal-secondary`, `--color-tonal-secondary-overlay-press`, `--color-content-disabled`, `--color-surface-inverse-container`, `--spacing-200`, `--spacing-100`, `--type-size-body`
 
 ## Accessibility
 
 - Radix renders a real listbox: the trigger has role="combobox", options have role="option", and the current value is announced.
 - Keyboard: open with Space/Enter/↑/↓, move with the arrows, type-ahead to jump, Enter to choose, Escape to close — all provided by Radix.
 - The label is a real <label htmlFor>; a labelless field must get an aria-label. The helper is wired via aria-describedby.
-- Focus is conveyed by the primary border (--stroke-150) — restyled, never removed. required renders the visible "(required)" suffix.
+- Focus is conveyed by the primary border (--border-width-150) — restyled, never removed. required renders the visible "(required)" suffix.
 
 ## Do / Don't
 

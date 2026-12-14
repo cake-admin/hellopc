@@ -33,7 +33,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLElement>, 'title'>` props.
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--radius-200`, `--space-500`, `--space-300`, `--space-050`, `--type-size-title`, `--font-weight-medium`, `--color-text-icon-primary`, `--type-size-body`, `--font-weight-regular`, `--space-100`, `--radius-150`, `--type-size-caption`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--radius-200`, `--spacing-500`, `--spacing-300`, `--spacing-050`, `--type-size-title`, `--font-weight-medium`, `--color-content-primary`, `--type-size-body`, `--font-weight-regular`, `--spacing-100`, `--radius-150`, `--type-size-caption`
 
 ## Accessibility
 

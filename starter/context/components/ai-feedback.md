@@ -31,7 +31,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'onCopy'>` props.
 
 ## Design tokens used
 
-`--radius-1000`, `--space-025`, `--color-secondary-secondary`, `--color-secondary-secondary-overlay`, `--color-tonal-tonal-secondary-overlay`, `--color-text-icon-on-tonal-secondary`, `--stroke-300`, `--color-primary-primary`
+`--radius-1000`, `--spacing-025`, `--color-secondary-fill`, `--color-secondary-overlay`, `--color-tonal-secondary-overlay`, `--color-content-on-tonal-secondary`, `--border-width-300`, `--color-primary-fill`
 
 ## Accessibility
 

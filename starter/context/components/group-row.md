@@ -38,7 +38,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLTableRowElement>, 'title'>` prop
 
 ## Design tokens used
 
-`--color-surfaces-on-container-low`, `--stroke-100`, `--color-stroke-border`, `--space-100`, `--space-300`, `--space-200`, `--type-size-body`, `--font-weight-medium`, `--color-text-icon-primary`, `--type-size-caption`, `--font-weight-regular`, `--color-text-icon-secondary`, `--space-025`
+`--color-surface-on-container-low`, `--border-width-100`, `--color-stroke-border`, `--spacing-100`, `--spacing-300`, `--spacing-200`, `--type-size-body`, `--font-weight-medium`, `--color-content-primary`, `--type-size-caption`, `--font-weight-regular`, `--color-content-secondary`, `--spacing-025`
 
 ## Accessibility
 

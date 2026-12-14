@@ -23,6 +23,7 @@ Simple Tooltip provides a short, supplemental text description (Figma node 128:8
 | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment along the selected side. |
 | `sideOffset` | `number` | `8` | Gap between trigger and tooltip. |
 | `maxWidth` | `number \| string` | `280` | Maximum tooltip width (number = px). |
+| `arrow` | `boolean` | `false` | Shows the soft arrow pointing at the trigger (Figma 1.4.0 arrow placements). It sits on the edge facing the trigger, so side="top" puts it on the bottom edge; align moves it to the start or end. Off by default (Figma arrow=none). |
 
 
 ## Usage
@@ -33,11 +34,12 @@ Simple Tooltip provides a short, supplemental text description (Figma node 128:8
 <SimpleTooltip trigger={<InfoIcon />} triggerAriaLabel="About storage">Stored locally</SimpleTooltip>
 <SimpleTooltip trigger="Long label" maxWidth={200}>A longer explanation that wraps.</SimpleTooltip>
 <SimpleTooltip trigger="Delayed" delayDuration={500}>Opens after half a second</SimpleTooltip>
+<SimpleTooltip trigger="Pointing" side="bottom" align="start" arrow>Arrow on the top-start edge</SimpleTooltip>
 ```
 
 ## Design tokens used
 
-`--color-surfaces-inverse-container`, `--color-text-icon-inverse`, `--font-family`, `--type-size-caption`, `--font-weight-regular`, `--space-100`, `--space-200`, `--radius-200`, `--elevation-2`, `--stroke-200`, `--color-primary-primary`, `--space-025`
+`--color-inverse-surface-container-blur`, `--color-inverse-stroke-border-hidden`, `--color-inverse-content-primary`, `--font-family`, `--type-size-caption`, `--font-weight-regular`, `--spacing-100`, `--spacing-200`, `--radius-200`, `--elevation-2`, `--border-width-200`, `--color-primary-fill`, `--spacing-025`
 
 ## Accessibility
 

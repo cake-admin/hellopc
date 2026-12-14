@@ -19,7 +19,7 @@ Date Range Picker is the Figma combined Date Input (type=double, node 4890:19510
 
 ## Design tokens used
 
-`--radius-200`, `--font-weight-bold`, `--color-text-icon-primary`, `--space-050`
+`--radius-200`, `--font-weight-bold`, `--color-content-primary`, `--spacing-050`
 
 ## Accessibility
 

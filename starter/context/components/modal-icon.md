@@ -32,7 +32,7 @@ Also accepts all `React.HTMLAttributes<HTMLSpanElement>` props.
 
 ## Design tokens used
 
-`--color-text-icon-primary`, `--color-info-info`, `--color-success-success`, `--color-warning-warn`, `--color-error-error`, `--space-050`
+`--color-content-primary`, `--color-info-fill`, `--color-success-fill`, `--color-warning-fill`, `--color-error-fill`, `--spacing-050`
 
 ## Accessibility
 

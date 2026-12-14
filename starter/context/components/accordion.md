@@ -29,13 +29,13 @@ import { Accordion, AccordionItem } from '@/hellopc/components/Accordion';
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--radius-400`, `--space-300`, `--space-600`, `--type-size-subject`, `--font-weight-medium`, `--color-text-icon-primary`, `--color-primary-primary`, `--color-surfaces-on-container-high`, `--space-500`, `--space-100`, `--type-size-body`, `--font-weight-regular`, `--color-text-icon-secondary`, `--stroke-200`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--radius-400`, `--spacing-300`, `--spacing-600`, `--type-size-subject`, `--font-weight-medium`, `--color-content-primary`, `--color-primary-fill`, `--color-surface-on-container-high`, `--spacing-500`, `--spacing-100`, `--type-size-body`, `--font-weight-regular`, `--color-content-secondary`, `--border-width-200`
 
 ## Accessibility
 
 - Radix renders each header as a real <button> inside a heading, wired with aria-expanded and aria-controls to its region — assistive tech announces each section's open state and lets users jump to its content.
 - Full keyboard support from the primitive: Tab to a header, Enter / Space to toggle, Arrow keys to move between headers, Home / End to the first / last.
-- The trigger keeps a visible :focus-visible ring (--color-primary-primary); the chevron is aria-hidden since open state is already conveyed to AT.
+- The trigger keeps a visible :focus-visible ring (--color-primary-fill); the chevron is aria-hidden since open state is already conveyed to AT.
 - The open/close animation is disabled under prefers-reduced-motion.
 - Disabled items reuse the native <button> disabled state, so they're skipped in the tab order.
 

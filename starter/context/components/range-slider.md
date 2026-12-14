@@ -21,7 +21,7 @@ Range Slider selects a lower and upper bound along one track (Figma &slider.doub
 
 ## Design tokens used
 
-`--color-stroke-border`, `--color-disabled-disabled`, `--color-primary-primary`, `--color-disabled-disabled-inverse`, `--color-primary-primary-overlay-hover`, `--color-primary-primary-overlay-press`, `--elevation-0`, `--color-text-icon-on-primary`, `--radius-1000`, `--space-050`, `--space-100`, `--font-family`, `--type-size-body`, `--color-text-icon-primary`, `--radius-50`, `--space-025`, `--space-300`
+`--color-stroke-border`, `--color-disabled-fill`, `--color-primary-fill`, `--color-disabled-fill-inverse`, `--color-primary-overlay-hover`, `--color-primary-overlay-press`, `--elevation-0`, `--color-content-on-primary`, `--radius-1000`, `--spacing-050`, `--spacing-100`, `--font-family`, `--type-size-body`, `--color-content-primary`, `--radius-050`, `--spacing-025`, `--spacing-300`
 
 ## Accessibility
 

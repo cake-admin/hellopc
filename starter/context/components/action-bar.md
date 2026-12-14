@@ -58,7 +58,7 @@ import { TextInput } from '@/hellopc/components/TextInput';
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--space-100`, `--space-200`, `--space-300`, `--space-800`, `--type-size-body`, `--font-weight-medium`, `--color-text-icon-primary`, `--color-tonal-tonal`, `--color-text-icon-on-tonal-inverse`, `--color-tonal-tonal-secondary-overlay`, `--color-text-icon-on-tonal-secondary`, `--radius-200`, `--color-surfaces-on-container-high`
+`--color-surface-container`, `--spacing-100`, `--spacing-200`, `--spacing-300`, `--spacing-800`, `--type-size-body`, `--font-weight-medium`, `--color-content-primary`, `--color-tonal-fill`, `--color-content-on-tonal-inverse`, `--color-tonal-secondary-overlay`, `--color-content-on-tonal-secondary`, `--radius-200`, `--color-surface-on-container-high`
 
 ## Accessibility
 

@@ -37,7 +37,7 @@ Condition filters for a table (Figma hellopc.table.filter.rule.builder, node 182
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--radius-150`, `--elevation-3`, `--space-300`, `--space-100`, `--type-size-body`, `--font-weight-medium`, `--color-text-icon-primary`, `--font-weight-regular`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--radius-150`, `--elevation-3`, `--spacing-300`, `--spacing-100`, `--type-size-body`, `--font-weight-medium`, `--color-content-primary`, `--font-weight-regular`
 
 ## Accessibility
 

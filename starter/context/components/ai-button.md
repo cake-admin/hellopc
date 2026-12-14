@@ -28,7 +28,7 @@ Also accepts all `React.ButtonHTMLAttributes<HTMLButtonElement>` props.
 
 ## Design tokens used
 
-`--color-ai-`, `--type-size-caption`, `--radius-1000`, `--space-100`, `--space-250`, `--space-050`, `--elevation-1`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--stroke-300`, `--color-primary-primary`
+`--color-ai-`, `--type-size-caption`, `--radius-1000`, `--spacing-100`, `--spacing-250`, `--spacing-050`, `--elevation-1`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--border-width-300`, `--color-primary-fill`
 
 ## Accessibility
 

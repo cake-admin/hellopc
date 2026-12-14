@@ -31,7 +31,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLElement>, 'onCopy'>` props.
 
 ## Design tokens used
 
-`--color-text-icon-primary`, `--type-size-body`, `--space-200`, `--space-300`, `--space-600`, `--color-ai-`
+`--color-content-primary`, `--type-size-body`, `--spacing-200`, `--spacing-300`, `--spacing-600`, `--color-ai-`
 
 ## Accessibility
 

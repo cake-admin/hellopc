@@ -5,7 +5,7 @@
 import { Card } from '@cake-admin/cakeand';
 ```
 
-An elevated surface that frames a slot of content (Figma &Card, node 182:11794). Card is a container and nothing more: a 24px-rounded --color-surfaces-container surface that lifts off the page with a token drop shadow and clips its content to the rounded corners. What goes inside is yours — plain content, or the card templates that slot in.
+An elevated surface that frames a slot of content (Figma &Card, node 182:11794). Card is a container and nothing more: a 24px-rounded --color-surface-container surface that lifts off the page with a token drop shadow and clips its content to the rounded corners. What goes inside is yours — plain content, or the card templates that slot in.
 
 ## Props
 
@@ -23,7 +23,7 @@ import { Card } from '@/hellopc/components/Card';
 
 // content brings its own padding
 <Card>
-  <div style={{ padding: 'var(--space-500)' }}>…</div>
+  <div style={{ padding: 'var(--spacing-500)' }}>…</div>
 </Card>
 
 // reserved for a future raised/floating treatment (currently == low)
@@ -32,13 +32,13 @@ import { Card } from '@/hellopc/components/Card';
 // edge-to-edge media (the flush slot + overflow:hidden clip it to the corners)
 <Card>
   <img src="cover.jpg" alt="" style={{ width: '100%', display: 'block' }} />
-  <div style={{ padding: 'var(--space-500)' }}>…</div>
+  <div style={{ padding: 'var(--spacing-500)' }}>…</div>
 </Card>
 ```
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--radius-400`, `--elevation-0`
+`--color-surface-container`, `--radius-400`, `--elevation-0`
 
 ## Accessibility
 

@@ -44,7 +44,7 @@ import {
 
 ## Design tokens used
 
-`--space-500`, `--space-025`, `--space-050`, `--radius-200`, `--type-size-caption`, `--font-weight-medium`, `--color-text-icon-secondary`, `--space-100`, `--space-300`, `--color-stroke-border`, `--type-size-body`, `--color-text-icon-primary`, `--stroke-200`, `--color-primary-primary`
+`--spacing-500`, `--spacing-025`, `--spacing-050`, `--radius-200`, `--type-size-caption`, `--font-weight-medium`, `--color-content-secondary`, `--spacing-100`, `--spacing-300`, `--color-stroke-border`, `--type-size-body`, `--color-content-primary`, `--border-width-200`, `--color-primary-fill`
 
 ## Accessibility
 

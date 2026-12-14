@@ -54,7 +54,7 @@ import { Table, TableFooter, ActionBar, HeaderRow, HeaderCell, DataRow, DataCell
 
 ## Design tokens used
 
-`--radius-50`, `--color-surfaces-container`, `--color-stroke-border-high`, `--space-100`, `--space-500`, `--type-size-body`, `--font-weight-regular`, `--color-text-icon-primary`
+`--radius-050`, `--color-surface-container`, `--color-stroke-border-high`, `--spacing-100`, `--spacing-500`, `--type-size-body`, `--font-weight-regular`, `--color-content-primary`
 
 ## Accessibility
 

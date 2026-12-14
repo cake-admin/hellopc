@@ -52,7 +52,7 @@ import { DataRow, DataCell } from '@/hellopc/components/Table';
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--color-surfaces-on-container-high`, `--color-surfaces-on-container`, `--elevation-0`, `--color-tonal-tonal-lightest`, `--color-text-icon-on-surface`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--stroke-100`, `--color-stroke-border-low`, `--space-150`, `--space-100`, `--type-size-body`, `--font-weight-regular`, `--color-text-icon-primary`
+`--color-surface-container`, `--color-surface-on-container-high`, `--color-surface-on-container`, `--elevation-0`, `--color-tonal-fill-lightest`, `--color-content-on-surface`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--border-width-100`, `--color-stroke-border-low`, `--spacing-150`, `--spacing-100`, `--type-size-body`, `--font-weight-regular`, `--color-content-primary`
 
 ## Accessibility
 

@@ -25,7 +25,7 @@ Also accepts all `React.HTMLAttributes<HTMLDivElement>` props.
 
 ## Design tokens used
 
-`--color-text-icon-secondary`, `--type-size-caption`, `--color-text-icon-link`, `--space-050`
+`--color-content-secondary`, `--type-size-caption`, `--color-content-link`, `--spacing-050`
 
 ## Accessibility
 

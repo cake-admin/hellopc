@@ -39,7 +39,7 @@ A single-select control set — the user picks exactly one option from a short, 
 
 ## Design tokens used
 
-`--stroke-200`, `--color-text-icon-secondary`, `--color-primary-primary`, `--color-primary-primary-hover`, `--color-surfaces-primary`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--font-family`, `--type-size-body`, `--color-text-icon-primary`, `--color-text-icon-disabled`, `--radius-1000`, `--space-100`, `--space-300`
+`--border-width-200`, `--color-content-secondary`, `--color-primary-fill`, `--color-primary-fill-hover`, `--color-surface-primary-tint`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--font-family`, `--type-size-body`, `--color-content-primary`, `--color-content-disabled`, `--radius-1000`, `--spacing-100`, `--spacing-300`
 
 ## Accessibility
 

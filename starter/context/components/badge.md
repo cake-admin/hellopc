@@ -32,7 +32,7 @@ Also accepts all `React.HTMLAttributes<HTMLSpanElement>` props.
 
 ## Design tokens used
 
-`--radius-1000`, `--space-050`, `--space-100`, `--type-size-caption`, `--font-weight-bold`, `--color-primary-primary`, `--color-secondary-secondary`, `--color-error-error`, `--color-disabled-disabled-inverse`, `--color-text-icon-inverse`, `--color-disabled-disabled`, `--color-primary-primary-overlay`, `--color-secondary-secondary-overlay`, `--color-error-error-overlay`, `--color-badge-`, `--color-badge-text-icon-on-`
+`--radius-1000`, `--spacing-050`, `--spacing-100`, `--type-size-caption`, `--font-weight-bold`, `--color-primary-fill`, `--color-secondary-fill`, `--color-error-fill`, `--color-disabled-fill-inverse`, `--color-content-inverse`, `--color-disabled-fill`, `--color-primary-overlay`, `--color-secondary-overlay`, `--color-error-overlay`, `--color-badge-`, `--color-badge-text-icon-on-`
 
 ## Accessibility
 

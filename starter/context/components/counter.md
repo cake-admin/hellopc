@@ -38,7 +38,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLSpanElement>, 'children' | 'colo
 
 ## Design tokens used
 
-`--radius-1000`, `--space-050`, `--type-size-caption`, `--font-weight-bold`, `--color-primary-primary`, `--color-primary-primary-overlay`, `--color-secondary-secondary`, `--color-secondary-secondary-overlay`, `--color-error-error`, `--color-error-error-overlay`, `--color-disabled-disabled-inverse`, `--color-disabled-disabled`, `--color-text-icon-inverse`, `--stroke-200`, `--color-stroke-border-pop`
+`--radius-1000`, `--spacing-050`, `--type-size-caption`, `--font-weight-bold`, `--color-primary-fill`, `--color-primary-overlay`, `--color-secondary-fill`, `--color-secondary-overlay`, `--color-error-fill`, `--color-error-overlay`, `--color-disabled-fill-inverse`, `--color-disabled-fill`, `--color-content-inverse`, `--border-width-200`, `--color-stroke-border-pop`
 
 ## Accessibility
 

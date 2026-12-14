@@ -31,7 +31,7 @@ Also accepts all `React.HTMLAttributes<HTMLDivElement>` props.
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--space-300`, `--space-500`, `--space-100`, `--color-text-icon-primary`, `--font-weight-medium`, `--type-size-subtitle`, `--color-text-icon-secondary`, `--font-weight-regular`, `--type-size-body`
+`--color-surface-container`, `--spacing-300`, `--spacing-500`, `--spacing-100`, `--color-content-primary`, `--font-weight-medium`, `--type-size-subtitle`, `--color-content-secondary`, `--font-weight-regular`, `--type-size-body`
 
 ## Accessibility
 

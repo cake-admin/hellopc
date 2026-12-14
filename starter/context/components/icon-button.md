@@ -15,7 +15,7 @@ A circular, icon-only action for toolbars, table rows, and other dense UIs where
 | `icon` | `React.ReactNode` | **required** | The icon glyph. Rendered at 16px inside the xs button and 24px inside sm/md/lg; any SVG icon scales to fill the slot and inherits the button's state color via currentColor. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Container diameter: xs 24px (16px icon), sm 32px, md 40px, lg 48px (24px icon). |
 | `intent` | `'primary' \| 'secondary'` | `'primary'` | Which hello pc token family drives the color: primary (indigo family) or secondary (neutral/ink family). |
-| `variant` | `'fill' \| 'outline' \| 'tonal' \| 'ghost'` | `'fill'` | Emphasis treatment (Figma "container"): fill (solid), outline (1px border), tonal (translucent overlay wash), ghost (bare icon, Figma "none"). |
+| `variant` | `'fill' \| 'outline' \| 'tonal' \| 'ghost'` | `'fill'` | Emphasis treatment (Figma "container"): fill (solid), outline (2px border), tonal (translucent overlay wash), ghost (bare icon, Figma "none"). |
 | `tone` | `'default' \| 'inverse'` | `'default'` | inverse is for icon buttons on inverse surfaces — toast and tooltip close (Figma hellopc.icon.button.inverse): glyph, hover, press, focus ring and disabled all swap to their --color-inverse-* twins. Figma defines it for secondary · ghost only; other combinations keep their default colors. |
 
 Also accepts all `Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'>` props.
@@ -34,7 +34,7 @@ Also accepts all `Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'
 
 ## Design tokens used
 
-`--color-tonal-tonal-overlay`, `--color-primary-primary`, `--color-text-icon-inverse`, `--color-secondary-secondary`, `--color-text-icon-on-secondary`, `--stroke-100`, `--color-text-icon-primary-on-surface`, `--color-text-icon-secondary-on-surface`, `--color-text-icon-on-tonal`, `--color-tonal-tonal-secondary-overlay`, `--color-text-icon-on-tonal-secondary`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--color-text-icon-disabled`, `--color-inverse-text-icon-primary`, `--color-inverse-text-icon-disabled`, `--color-inverse-secondary-secondary-overlay`, `--color-inverse-primary-primary`, `--radius-1000`, `--stroke-300`
+`--color-tonal-overlay`, `--color-button-primary-fill`, `--color-button-primary-border`, `--color-button-on-primary-fill`, `--color-content-inverse`, `--color-primary-fill-hover`, `--color-button-secondary-fill`, `--color-button-secondary-border`, `--color-button-on-secondary-fill`, `--color-content-on-secondary`, `--color-secondary-fill-hover`, `--color-button-primary-outline`, `--color-primary-fill`, `--color-button-primary-text`, `--color-on-tint-primary-fill`, `--color-primary-overlay`, `--color-button-secondary-outline`, `--color-secondary-fill`, `--color-button-secondary-text`, `--color-on-tint-secondary-fill`, `--color-secondary-overlay`, `--color-button-tonal-fill`, `--color-button-tonal-border`, `--color-button-on-tonal-fill`, `--color-content-on-tonal`, `--color-tonal-overlay-hover`, `--color-button-secondary-tonal-fill`, `--color-button-on-secondary-tonal-fill`, `--color-on-tint-on-tonal-secondary`, `--color-tonal-secondary-overlay-hover`, `--color-disabled-fill`, `--color-content-disabled`, `--color-disabled-fill-inverse`, `--color-inverse-content-primary`, `--color-inverse-content-disabled`, `--color-inverse-secondary-overlay`, `--color-inverse-primary-fill`, `--color-button-`, `--color-on-tint-`, `--radius-1000`, `--border-width-300`
 
 ## Accessibility
 

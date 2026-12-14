@@ -19,8 +19,10 @@ Rich Tooltip provides structured, contextual guidance with an optional title, st
 | `showTitle` | `boolean` | `true` | Shows the title inside the header. |
 | `showClose` | `boolean` | `true` | Shows the reusable IconButton close action. |
 | `showFooter` | `boolean` | `true` | Shows the step/action footer. |
-| `showStepper` | `boolean` | `true` | Shows the leading progress text in the footer. |
-| `stepperText` | `React.ReactNode` | `'Step 1 of 4'` | Footer progress text. |
+| `footerStart` | `React.ReactNode` | — | Leading footer content (Figma "slot checkbox"), such as a "Don't show again" checkbox. Empty by default. |
+| `showStepper` | `boolean` | — | @deprecated hello pc 1.4.0 removed the rich tooltip stepper; this is ignored. Use footerStart, or Coach Mark for step-by-step onboarding. |
+| `stepperText` | `React.ReactNode` | — | @deprecated Ignored since hello pc 1.4.0 — see showStepper. |
+| `arrow` | `boolean` | `false` | Shows the soft arrow pointing at the trigger (Figma 1.4.0 arrow placements). It sits on the edge facing the trigger; align moves it to the start or end. Off by default (Figma arrow=none). |
 | `actions` | `React.ReactNode` | — | Replaces the default secondary and primary Buttons. |
 | `secondaryActionLabel` | `string` | `'Secondary'` | Secondary Button label. |
 | `primaryActionLabel` | `string` | `'Primary'` | Primary Button label. |
@@ -40,7 +42,8 @@ Rich Tooltip provides structured, contextual guidance with an optional title, st
 
 ```tsx
 <RichTooltip trigger="Learn more">Contextual guidance</RichTooltip>
-<RichTooltip trigger="Start tour" title="Create a workspace" stepperText="Step 1 of 4">Choose a name first.</RichTooltip>
+<RichTooltip trigger="Start tour" title="Create a workspace" arrow>Choose a name first.</RichTooltip>
+<RichTooltip trigger="Tip" footerStart={<Checkbox label="Don't show again" />}>With a footer slot.</RichTooltip>
 <RichTooltip trigger="Tip" showFooter={false}>Read-only rich guidance.</RichTooltip>
 <RichTooltip trigger="Tip" showHeader={false}>Body and actions only.</RichTooltip>
 <RichTooltip trigger="Tip" actions={<Button>Continue</Button>}>Custom action slot.</RichTooltip>
@@ -49,7 +52,7 @@ Rich Tooltip provides structured, contextual guidance with an optional title, st
 
 ## Design tokens used
 
-`--color-surfaces-container-blur-high`, `--font-family`, `--type-size-subtitle`, `--font-weight-medium`, `--color-text-icon-primary`, `--type-size-body`, `--font-weight-regular`, `--space-500`, `--space-300`, `--space-200`, `--space-100`, `--radius-400`, `--elevation-5`, `--stroke-200`, `--color-primary-primary`, `--space-025`
+`--color-inverse-surface-container-blur`, `--color-inverse-stroke-border-hidden`, `--font-family`, `--type-size-subtitle`, `--font-weight-medium`, `--color-inverse-content-primary`, `--type-size-body`, `--font-weight-regular`, `--spacing-500`, `--spacing-300`, `--spacing-200`, `--spacing-100`, `--radius-400`, `--elevation-5`, `--border-width-200`, `--color-primary-fill`, `--spacing-025`
 
 ## Accessibility
 
@@ -71,6 +74,6 @@ Rich Tooltip provides structured, contextual guidance with an optional title, st
 
 - Renders through a Radix portal into `document.body` — themed via `<html data-theme>`.
 - Behaviour comes from a Radix primitive; hello pc owns the visuals.
-- Related: Button, IconButton, Modal.
+- Related: Button, IconButton, Checkbox, Modal.
 - Source: `src/hellopc/components/Tooltip/`
 - Storybook: <https://cake.lenovo.com/storybook/?path=/docs/components-tooltip-rich--docs>

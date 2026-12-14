@@ -5,7 +5,7 @@
 import { TextInput } from '@cake-admin/cakeand';
 ```
 
-A single-line text field, composed from the reusable form elements: Input Label above, the input box, and Helper String below — stacked with a --space-100 label gap and a --space-050 helper gap per the Figma auto-layout. Use Textarea (future) for multi-line text.
+A single-line text field, composed from the reusable form elements: Input Label above, the input box, and Helper String below — stacked with a --spacing-100 label gap and a --spacing-050 helper gap per the Figma auto-layout. Use Textarea (future) for multi-line text.
 
 ## Props
 
@@ -17,7 +17,7 @@ A single-line text field, composed from the reusable form elements: Input Label 
 | `helperText` | `React.ReactNode` | — | Helper text below the field (renders a HelperString, wired via aria-describedby). |
 | `status` | `'default' \| 'success' \| 'error'` | `'default'` | Validation state: tints the field and the helper with the success/error tokens and sets aria-invalid on error. |
 | `size` | `'sm' \| 'md'` | `'md'` | Field height: md 40px (24px slot icons), sm 32px (18px icons). |
-| `startIcon` | `React.ReactNode` | — | Leading icon/content inside the field (inherits --color-text-icon-secondary). |
+| `startIcon` | `React.ReactNode` | — | Leading icon/content inside the field (inherits --color-content-secondary). |
 | `endIcon` | `React.ReactNode` | — | Trailing icon/content inside the field. |
 | `maxLength` | `number` | — | Character limit — sets the native maxLength and shows the helper counter. |
 
@@ -37,13 +37,13 @@ Also accepts all `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'>` pro
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-success-success-overlay`, `--color-success-success`, `--color-text-icon-on-surface`, `--color-error-error-overlay`, `--color-error-error`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--radius-200`, `--space-200`, `--space-100`, `--color-text-icon-secondary`, `--type-size-body`, `--color-text-icon-placeholder`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-success-overlay`, `--color-success-fill`, `--color-content-on-surface`, `--color-error-overlay`, `--color-error-fill`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--radius-200`, `--spacing-200`, `--spacing-100`, `--color-content-secondary`, `--type-size-body`, `--color-content-placeholder`
 
 ## Accessibility
 
 - The label is a real <label htmlFor> — clicking it focuses the input; a labelless field must get aria-label (passed through to the input).
 - The helper is wired via aria-describedby, so guidance and errors are announced with the field; status="error" also sets aria-invalid.
-- Focus is conveyed by the typing border (--stroke-150 primary) — restyled, never removed.
+- Focus is conveyed by the typing border (--border-width-150 primary) — restyled, never removed.
 - required renders the visible "(required)" suffix *and* sets the native attribute.
 
 ## Do / Don't

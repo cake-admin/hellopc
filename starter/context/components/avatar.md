@@ -47,7 +47,7 @@ import { Avatar } from '@/hellopc/components/Avatar';
 
 ## Design tokens used
 
-`--radius-1000`, `--color-primary-primary-overlay`, `--color-text-icon-primary-on-surface`, `--type-size-subject`, `--font-weight-medium`, `--color-primary-primary`, `--color-text-icon-on-primary`, `--color-success-success`, `--stroke-100`, `--color-surfaces-container`, `--stroke-300`, `--space-025`, `--white`
+`--radius-1000`, `--color-primary-overlay`, `--color-content-accent-primary`, `--type-size-subject`, `--font-weight-medium`, `--color-primary-fill`, `--color-content-on-primary`, `--color-success-fill`, `--border-width-100`, `--color-surface-container`, `--border-width-300`, `--spacing-025`, `--white`
 
 ## Accessibility
 

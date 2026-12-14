@@ -32,14 +32,14 @@ Also accepts all `Omit<React.ComponentPropsWithoutRef<'nav'>, 'children'>` props
 
 ## Design tokens used
 
-`--color-success-success`, `--color-text-icon-inverse`, `--radius-1000`, `--stroke-200`, `--color-primary-primary`, `--color-text-icon-secondary`, `--type-size-body`, `--font-weight-regular`, `--color-text-icon-primary`, `--font-weight-medium`, `--type-size-caption`, `--stroke-100`, `--color-stroke-border`, `--space-050`, `--space-100`, `--space-200`
+`--color-success-fill`, `--color-content-inverse`, `--radius-1000`, `--border-width-200`, `--color-primary-fill`, `--color-content-secondary`, `--type-size-body`, `--font-weight-regular`, `--color-content-primary`, `--font-weight-medium`, `--type-size-caption`, `--border-width-100`, `--color-stroke-border`, `--spacing-050`, `--spacing-100`, `--spacing-200`
 
 ## Accessibility
 
 - The root is a <nav> landmark; default aria-label is "Progress" — override it when the page has more than one stepper.
 - Steps render in an ordered list; the current step gets aria-current="step".
 - Without onStepClick the stepper is display-only — no tab stops, no interactive roles on markers.
-- With onStepClick, non-current steps render as buttons with a restyled :focus-visible ring (--stroke-200 --color-primary-primary).
+- With onStepClick, non-current steps render as buttons with a restyled :focus-visible ring (--border-width-200 --color-primary-fill).
 - Markers are aria-hidden; the title text is the accessible name.
 
 ## Do / Don't

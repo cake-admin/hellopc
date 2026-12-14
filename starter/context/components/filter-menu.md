@@ -34,7 +34,7 @@ The multi-select menu behind one filter in the Filter Bar (Figma hellopc.table.f
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--radius-150`, `--elevation-3`, `--space-100`, `--space-200`, `--radius-200`, `--type-size-caption`, `--font-weight-regular`, `--color-text-icon-primary`, `--color-stroke-border-low`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--radius-150`, `--elevation-3`, `--spacing-100`, `--spacing-200`, `--radius-200`, `--type-size-caption`, `--font-weight-regular`, `--color-content-primary`, `--color-stroke-border-low`
 
 ## Accessibility
 

@@ -44,7 +44,7 @@ Also accepts all `Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'ty
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-success-success-overlay`, `--color-success-success`, `--color-text-icon-on-surface`, `--color-error-error-overlay`, `--color-error-error`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--color-text-icon-primary`, `--color-text-icon-placeholder`, `--color-text-icon-secondary`, `--type-size-body`, `--space-050`, `--space-100`, `--space-200`, `--radius-200`, `--radius-1000`, `--stroke-200`, `--elevation-3`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-success-overlay`, `--color-success-fill`, `--color-content-on-surface`, `--color-error-overlay`, `--color-error-fill`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--color-content-primary`, `--color-content-placeholder`, `--color-content-secondary`, `--type-size-body`, `--spacing-050`, `--spacing-100`, `--spacing-200`, `--radius-200`, `--radius-1000`, `--border-width-200`, `--elevation-3`
 
 ## Accessibility
 

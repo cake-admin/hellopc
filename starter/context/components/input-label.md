@@ -32,7 +32,7 @@ Also accepts all `Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'children'>`
 
 ## Design tokens used
 
-`--font-weight-medium`, `--color-text-icon-primary`, `--type-size-subject`, `--type-size-body`, `--font-weight-regular`, `--type-size-helper`, `--color-text-icon-placeholder`, `--color-text-icon-disabled`, `--space-050`, `--space-100`
+`--font-weight-medium`, `--color-content-primary`, `--type-size-subject`, `--type-size-body`, `--font-weight-regular`, `--type-size-helper`, `--color-content-placeholder`, `--color-content-disabled`, `--spacing-050`, `--spacing-100`
 
 ## Accessibility
 

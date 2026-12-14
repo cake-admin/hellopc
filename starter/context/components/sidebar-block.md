@@ -48,7 +48,7 @@ const [open, setOpen] = useState(true);
 
 ## Design tokens used
 
-`--radius-200`, `--color-surfaces-container-pop-windows`, `--color-surfaces-container-pop-web`, `--space-050`, `--space-025`, `--color-surfaces-on-container-high`
+`--radius-200`, `--color-surface-container-pop`, `--color-surface-deprecated-container-pop-web`, `--spacing-050`, `--spacing-025`, `--color-surface-on-container-high`
 
 ## Accessibility
 
