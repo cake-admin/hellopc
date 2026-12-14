@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
-import { Pencil, Share2, Trash2 } from 'lucide-react';
+import { Newspaper, Pencil, Share2, Trash2 } from 'lucide-react';
 
 import { DocumentTile, type DocumentTileProps } from './DocumentTile';
 
@@ -17,7 +17,7 @@ const MENU: DocumentTileProps['menu'] = [
 
 /* Layout chrome for stories (raw px is fine here — it's not the component). */
 const Frame = ({ layout, children }: { layout?: DocumentTileProps['layout']; children: React.ReactNode }) => (
-  <div style={{ width: layout === 'compact' ? 360 : 320, maxWidth: '100%' }}>{children}</div>
+  <div style={{ width: layout === 'tile' || layout == null ? 320 : 360, maxWidth: '100%' }}>{children}</div>
 );
 const Row = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'flex-start' }}>{children}</div>
@@ -26,7 +26,7 @@ const Stack = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>{children}</div>
 );
 const Caption = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ fontFamily: 'var(--font-family)', fontSize: 12, color: 'var(--color-text-icon-secondary)', marginBottom: 8 }}>
+  <div style={{ fontFamily: 'var(--font-family)', fontSize: 12, color: 'var(--color-content-secondary)', marginBottom: 8 }}>
     {children}
   </div>
 );
@@ -40,7 +40,7 @@ const meta = {
       description: {
         component: `
 A file or generated document — a report, an export, an attachment, an upload.
-Use the \`tile\` layout in grids (3–4 columns with \`--space-500\` gaps) where a
+Use the \`tile\` layout in grids (3–4 columns with \`--spacing-500\` gaps) where a
 preview helps people recognise the file, and the \`compact\` layout in lists,
 side panels, attachments, and upload results. Use \`Card\` for content that is
 not a file, and \`FileUpload\` for the drop zone that *starts* an upload.
@@ -70,29 +70,35 @@ multi-select \`Checkbox\` are the existing hello pc components.
 <DocumentTile layout="compact" status="uploading" progress={42} timeLeft="2 mins left" onCancel={cancel} fileName="Scan.pdf" />
 <DocumentTile layout="compact" status="uploaded" onRemove={remove} fileName="Scan.pdf" />
 <DocumentTile layout="compact" status="error" errorMessage="File is larger than 25 MB." onRetry={retry} fileName="Scan.pdf" />
-<DocumentTile fileName="Budget.xlsx" fileTypeIcon={<SheetIcon />} />
+<DocumentTile layout="list" fileName="Notes.docx" meta="Edited today" pinned menu={items} />
+<DocumentTile layout="list" fileName="Notes.docx" copied />
+<DocumentTile layout="compact" preview="system-icon" systemIcon={<Newspaper />} fileName="Weekly digest" />
+<DocumentTile fileName="Budget.xlsx" fileType="excel" />
 \`\`\`
 
 ## Design tokens used
 
 | Part · state | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-container\`, border \`--stroke-100\` \`--color-stroke-border\`, \`--elevation-0\` |
-| shape | tile \`--radius-300\`; compact \`--radius-200\`; icon block / photo badge (tile) \`--radius-150\`; photo badge (compact) \`--radius-50\` |
-| tile thumbnail (icon) | \`--color-surfaces-on-container\`, glyph \`--color-text-icon-secondary\` (160px tall, 48px glyph) |
-| compact icon block | \`--color-tonal-tonal\`, glyph \`--color-text-icon-on-tonal\` (40px, 24px glyph) |
-| compact icon block · error | \`--color-error-error-overlay\`, glyph \`--color-error-error\` |
-| photo file-type badge | \`--color-surfaces-container\`, \`--color-stroke-border\`, glyph \`--color-text-icon-secondary\` |
+| surface | \`--color-surface-container\`, border \`--border-width-100\` \`--color-stroke-border\`, \`--elevation-0\` |
+| list surface | none at rest (no border or shadow); hover \`--color-surface-on-container-low\` |
+| shape | tile \`--radius-300\`; compact / list \`--radius-200\`; icon block / photo badge (tile) \`--radius-150\`; photo badge (compact / list) \`--radius-050\` |
+| file-type icon | **FileTypeIcon** (\`--color-file-type-*\`), from \`fileType\` or the file name |
+| tile thumbnail (icon) | \`--color-surface-on-container\` (160px tall, 48px icon) |
+| compact / list icon block | \`--color-surface-on-container\` (40px, 24px icon); system icons \`--color-content-primary\` |
+| compact icon block · error | \`--color-error-overlay\` |
+| photo file-type badge | tile: \`--color-surface-container\` + \`--color-stroke-border\`; compact / list: 22px \`--color-surface-container\`, no border |
+| list pinned / copied | 14px pin \`--color-content-secondary\`; copied check + text \`--color-content-success\` (medium) |
 | hover (with \`href\` / \`onOpen\`) | \`--elevation-2\`; photo previews also \`--color-stroke-border-high\` |
-| focus | \`--stroke-300\` outline in \`--color-control-focus-ring\`, outside the tile |
-| selected | 2px \`--color-primary-primary\` (border + inset \`--stroke-100\` outline), no elevation |
-| tag | Badge \`violet\` · \`subtle\` (\`--color-badge-violet-light\`, \`--color-badge-text-icon-on-violet-light\`) |
-| file name | \`--color-text-icon-primary\`, \`--type-size-body\`, \`--font-weight-medium\`, 0.1px tracking |
-| meta | \`--color-text-icon-secondary\`, \`--type-size-caption\`, \`--font-weight-regular\`, 0.2px tracking |
-| actions | IconButton \`sm\` · \`ghost\` · \`secondary\` |
-| upload bar | ProgressBar \`hairline\`: track \`--color-stroke-border\`; fill \`--color-primary-primary\` / \`--color-success-success\` / \`--color-error-error\` |
+| focus | \`--border-width-300\` outline in \`--color-control-focus-ring\`, outside the tile |
+| selected | 2px \`--color-primary-fill\` (border + inset \`--border-width-100\` outline), no elevation |
+| tag | Badge \`violet\` · \`subtle\` (\`--color-accent-violet-light\`, \`--color-accent-on-violet-light\`) |
+| file name | \`--color-content-primary\`, \`--type-size-body\`, \`--font-weight-medium\`, 0.1px tracking |
+| meta | \`--color-content-secondary\`, \`--type-size-caption\`, \`--font-weight-regular\`, 0.2px tracking |
+| actions | IconButton \`ghost\` · \`secondary\`: \`sm\` (tile, compact), \`md\` (list) |
+| upload bar | ProgressBar \`hairline\`: track \`--color-stroke-border\`; fill \`--color-primary-fill\` / \`--color-success-fill\` / \`--color-error-fill\` |
 | upload helper | HelperString \`info\` / \`success\` / \`error\` tones |
-| spacing | tile body \`--space-300\` padding, \`--space-100\` gaps; compact \`--space-200\` padding + gap (\`--space-100\` end), \`--space-025\` name-to-meta; photo badge inset \`--space-200\` |
+| spacing | tile body \`--spacing-300\` padding, \`--spacing-100\` gaps; compact / list 56px rows, \`--spacing-100\` padding, \`--spacing-200\` gap, name-to-meta \`--spacing-025\` (compact) / \`--spacing-050\` (list); photo badge inset \`--spacing-200\` |
 
 ## Accessibility
 
@@ -119,9 +125,9 @@ multi-select \`Checkbox\` are the existing hello pc components.
 | Do | Don't |
 | --- | --- |
 | Keep the extension in \`fileName\` and put date, owner, or size in \`meta\`. | Put actions or links inside \`meta\` — use \`onDownload\` and \`menu\`. |
-| Use \`compact\` for upload results and attachment lists. | Use \`tile\` for long lists — previews cost vertical space. |
+| Use \`compact\` for upload results and attachments, \`list\` for long file lists. | Use \`tile\` for long lists — previews cost vertical space. |
 | Pass \`timeLeft\` and \`onCancel\` while uploading. | Leave a failed upload without \`errorMessage\` and \`onRetry\`. |
-| Swap \`fileTypeIcon\` for the product's app icon when there is one. | Rely on the photo alone to convey the file type. |
+| Let the file name pick the icon, or set \`fileType\`; swap \`fileTypeIcon\` only for a product's app icon. | Rely on the photo alone to convey the file type. |
 | Give every tile in a grid the same layout and preview mode. | Mix tile and compact layouts in one collection. |
 `,
       },
@@ -150,8 +156,22 @@ multi-select \`Checkbox\` are the existing hello pc components.
     onRetry: fn(),
   },
   argTypes: {
-    layout: { control: 'inline-radio', options: ['tile', 'compact'], table: { category: 'Appearance' } },
-    preview: { control: 'inline-radio', options: ['icon', 'photo'], table: { category: 'Appearance' } },
+    layout: { control: 'inline-radio', options: ['tile', 'compact', 'list'], table: { category: 'Appearance' } },
+    preview: {
+      control: 'inline-radio',
+      options: ['icon', 'photo', 'system-icon'],
+      table: { category: 'Appearance' },
+    },
+    fileType: {
+      control: 'select',
+      options: ['pdf', 'word', 'excel', 'powerPoint', 'txt', 'md', 'zip', 'audio', 'apk', 'folder', 'unknown'],
+      table: { category: 'Content' },
+    },
+    systemIcon: { control: false, table: { category: 'Content' } },
+    showTypeBadge: { control: 'boolean', table: { category: 'Appearance' } },
+    pinned: { control: 'boolean', table: { category: 'State' } },
+    copied: { control: 'boolean', table: { category: 'State' } },
+    copiedMessage: { control: 'text', table: { category: 'Content' } },
     fileName: { control: 'text', table: { category: 'Content' } },
     meta: { control: 'text', table: { category: 'Content' } },
     tag: { control: 'text', table: { category: 'Content' } },
@@ -203,7 +223,7 @@ export const Layouts: Story = {
     docs: {
       description: {
         story:
-          '`tile` (Figma 17309:141) is a card with a 160px thumbnail and a two-line name, for grids. `compact` (Figma 18908:488) is a row with a 40px tonal icon block and a one-line name, for lists and upload results. Both stretch to their container; the Figma specimens are 320 and 360 wide.',
+          '`tile` is a card with a 160px thumbnail and a two-line name, for grids. `compact` is a bordered 56px row with a 40px icon block and a one-line name, for attachments and upload results. `list` (new in 1.4.0) is the same row without a container, for long file lists. All stretch to their container; the Figma specimens are 320 and 360 wide.',
       },
     },
   },
@@ -215,7 +235,32 @@ export const Layouts: Story = {
       <Frame layout="compact">
         <DocumentTile {...args} layout="compact" />
       </Frame>
+      <Frame layout="list">
+        <DocumentTile {...args} layout="list" />
+      </Frame>
     </Row>
+  ),
+};
+
+export const ListStates: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'List rows (Figma 1.4.0 `layout=list`): `pinned` adds a pin before the meta line, and `copied` swaps the meta for a success check and "Copied" until you clear it. Hover fills `--color-surface-on-container-low`.',
+      },
+    },
+  },
+  render: (args) => (
+    <Frame layout="list">
+      <Stack>
+        <DocumentTile {...args} layout="list" fileName="Quarterly plan.docx" />
+        <DocumentTile {...args} layout="list" fileName="Pinned notes.md" pinned />
+        <DocumentTile {...args} layout="list" fileName="Copied link.pdf" copied />
+        <DocumentTile {...args} layout="list" preview="photo" fileName="Hero.png" />
+      </Stack>
+    </Frame>
   ),
 };
 
@@ -225,7 +270,7 @@ export const Previews: Story = {
     docs: {
       description: {
         story:
-          '`icon` shows the file-type glyph on `--color-surfaces-on-container` (tile) or `--color-tonal-tonal` (compact). `photo` shows `thumbnailSrc` cropped to fill, with the file-type glyph as a bordered badge so the type stays clear. Swap `fileTypeIcon` for an app icon when the product has one.',
+          '`icon` shows the full-color FileTypeIcon on `--color-surface-on-container`. `photo` shows `thumbnailSrc` cropped to fill, with the file-type icon as a badge (`showTypeBadge`) so the type stays clear. `system-icon` shows a monochrome `systemIcon` in `--color-content-primary`, for things that aren\'t files, like a generated digest.',
       },
     },
   },
@@ -245,6 +290,9 @@ export const Previews: Story = {
         </Frame>
         <Frame layout="compact">
           <DocumentTile {...args} layout="compact" preview="photo" />
+        </Frame>
+        <Frame layout="compact">
+          <DocumentTile {...args} layout="compact" preview="system-icon" systemIcon={<Newspaper />} />
         </Frame>
       </Row>
     </Stack>
@@ -296,7 +344,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'Hover lifts to `--elevation-2` (photo previews also darken the border to `--color-stroke-border-high`) and only applies when the tile opens something (`href` or `onOpen`). Focus is a 3px `--color-control-focus-ring` outline outside the tile — tab to a tile to see it. `selected` is a flat 2px `--color-primary-primary` border; add `onSelectedChange` to show a Checkbox for multi-select.',
+          'Hover lifts to `--elevation-2` (photo previews also darken the border to `--color-stroke-border-high`) and only applies when the tile opens something (`href` or `onOpen`). Focus is a 3px `--color-control-focus-ring` outline outside the tile — tab to a tile to see it. `selected` is a flat 2px `--color-primary-fill` border; add `onSelectedChange` to show a Checkbox for multi-select.',
       },
     },
   },
@@ -340,7 +388,7 @@ export const UploadStates: Story = {
     docs: {
       description: {
         story:
-          '`status="uploading"` shows a 4px primary bar with `timeLeft` and "NN% uploaded" in the info tone, plus cancel. `uploaded` shows a full success bar, "Uploaded successfully." and remove (×). `error` shows a full error bar, the `errorMessage` with an error icon, and retry; the compact icon block turns `--color-error-error-overlay`. Meta, download, and more are hidden while a status is shown.',
+          '`status="uploading"` shows a 4px primary bar with `timeLeft` and "NN% uploaded" in the info tone, plus cancel. `uploaded` shows a full success bar, "Uploaded successfully." and remove (×). `error` shows a full error bar, the `errorMessage` with an error icon, and retry; the compact icon block turns `--color-error-overlay`. Meta, download, and more are hidden while a status is shown.',
       },
     },
   },
@@ -374,7 +422,7 @@ export const AllVariants: Story = {
     docs: {
       description: {
         story:
-          'QA matrix of the 22 Figma variants: layout × preview × state (default, selected, uploading, uploaded, error). Hover and focus are live — hover or tab through. Audit it under light.a, dark.a, and win hct.',
+          'QA matrix of the Figma variants: layout × preview × state (default, selected, uploading, uploaded, error; list: default, pinned, copied). Hover and focus are live — hover or tab through. Audit it under light.a, dark.a, and the win hct themes.',
       },
     },
   },
@@ -386,16 +434,21 @@ export const AllVariants: Story = {
       ['uploaded', { status: 'uploaded' }],
       ['error', { status: 'error' }],
     ];
+    const listStates: Array<[string, Partial<DocumentTileProps>]> = [
+      ['default', {}],
+      ['pinned', { pinned: true }],
+      ['copied', { copied: true }],
+    ];
     return (
       <Stack>
-        {(['tile', 'compact'] as const).map((layout) =>
+        {(['tile', 'compact', 'list'] as const).map((layout) =>
           (['icon', 'photo'] as const).map((preview) => (
             <div key={`${layout}-${preview}`}>
               <Caption>
                 {layout} · {preview}
               </Caption>
               <Row>
-                {states
+                {(layout === 'list' ? listStates : states)
                   .filter(([, s]) => preview === 'icon' || s.status == null)
                   .map(([name, s]) => (
                     <Frame key={name} layout={layout}>

@@ -60,13 +60,13 @@ const [open, setOpen] = useState(false);
 
 | Part | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-container\` |
+| surface | \`--color-surface-container\` |
 | corner radius | \`--radius-400\` (24px) |
 | elevation | \`--elevation-5\` (Figma \`elevation/5\`) |
 | scrim · color | \`--color-overlay-scrim\` — a white-tinted veil in light (\`rgba(255, 255, 255, 0.6)\`), black-tinted in dark (\`rgba(0, 0, 0, 0.3)\`) |
 | scrim · blur | \`backdrop-filter: blur(12px)\` — fixed in both themes, not tokenized |
-| body gap | \`--space-100\` (8px) |
-| max height inset | \`--space-800\` (48px) |
+| body gap | \`--spacing-100\` (8px) |
+| max height inset | \`--spacing-800\` (48px) |
 | header / content / footer | composed \`ModalTitle\`, \`ModalContent\`, \`ModalFooter\` tokens |
 
 Figma node 105:5863 specifies a 448px default width that may grow to 640px.

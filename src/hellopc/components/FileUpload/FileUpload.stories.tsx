@@ -46,17 +46,17 @@ persists it.
 
 | Part · state | Tokens |
 | --- | --- |
-| resting dropzone | \`--color-stroke-border\`, \`--stroke-100\`, \`--radius-300\` |
-| hover | \`--color-tonal-tonal-lightest\` |
-| dragging | \`--color-tonal-tonal-overlay\`, \`--stroke-200\`, \`--color-text-icon-on-tonal\` |
-| loading | \`--color-tonal-tonal-overlay\`, \`--stroke-200\`, \`--color-text-icon-on-tonal\` |
-| media panel | \`--color-tonal-tonal\`, \`--radius-200\`, \`--color-text-icon-on-tonal\` |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
+| resting dropzone | \`--color-stroke-border\`, \`--border-width-100\`, \`--radius-300\` |
+| hover | \`--color-tonal-fill-lightest\` |
+| dragging | \`--color-tonal-overlay\`, \`--border-width-200\`, \`--color-content-on-tonal\` |
+| loading | \`--color-tonal-overlay\`, \`--border-width-200\`, \`--color-content-on-tonal\` |
+| media panel | \`--color-tonal-fill\`, \`--radius-200\`, \`--color-content-on-tonal\` |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
 | primary action | reused Button fill · primary token recipe |
-| delete action | \`--color-primary-primary\`, \`--color-primary-primary-overlay\` (hover glyph \`--color-text-icon-primary-on-surface\`), \`--radius-1000\` |
-| error chip | \`--color-warning-warn-overlay\`, \`--color-warning-warn\`, text \`--color-text-icon-on-surface\`, \`--radius-1000\` |
+| delete action | \`--color-primary-fill\`, \`--color-primary-overlay\` (hover glyph \`--color-content-accent-primary\`), \`--radius-1000\` |
+| error chip | \`--color-warning-overlay\`, \`--color-warning-fill\`, text \`--color-content-on-surface\`, \`--radius-1000\` |
 | restrictions | reused HelperString greyscale/warning/disabled token recipe |
-| layout | \`--space-100\`, \`--space-300\`, \`--space-800\`, \`--radius-300\` |
+| layout | \`--spacing-100\`, \`--spacing-300\`, \`--spacing-800\`, \`--radius-300\` |
 
 Figma intrinsic geometry is a maximum 480px-wide dropzone, 48px media panel,
 24px icon slots, 40px action controls, and a 24px dropzone radius.

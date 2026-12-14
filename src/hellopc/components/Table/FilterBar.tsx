@@ -33,21 +33,21 @@ const Root = styled.div`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   min-height: ${MIN_HEIGHT}px;
   /* py-8 px-16 from Figma 18225:314; Figma's bottom stroke sits inside the 48px
      frame, so the bottom padding gives up one stroke width. */
-  padding: var(--space-100) var(--space-300) calc(var(--space-100) - var(--stroke-100));
-  background: var(--color-surfaces-container);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-100) var(--spacing-300) calc(var(--spacing-100) - var(--border-width-100));
+  background: var(--color-surface-container);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
   font-family: var(--font-family);
 `;
 
 const Group = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   flex-shrink: 0;
 `;
 
@@ -58,7 +58,7 @@ const Group = styled.div`
 const Filters = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 

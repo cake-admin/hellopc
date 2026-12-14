@@ -150,7 +150,7 @@ const LINE_HEIGHT = 1.35;
 const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   min-width: ${MIN_WIDTH}px;
   max-width: ${MAX_WIDTH}px;
@@ -159,16 +159,16 @@ const Wrapper = styled.div`
 /**
  * The ring: a 2px gradient border (gradient/ai/<segment>/primary) drawn with
  * the padding-box / border-box background technique so the container fill
- * stays solid; Error swaps it for a solid `--color-error-error` ring.
+ * stays solid; Error swaps it for a solid `--color-error-fill` ring.
  */
 const Card = styled.form<{ $segment: AiSegment; $status: AiQueryInputStatus; $disabled: boolean }>`
   display: flex;
   flex-direction: column;
-  gap: ${(p) => (p.$status === 'error' ? 'var(--space-300)' : 'var(--space-600)')};
+  gap: ${(p) => (p.$status === 'error' ? 'var(--spacing-300)' : 'var(--spacing-600)')};
   margin: 0;
-  padding: var(--space-500);
+  padding: var(--spacing-500);
   border-radius: var(--radius-400);
-  border: var(--stroke-200) solid transparent;
+  border: var(--border-width-200) solid transparent;
   /* Figma drop shadow: 0 1px 2px color/elevation/drop-shadow-light (not an elevation/<n> style) */
   box-shadow: 0 1px 2px 0 var(--color-elevation-drop-shadow-light);
   font-family: var(--font-family);
@@ -176,36 +176,36 @@ const Card = styled.form<{ $segment: AiSegment; $status: AiQueryInputStatus; $di
   ${(p) =>
     p.$status === 'error'
       ? css`
-          background: var(--color-surfaces-container);
-          border-color: var(--color-error-error);
+          background: var(--color-surface-container);
+          border-color: var(--color-error-fill);
         `
       : css`
           background:
-            linear-gradient(var(--color-surfaces-container), var(--color-surfaces-container)) padding-box,
+            linear-gradient(var(--color-surface-container), var(--color-surface-container)) padding-box,
             ${aiGradient(p.$segment, 'primary')} border-box;
         `}
 
   ${(p) =>
     p.$disabled &&
     css`
-      background: var(--color-surfaces-container);
-      border-color: var(--color-disabled-disabled);
+      background: var(--color-surface-container);
+      border-color: var(--color-disabled-fill);
     `}
 `;
 
-/** Attachments row + text (Figma 1.3.0 "content": --space-300 between them). */
+/** Attachments row + text (Figma 1.3.0 "content": --spacing-300 between them). */
 const Content = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
-/** Figma "attachments": tiles wrap with --space-100 gaps. */
+/** Figma "attachments": tiles wrap with --spacing-100 gaps. */
 const Attachments = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const Field = styled.textarea<{ $segment: AiSegment; $maxRows: number }>`
@@ -222,17 +222,17 @@ const Field = styled.textarea<{ $segment: AiSegment; $maxRows: number }>`
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: ${LINE_HEIGHT};
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   caret-color: ${(p) => aiVar(p.$segment, 'flat')};
   max-height: ${(p) => `calc(${p.$maxRows} * ${LINE_HEIGHT} * var(--type-size-body))`};
 
   &::placeholder {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
     opacity: 1;
   }
   &:disabled {
     cursor: not-allowed;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
   }
 `;
 
@@ -241,14 +241,14 @@ const Toolbar = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-height: 32px;
 `;
 
 const ActionGroup = styled.div<{ $end?: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   ${(p) =>
     p.$end
       ? 'flex: 0 0 auto; justify-content: flex-end;'

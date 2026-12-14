@@ -42,7 +42,7 @@ import { RowsPerPage, Pagination } from '@/hellopc/components/Pagination';
 
 ## Design tokens used
 
-`--type-size-body`, `--font-weight-regular`, `--color-text-icon-primary`, `--space-300`, `--space-500`
+`--type-size-body`, `--font-weight-regular`, `--color-content-primary`, `--spacing-300`, `--spacing-500`
 
 ## Accessibility
 

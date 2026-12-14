@@ -20,9 +20,9 @@ const StyledButton = styled.button<{ $segment: AiSegment }>`
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   height: 32px;
-  padding: var(--space-100) var(--space-250) var(--space-100) var(--space-100);
+  padding: var(--spacing-100) var(--spacing-250) var(--spacing-100) var(--spacing-100);
   border: none;
   border-radius: var(--radius-1000);
   background: ${(p) => aiGradient(p.$segment, 'fill', BUTTON_GRADIENT_ANGLE)};
@@ -46,20 +46,20 @@ const StyledButton = styled.button<{ $segment: AiSegment }>`
     content: '';
     position: absolute;
     inset: -2px;
-    border: var(--stroke-300) solid var(--color-primary-primary);
+    border: var(--border-width-300) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }
   &:disabled {
-    background: var(--color-disabled-disabled);
-    color: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 
   & > svg {
     flex: none;
-    width: var(--space-300);
-    height: var(--space-300);
+    width: var(--spacing-300);
+    height: var(--spacing-300);
   }
 `;
 

@@ -2,6 +2,8 @@ import React from 'react';
 import { Tooltip as RadixTooltip } from 'radix-ui';
 import styled from 'styled-components';
 
+import { ARROW_HEIGHT, ARROW_WIDTH, ArrowAnchor, SoftArrowSvg } from './SoftArrow';
+
 const Trigger = styled(RadixTooltip.Trigger)`
   all: unset;
   display: inline-flex;
@@ -10,18 +12,25 @@ const Trigger = styled(RadixTooltip.Trigger)`
   cursor: help;
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
 const Content = styled(RadixTooltip.Content)`
+  position: relative;
   z-index: 1100;
   box-sizing: border-box;
-  padding: var(--space-100) var(--space-200);
+  padding: var(--spacing-100) var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-inverse-container);
-  color: var(--color-text-icon-inverse);
+  /* Figma 1.4.0 hellopc.simple.tooltip: the color/inverse/* set, like toasts.
+     The 1px inverse/stroke/borderHidden edge is transparent in light/dark and
+     WindowText in win hct, where shadows don't render. */
+  border: var(--border-width-100) solid var(--color-inverse-stroke-border-hidden);
+  background: var(--color-inverse-surface-container-blur);
+  backdrop-filter: blur(45px);
+  -webkit-backdrop-filter: blur(45px);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
@@ -40,7 +49,7 @@ const Content = styled(RadixTooltip.Content)`
   @keyframes tooltip-in {
     from {
       opacity: 0;
-      transform: translateY(var(--space-025));
+      transform: translateY(var(--spacing-025));
     }
     to {
       opacity: 1;
@@ -88,6 +97,14 @@ export interface SimpleTooltipProps {
   sideOffset?: number;
   /** Maximum tooltip width (number = px). @default 280 */
   maxWidth?: number | string;
+  /**
+   * Shows the soft arrow pointing at the trigger (Figma 1.4.0 `arrow`
+   * placements). It sits on the edge facing the trigger, so `side="top"` puts
+   * it on the bottom edge; `align` moves it to the start or end. Off by default
+   * (Figma `arrow=none`).
+   * @default false
+   */
+  arrow?: boolean;
 }
 
 /**
@@ -111,6 +128,7 @@ export const SimpleTooltip = React.forwardRef<HTMLDivElement, SimpleTooltipProps
       align = 'center',
       sideOffset = 8,
       maxWidth = 280,
+      arrow = false,
     },
     ref,
   ) => (
@@ -133,10 +151,19 @@ export const SimpleTooltip = React.forwardRef<HTMLDivElement, SimpleTooltipProps
             ref={ref}
             side={side}
             align={align}
-            sideOffset={sideOffset}
+            sideOffset={arrow ? sideOffset + ARROW_HEIGHT : sideOffset}
             style={{ maxWidth }}
           >
             {children}
+            {arrow ? (
+              /* Figma: 9px from the corner at start/end (20px art at x=6). */
+              <ArrowAnchor $w={ARROW_WIDTH} $h={ARROW_HEIGHT} $inset={9} aria-hidden>
+                <SoftArrowSvg
+                  surface="var(--color-inverse-surface-container-blur)"
+                  stroke="var(--color-inverse-stroke-border-hidden)"
+                />
+              </ArrowAnchor>
+            ) : null}
           </Content>
         </RadixTooltip.Portal>
       </RadixTooltip.Root>

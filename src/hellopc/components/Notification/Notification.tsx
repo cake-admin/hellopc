@@ -28,7 +28,7 @@ const Card = styled.article<{ $flush: boolean }>`
      sibling) so a normal message fits without cramping. The card still fills
      whatever narrower width its container gives it. */
   max-width: 480px;
-  background: var(--color-surfaces-on-container-high);
+  background: var(--color-surface-on-container-high);
 
   /* Standalone (default): rounded corners + the Figma "elevation/0" resting
      drop shadow (0 1px 2px light + 0 0 4px heavy) so the card lifts off the
@@ -49,10 +49,10 @@ const Structure = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   min-width: 0;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
 `;
 
 const ContentRow = styled.div`
@@ -60,7 +60,7 @@ const ContentRow = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
   width: 100%;
   min-width: 0;
 `;
@@ -69,28 +69,28 @@ const IconAndText = styled.div`
   display: flex;
   flex: 1 1 0%;
   align-items: flex-start;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
 /* Cancel ModalIcon's 4px state-layer inset — the notification icon slot is a
    tight 24×24 (Figma 113:5549), like Toast's status icon. */
 const StatusIcon = styled(ModalIcon)`
-  margin: calc(-1 * var(--space-050));
+  margin: calc(-1 * var(--spacing-050));
 `;
 
 const Text = styled.div`
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
-  gap: var(--space-075);
+  gap: var(--spacing-075);
   min-width: 0;
 `;
 
 const Title = styled.p`
   margin: 0;
   width: 100%;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
@@ -100,7 +100,7 @@ const Title = styled.p`
 const Description = styled.p`
   margin: 0;
   width: 100%;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -113,19 +113,19 @@ const Footer = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   min-width: 0;
   /* Indent past the 24px icon + 16px gap so the metadata + actions align
      under the text column, not the icon. */
-  padding-left: var(--space-700);
+  padding-left: var(--spacing-700);
 `;
 
 const MetaLine = styled.span`
   display: inline-flex;
   flex: 1 1 0%;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
@@ -134,21 +134,21 @@ const MetaLine = styled.span`
 
 /** The unread indicator — "New" in the error/red token per Figma. */
 const Unread = styled.span`
-  color: var(--color-error-error);
+  color: var(--color-error-fill);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.1px;
   white-space: nowrap;
 `;
 
 const Timestamp = styled.span`
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   white-space: nowrap;
 `;
 
 const Sep = styled.span`
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Actions = styled.div`
@@ -156,7 +156,7 @@ const Actions = styled.div`
   flex: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 

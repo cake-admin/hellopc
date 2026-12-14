@@ -38,14 +38,14 @@ A compact, numeric-only select for small closed ranges — page size, quantity c
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-text-icon-placeholder`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-text-icon-primary`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--radius-200`, `--elevation-3`, `--radius-50`, `--color-text-icon-secondary`, `--color-tonal-tonal-secondary-overlay-hover`, `--color-text-icon-on-tonal-secondary`, `--color-tonal-tonal-overlay`, `--color-text-icon-on-tonal`, `--color-text-icon-disabled`, `--space-100`, `--space-025`, `--space-050`, `--font-family`, `--font-weight-medium`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-content-placeholder`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-content-primary`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--radius-200`, `--elevation-3`, `--radius-050`, `--color-content-secondary`, `--color-tonal-secondary-overlay-hover`, `--color-content-on-tonal-secondary`, `--color-tonal-overlay`, `--color-content-on-tonal`, `--color-content-disabled`, `--spacing-100`, `--spacing-025`, `--spacing-050`, `--font-family`, `--font-weight-medium`
 
 ## Accessibility
 
 - Radix renders a real listbox: the trigger has role="combobox", options have role="option", and the current value is announced.
 - Keyboard: open with Space/Enter/↑/↓, move with the arrows, type-ahead to jump, Enter to choose, Escape to close — all provided by Radix.
 - The label is a real <label htmlFor>; a labelless field must get an aria-label. The helper is wired via aria-describedby.
-- Focus is conveyed by the primary border (--stroke-150) — restyled, never removed.
+- Focus is conveyed by the primary border (--border-width-150) — restyled, never removed.
 
 ## Do / Don't
 

@@ -33,7 +33,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLElement>, 'children'>` props.
 
 ## Design tokens used
 
-`--color-text-icon-secondary`, `--type-size-body`, `--color-text-icon-primary`, `--color-text-icon-link`, `--color-text-icon-placeholder`, `--type-size-caption`, `--space-300`, `--space-050`, `--space-025`, `--space-200`
+`--color-content-secondary`, `--type-size-body`, `--color-content-primary`, `--color-content-link`, `--color-content-placeholder`, `--type-size-caption`, `--spacing-300`, `--spacing-050`, `--spacing-025`, `--spacing-200`
 
 ## Accessibility
 

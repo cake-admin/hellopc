@@ -19,7 +19,7 @@ const markStyles = css`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-icon-inverse);
+  color: var(--color-content-inverse);
   & > svg {
     width: 16px;
     height: 16px;
@@ -38,8 +38,8 @@ const Box = styled.span`
   box-sizing: border-box;
   width: 18px;
   height: 18px;
-  border-radius: var(--radius-50);
-  border: var(--stroke-150) solid var(--color-text-icon-secondary);
+  border-radius: var(--radius-050);
+  border: var(--border-width-150) solid var(--color-content-secondary);
   background: transparent;
   display: inline-flex;
   align-items: center;
@@ -65,17 +65,17 @@ const stateStyles = css`
   /* Checked / indeterminate: solid primary box. */
   &[data-state='checked'] ${Box},
   &[data-state='indeterminate'] ${Box} {
-    background: var(--color-primary-primary);
-    border-color: var(--color-primary-primary);
+    background: var(--color-primary-fill);
+    border-color: var(--color-primary-fill);
   }
 
   /* Disabled: muted filled box; the mark (if any) dims too. */
   &[data-disabled] ${Box} {
-    background: var(--color-disabled-disabled-inverse);
-    border-color: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill-inverse);
+    border-color: var(--color-disabled-fill);
   }
   &[data-disabled] .cb-mark {
-    color: var(--color-disabled-disabled);
+    color: var(--color-disabled-fill);
   }
 
   /* Show the check when checked, the dash when indeterminate. */
@@ -97,14 +97,14 @@ const Root = styled(RadixCheckbox.Root)`
 
   /* Unchecked hover: a translucent primary fill inside the box. */
   &[data-state='unchecked']:hover:not([data-disabled]) ${Box} {
-    background: var(--color-primary-primary-overlay);
+    background: var(--color-primary-overlay);
   }
 
   /* Checked / indeterminate hover: the box deepens. */
   &[data-state='checked']:hover:not([data-disabled]) ${Box},
   &[data-state='indeterminate']:hover:not([data-disabled]) ${Box} {
-    background: var(--color-primary-primary-hover);
-    border-color: var(--color-primary-primary-hover);
+    background: var(--color-primary-fill-hover);
+    border-color: var(--color-primary-fill-hover);
   }
 
   &[data-disabled] {
@@ -116,7 +116,7 @@ const Root = styled(RadixCheckbox.Root)`
     content: '';
     position: absolute;
     inset: 1px;
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    border: var(--border-width-150) solid var(--color-primary-fill);
     border-radius: var(--radius-100);
     pointer-events: none;
   }
@@ -125,14 +125,14 @@ const Root = styled(RadixCheckbox.Root)`
 const Label = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: pointer;
 
   &:has([data-disabled]) {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     cursor: not-allowed;
   }
 `;

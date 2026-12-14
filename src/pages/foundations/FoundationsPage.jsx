@@ -40,7 +40,7 @@ const ROOKERY = `'Rookery New', Rookery, var(--font-family)`;
 /**
  * Match `scripts/build-hellopc-css-vars.mjs` exactly.
  * CamelCase → kebab (`primaryHover` → `primary-hover`); underscores stay
- * (`1_Data` → `1_data`), so data palette vars resolve as `--color-data-1_data`.
+ * (`1_Data` → `1_data`), so data palette vars resolve as `--color-data-series1`.
  */
 const toCssKebab = (value) =>
   String(value)
@@ -161,8 +161,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -182,10 +182,10 @@ const Content = styled.section`
   width: 100%;
   box-sizing: border-box;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
@@ -195,7 +195,7 @@ const Layout = styled(VerticalTabs)`
   display: grid !important;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: none;
   flex: 1;
@@ -215,7 +215,7 @@ const Panel = styled(VerticalTabsContent)`
   grid-column: 2;
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -243,13 +243,13 @@ const SectionTitle = styled.h2`
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
   letter-spacing: -0.4px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const SectionCopy = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   max-width: 40rem;
 `;
 
@@ -260,45 +260,45 @@ const Para = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const PreviewPanel = styled.div`
   width: 100%;
   border-radius: var(--radius-300);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  background: var(--color-surfaces-container);
-  padding: var(--space-400);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  padding: var(--spacing-400);
   box-sizing: border-box;
   font-family: ${ROOKERY};
 `;
 
 const GroupBlock = styled.div`
   & + & {
-    margin-top: var(--space-500);
+    margin-top: var(--spacing-500);
   }
 `;
 
 const GroupLabel = styled.h3`
-  margin: 0 0 var(--space-200);
+  margin: 0 0 var(--spacing-200);
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const SwatchGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 const SwatchCard = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -307,7 +307,7 @@ const Swatch = styled.div`
   height: 48px;
   border-radius: var(--radius-150);
   background: ${(p) => p.$color};
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   box-sizing: border-box;
 `;
 
@@ -315,16 +315,16 @@ const SwatchName = styled.span`
   font-family: ${ROOKERY};
   font-size: 11px;
   line-height: 1.3;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   overflow-wrap: anywhere;
 `;
 
 const ScaleRow = styled.div`
   display: flex;
-  gap: var(--space-400);
+  gap: var(--spacing-400);
   align-items: baseline;
-  padding: var(--space-200) 0;
-  border-top: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-200) 0;
+  border-top: var(--border-width-100) solid var(--color-stroke-border);
 
   &:first-child {
     border-top: none;
@@ -341,14 +341,14 @@ const ScaleRole = styled.div`
   font-family: ${ROOKERY};
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const ScaleDetail = styled.div`
   margin-top: 2px;
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const ScaleSample = styled.div`
@@ -358,15 +358,15 @@ const ScaleSample = styled.div`
   font-size: ${(p) => p.$fontSize};
   font-weight: ${(p) => p.$fontWeight};
   line-height: ${(p) => p.$lineHeight};
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const TokenBarRow = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
-  padding: var(--space-150) 0;
-  border-top: var(--stroke-100) solid var(--color-stroke-border);
+  gap: var(--spacing-300);
+  padding: var(--spacing-150) 0;
+  border-top: var(--border-width-100) solid var(--color-stroke-border);
 
   &:first-of-type {
     border-top: none;
@@ -378,7 +378,7 @@ const TokenBarMeta = styled.div`
   flex-shrink: 0;
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const TokenBarPx = styled.span`
@@ -386,7 +386,7 @@ const TokenBarPx = styled.span`
   flex-shrink: 0;
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const TokenBar = styled.span`
@@ -394,14 +394,14 @@ const TokenBar = styled.span`
   height: 14px;
   width: ${(p) => p.$px}px;
   max-width: 100%;
-  background: var(--color-primary-primary);
-  border-radius: var(--radius-50);
+  background: var(--color-primary-fill);
+  border-radius: var(--radius-050);
 `;
 
 const RadiusGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-400);
+  gap: var(--spacing-400);
 `;
 
 const RadiusCard = styled.div`
@@ -411,36 +411,36 @@ const RadiusCard = styled.div`
 const RadiusSwatch = styled.div`
   width: 72px;
   height: 72px;
-  background: var(--color-primary-primary-overlay);
-  border: var(--stroke-200) solid var(--color-primary-primary);
+  background: var(--color-primary-overlay);
+  border: var(--border-width-200) solid var(--color-primary-fill);
   border-radius: ${(p) => p.$px}px;
 `;
 
 const RadiusLabel = styled.div`
-  margin-top: var(--space-100);
+  margin-top: var(--spacing-100);
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const StrokeSample = styled.div`
   width: 180px;
   max-width: 100%;
-  border-top: ${(p) => p.$px}px solid var(--color-primary-primary);
+  border-top: ${(p) => p.$px}px solid var(--color-primary-fill);
 `;
 
 const ElevationGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-400);
-  padding: var(--space-400);
+  gap: var(--spacing-400);
+  padding: var(--spacing-400);
   border-radius: var(--radius-300);
-  background: var(--color-surfaces-canvas);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-canvas);
+  border: var(--border-width-100) solid var(--color-stroke-border);
 `;
 
 const ElevationCard = styled.div`
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   border-radius: var(--radius-300);
   box-shadow: ${(p) => `var(--elevation-${p.$level})`};
   height: 88px;
@@ -448,21 +448,21 @@ const ElevationCard = styled.div`
   place-items: center;
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const ElevationCaption = styled.div`
-  margin-top: var(--space-200);
+  margin-top: var(--spacing-200);
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   text-align: center;
 `;
 
 const SurfaceStages = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const SurfaceStage = styled.div`
@@ -472,13 +472,13 @@ const SurfaceStage = styled.div`
 
 const SurfaceStageCanvas = styled.div`
   border-radius: var(--radius-200);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   background-image: ${(p) => `url(${p.$wallpaper})`};
   background-size: cover;
   background-position: center;
   display: grid;
   place-items: center;
-  padding: var(--space-500) var(--space-400);
+  padding: var(--spacing-500) var(--spacing-400);
 `;
 
 const BlurSurface = styled.div`
@@ -488,8 +488,8 @@ const BlurSurface = styled.div`
   border-radius: var(--radius-300);
   background: ${(p) =>
     p.$high
-      ? 'var(--color-surfaces-container-blur-high)'
-      : 'var(--color-surfaces-container-blur)'};
+      ? 'var(--color-surface-container-blur-high)'
+      : 'var(--color-surface-container-blur)'};
   border: ${(p) =>
     p.$high ? '8px solid var(--color-stroke-border-container-os)' : 'none'};
   background-clip: ${(p) => (p.$high ? 'padding-box' : 'border-box')};
@@ -500,43 +500,43 @@ const BlurSurface = styled.div`
 `;
 
 const SurfaceCaption = styled.div`
-  margin-top: var(--space-150);
+  margin-top: var(--spacing-150);
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   text-align: center;
 `;
 
 const RecipeList = styled.ul`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const RecipeItem = styled.li`
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 
   code {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 `;
 
 const VoiceGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const VoiceCardInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-150);
-  padding: var(--space-400);
+  gap: var(--spacing-150);
+  padding: var(--spacing-400);
   box-sizing: border-box;
 `;
 
@@ -546,7 +546,7 @@ const VoiceCardTitle = styled.h3`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const VoiceCardBody = styled.p`
@@ -556,13 +556,13 @@ const VoiceCardBody = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const VoiceSubsection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const VoiceSubhead = styled.h3`
@@ -571,31 +571,31 @@ const VoiceSubhead = styled.h3`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const DoDontGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const DoDontInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
-  padding: var(--space-400);
+  gap: var(--spacing-200);
+  padding: var(--spacing-400);
   box-sizing: border-box;
 `;
 
 const DoDontHeader = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: var(--space-100);
-  padding-bottom: var(--space-200);
-  border-bottom: var(--stroke-200) solid
-    ${(p) => (p.$ok ? 'var(--color-success-success)' : 'var(--color-error-error)')};
-  color: ${(p) => (p.$ok ? 'var(--color-success-success)' : 'var(--color-error-error)')};
+  gap: var(--spacing-100);
+  padding-bottom: var(--spacing-200);
+  border-bottom: var(--border-width-200) solid
+    ${(p) => (p.$ok ? 'var(--color-success-fill)' : 'var(--color-error-fill)')};
+  color: ${(p) => (p.$ok ? 'var(--color-success-fill)' : 'var(--color-error-fill)')};
   font-family: ${ROOKERY};
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);
@@ -614,7 +614,7 @@ const DoDontExample = styled.div`
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   max-width: ${(p) => (p.$narrow ? '12rem' : 'none')};
 `;
 
@@ -632,7 +632,7 @@ const InlineToastShell = ({ children }) => (
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        gap: 'var(--space-300)',
+        gap: 'var(--spacing-300)',
         width: '100%',
         maxWidth: 640,
         margin: 0,
@@ -828,8 +828,8 @@ const SurfaceRecipe = ({ high }) => (
         fill:{' '}
         <code>
           {high
-            ? '--color-surfaces-container-blur-high'
-            : '--color-surfaces-container-blur'}
+            ? '--color-surface-container-blur-high'
+            : '--color-surface-container-blur'}
         </code>
       </RecipeItem>
       {high ? (

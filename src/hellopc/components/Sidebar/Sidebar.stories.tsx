@@ -10,9 +10,9 @@ import { SidebarBlock } from './SidebarBlock';
 const Panel = ({ title }: { title: string }) => (
   <div
     style={{
-      padding: 'var(--space-300)',
+      padding: 'var(--spacing-300)',
       borderRadius: 'var(--radius-300)',
-      background: 'var(--color-surfaces-on-container-high)',
+      background: 'var(--color-surface-on-container-high)',
       minWidth: 240,
       fontFamily: 'var(--font-family)',
       fontSize: 'var(--type-size-body)',
@@ -61,7 +61,7 @@ imports.
 > rather than inheriting.
 
 The rail's spacing comes from the assembled sidebar (node 160:9406): rows are
-stacked with a \`--space-050\` (4px) gap and the rail carries **no padding of its
+stacked with a \`--spacing-050\` (4px) gap and the rail carries **no padding of its
 own** — the inset comes from whatever wraps it, normally \`SidebarNav\`.
 
 **Scrolling.** \`SidebarList\` doesn't scroll by itself; it grows to fit its rows.
@@ -76,7 +76,7 @@ yourself — the simplest way is the same \`Scrollbar\` element:
 \`\`\`
 
 Note that Radix positions ScrollArea scrollbars **absolutely over** the
-viewport, so reserve the bar's track (\`--space-200\`) on the row list or the rows
+viewport, so reserve the bar's track (\`--spacing-200\`) on the row list or the rows
 will run underneath it.
 
 ## Usage
@@ -104,10 +104,10 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| root layout | \`display: flex\`, \`--space-500\` (24px) rail↔panel gap |
-| rail | column, \`--space-050\` (4px) between rows, no padding of its own |
-| panel | \`--type-size-body\`, \`--color-text-icon-primary\` |
-| panel focus ring | \`--stroke-200\` \`--color-primary-primary\` at \`--space-025\` offset |
+| root layout | \`display: flex\`, \`--spacing-500\` (24px) rail↔panel gap |
+| rail | column, \`--spacing-050\` (4px) between rows, no padding of its own |
+| panel | \`--type-size-body\`, \`--color-content-primary\` |
+| panel focus ring | \`--border-width-200\` \`--color-primary-fill\` at \`--spacing-025\` offset |
 
 Row-level tokens live on the row components.
 

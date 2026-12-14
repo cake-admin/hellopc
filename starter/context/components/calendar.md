@@ -22,6 +22,7 @@ Calendar is the hello pc date panel (Figma &calendar, node 4890:20174): a compac
 | `onToday` | `() => void` | `'Choose date' */` | Accessible name for the panel. |
 | `onCancel` | `() => void` | — | Footer Cancel. |
 | `onConfirm` | `(next: Date \| CalendarRangeValue \| null) => void` | — | Footer OK. Receives the draft single date or range. |
+| `alert` | `React.ReactNode` | — | Inline alert above the footer (Figma 1.4.0 show alert), e.g. "Dates after Dec 31 can't be booked." A string renders as an info InlineNotification; pass your own InlineNotification for another status, a title or actions. |
 
 
 ## Usage
@@ -37,12 +38,12 @@ Calendar is the hello pc date panel (Figma &calendar, node 4890:20174): a compac
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--radius-400`, `--elevation-3`, `--stroke-100`, `--color-stroke-border`, `--space-300`, `--space-100`, `--space-200`, `--type-size-body`, `--font-weight-bold`, `--color-text-icon-primary`, `--type-size-caption`, `--color-text-icon-placeholder`, `--color-secondary-secondary-overlay`, `--color-text-icon-on-surface`, `--color-tonal-tonal`, `--color-text-icon-on-tonal-inverse`, `--radius-1000`, `--color-tonal-tonal-lightest`, `--space-600`, `--space-025`
+`--color-surface-container`, `--radius-400`, `--elevation-3`, `--border-width-100`, `--color-stroke-border`, `--spacing-300`, `--spacing-100`, `--spacing-200`, `--type-size-body`, `--font-weight-bold`, `--color-content-primary`, `--type-size-caption`, `--color-content-disabled`, `--color-secondary-overlay`, `--color-on-tint-surface-inverse-container`, `--color-primary-fill`, `--color-on-tint-primary-fill`, `--color-content-on-tonal-inverse`, `--color-tonal-fill`, `--radius-1000`, `--color-tonal-fill-lightest`, `--spacing-600`, `--spacing-025`
 
 ## Accessibility
 
 - The panel is a role="dialog" labelled "Choose date" (override with aria-label). Days sit in a role="grid" named by the visible month.
-- Selected days set aria-selected; today sets aria-current="date".
+- Selected days set aria-selected; today sets aria-current="date" and shows a dot under the number, so it isn't marked by color alone.
 - Month and Year buttons are aria-pressed while that picker is open. Prev/next IconButtons have view-specific names (month, year, or year page).
 - Footer actions are real hello pc Buttons. Focus rings use the primary stroke token; never remove them.
 
@@ -58,6 +59,6 @@ Calendar is the hello pc date panel (Figma &calendar, node 4890:20174): a compac
 ---
 
 - Behaviour comes from a Radix primitive; hello pc owns the visuals.
-- Related: Button, IconButton.
+- Related: Button, IconButton, InlineNotification.
 - Source: `src/hellopc/components/DateInput/`
 - Storybook: <https://cake.lenovo.com/storybook/?path=/docs/components-calendar--docs>

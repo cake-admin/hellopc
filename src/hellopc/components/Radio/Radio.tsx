@@ -24,7 +24,7 @@ const Glyph = styled.span`
   height: 16px;
   flex-shrink: 0;
   border-radius: var(--radius-1000);
-  border: var(--stroke-200) solid var(--color-text-icon-secondary);
+  border: var(--border-width-200) solid var(--color-content-secondary);
   background: transparent;
   display: inline-flex;
   align-items: center;
@@ -38,7 +38,7 @@ const Dot = styled(RadixRadioGroup.Indicator)`
   width: 8px;
   height: 8px;
   border-radius: var(--radius-1000);
-  background: var(--color-primary-primary);
+  background: var(--color-primary-fill);
   transition: background 120ms ease;
 `;
 
@@ -57,18 +57,18 @@ const Item = styled(RadixRadioGroup.Item)`
   cursor: pointer;
 
   &:hover:not([data-disabled]) {
-    background: var(--color-surfaces-primary);
+    background: var(--color-surface-primary-tint);
   }
 
   /* Checked: primary ring + dot, deepening on hover. */
   &[data-state='checked'] ${Glyph} {
-    border-color: var(--color-primary-primary);
+    border-color: var(--color-primary-fill);
   }
   &[data-state='checked']:hover:not([data-disabled]) ${Glyph} {
-    border-color: var(--color-primary-primary-hover);
+    border-color: var(--color-primary-fill-hover);
   }
   &[data-state='checked']:hover:not([data-disabled]) ${Dot} {
-    background: var(--color-primary-primary-hover);
+    background: var(--color-primary-fill-hover);
   }
 
   /* Disabled: filled disc with a muted ring (and a muted dot when checked). */
@@ -76,11 +76,11 @@ const Item = styled(RadixRadioGroup.Item)`
     cursor: not-allowed;
   }
   &[data-disabled] ${Glyph} {
-    border-color: var(--color-disabled-disabled);
-    background: var(--color-disabled-disabled-inverse);
+    border-color: var(--color-disabled-fill);
+    background: var(--color-disabled-fill-inverse);
   }
   &[data-disabled] ${Dot} {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
   }
 
   /* Focus ring: 20px (inset 2px), restyled — never removed. */
@@ -88,7 +88,7 @@ const Item = styled(RadixRadioGroup.Item)`
     content: '';
     position: absolute;
     inset: 2px;
-    border: var(--stroke-200) solid var(--color-primary-primary);
+    border: var(--border-width-200) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }
@@ -97,14 +97,14 @@ const Item = styled(RadixRadioGroup.Item)`
 const Label = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: pointer;
 
   &:has([data-disabled]) {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     cursor: not-allowed;
   }
 `;
@@ -113,11 +113,11 @@ const Root = styled(RadixRadioGroup.Root)`
   all: unset;
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 
   &[data-orientation='horizontal'] {
     flex-direction: row;
-    gap: var(--space-300);
+    gap: var(--spacing-300);
   }
 `;
 

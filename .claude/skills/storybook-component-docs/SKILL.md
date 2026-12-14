@@ -56,12 +56,12 @@ src/hellopc/components/<Component>/
    value is a `var()` reference to the generated token layer
    (`src/hellopc/tokens/hellopc-vars.css`, built by `npm run build:hellopc-vars`,
    mode-scoped by `[data-theme]`), consumed inside styled-components:
-   - colors: `var(--color-<group>-<token>)` (e.g. `var(--color-primary-primary-hover)`) —
+   - colors: `var(--color-<group>-<token>)` (e.g. `var(--color-primary-fill-hover)`) —
      names mirror the Figma variables 1:1
-   - spacing: `var(--space-025 … --space-1000)` (Figma `Spacing/<bucket>/space-*`, 2–80px)
-   - radius: `var(--radius-50 … --radius-1000)` (`--radius-1000` = 999px pill/circle)
-   - stroke widths: `var(--stroke-100 … --stroke-600)` (1–6px — borders,
-     outlines; focus rings use `--stroke-300`, Switch's ring `--stroke-200`)
+   - spacing: `var(--spacing-025 … --spacing-1000)` (Figma `Spacing/<bucket>/space-*`, 2–80px)
+   - radius: `var(--radius-050 … --radius-1000)` (`--radius-1000` = 999px pill/circle)
+   - stroke widths: `var(--border-width-100 … --border-width-600)` (1–6px — borders,
+     outlines; focus rings use `--border-width-300`, Switch's ring `--border-width-200`)
    - type: `var(--font-family)`, `var(--font-weight-*)`, `var(--type-size-<role>)`
    - shadows: `var(--elevation-0 … --elevation-5)` (Figma `elevation/<n>`; see
      Foundations/Elevation for which level a surface takes). `--elevation-low`

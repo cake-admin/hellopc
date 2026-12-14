@@ -27,12 +27,12 @@ export interface AiFeedbackProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 const Root = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
 `;
 
 const Group = styled(RadixToggleGroup.Root)`
   display: inline-flex;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
 `;
 
 /** 24px round toggle (Figma hellopc.ai.feedback 17312:418). Default matches
@@ -49,19 +49,21 @@ const Thumb = styled(RadixToggleGroup.Item)`
   border: none;
   border-radius: var(--radius-1000);
   background: transparent;
-  color: var(--color-secondary-secondary);
+  color: var(--color-secondary-fill);
   cursor: pointer;
   transition: background-color 120ms ease;
 
   &:hover {
-    background: var(--color-secondary-secondary-overlay);
+    background: var(--color-secondary-overlay);
+    color: var(--color-on-tint-secondary-fill);
   }
   &:active {
-    background: var(--color-secondary-secondary-overlay-hover);
+    background: var(--color-secondary-overlay-hover);
+    color: var(--color-on-tint-secondary-fill);
   }
   &[data-state='on'] {
-    background: var(--color-tonal-tonal-secondary-overlay);
-    color: var(--color-text-icon-on-tonal-secondary);
+    background: var(--color-tonal-secondary-overlay);
+    color: var(--color-content-on-tonal-secondary);
   }
   &[data-state='on'] svg {
     fill: currentColor;
@@ -73,14 +75,14 @@ const Thumb = styled(RadixToggleGroup.Item)`
     content: '';
     position: absolute;
     inset: -2px;
-    border: var(--stroke-300) solid var(--color-primary-primary);
+    border: var(--border-width-300) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }
 
   & > svg {
-    width: var(--space-300);
-    height: var(--space-300);
+    width: var(--spacing-300);
+    height: var(--spacing-300);
   }
 `;
 

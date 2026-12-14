@@ -45,19 +45,19 @@ controlled through \`rangeValue\` / \`onRangeValueChange\`.
 
 | Part · state | Tokens |
 | --- | --- |
-| resting time control | \`--color-surfaces-on-container-high\`, \`--stroke-100\`, \`--color-stroke-border\` |
+| resting time control | \`--color-surface-on-container-high\`, \`--border-width-100\`, \`--color-stroke-border\` |
 | hover | \`--color-stroke-border-high\` |
-| editing / focus | \`--color-surfaces-container\`, \`--stroke-150\`, \`--color-primary-primary\` |
-| active period | \`--color-primary-primary\`, \`--color-text-icon-on-primary\` |
-| inactive period | \`--color-tonal-tonal-secondary-overlay\`, \`--color-text-icon-on-tonal-secondary\` |
-| inactive-period hover | \`--color-tonal-tonal-secondary-overlay-hover\` |
-| validation | \`--color-success-success-overlay\` / \`--color-success-success\`; \`--color-error-error-overlay\` / \`--color-error-error\`; segment text \`--color-text-icon-on-surface\` |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
+| editing / focus | \`--color-surface-container\`, \`--border-width-150\`, \`--color-primary-fill\` |
+| active period | \`--color-primary-fill\`, \`--color-content-on-primary\` |
+| inactive period | \`--color-tonal-secondary-overlay\`, \`--color-content-on-tonal-secondary\` |
+| inactive-period hover | \`--color-tonal-secondary-overlay-hover\` |
+| validation | \`--color-success-overlay\` / \`--color-success-fill\`; \`--color-error-overlay\` / \`--color-error-fill\`; segment text \`--color-content-on-surface\` |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
 | labels / helper | reused InputLabel and HelperString token recipes |
-| layout / focus | \`--space-050\`, \`--space-100\`, \`--space-200\`, \`--space-800\`, \`--radius-200\`, \`--radius-100\`, \`--stroke-200\` |
+| layout / focus | \`--spacing-050\`, \`--spacing-100\`, \`--spacing-200\`, \`--spacing-800\`, \`--radius-200\`, \`--radius-100\`, \`--border-width-200\` |
 
 Figma intrinsic geometry is a 40px-high time control. The range fields use the
-Figma \`--space-800\` (48px) gap and wrap only when the available layout is too
+Figma \`--spacing-800\` (48px) gap and wrap only when the available layout is too
 narrow.
 
 ## Accessibility
@@ -133,7 +133,7 @@ export const Modes: Story = {
       description: {
         story:
           'The Figma component’s single and double variants. Range renders one shared Helper String ' +
-          'and the 48px `--space-800` gap between the start and end time controls.',
+          'and the 48px `--spacing-800` gap between the start and end time controls.',
       },
     },
   },

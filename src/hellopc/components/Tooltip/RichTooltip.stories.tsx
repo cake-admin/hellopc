@@ -9,8 +9,8 @@ const TriggerLabel = ({ children }: { children: React.ReactNode }) => (
     style={{
       padding: '8px 12px',
       borderRadius: 8,
-      background: 'var(--color-surfaces-on-container)',
-      color: 'var(--color-text-icon-primary)',
+      background: 'var(--color-surface-on-container)',
+      color: 'var(--color-content-primary)',
       fontFamily: 'var(--font-family)',
     }}
   >
@@ -47,7 +47,8 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
 
 \`\`\`tsx
 <RichTooltip trigger="Learn more">Contextual guidance</RichTooltip>
-<RichTooltip trigger="Start tour" title="Create a workspace" stepperText="Step 1 of 4">Choose a name first.</RichTooltip>
+<RichTooltip trigger="Start tour" title="Create a workspace" arrow>Choose a name first.</RichTooltip>
+<RichTooltip trigger="Tip" footerStart={<Checkbox label="Don't show again" />}>With a footer slot.</RichTooltip>
 <RichTooltip trigger="Tip" showFooter={false}>Read-only rich guidance.</RichTooltip>
 <RichTooltip trigger="Tip" showHeader={false}>Body and actions only.</RichTooltip>
 <RichTooltip trigger="Tip" actions={<Button>Continue</Button>}>Custom action slot.</RichTooltip>
@@ -58,14 +59,19 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
 
 | Part | Tokens |
 | --- | --- |
-| blurred surface | \`--color-surfaces-container-blur-high\`, 45px backdrop blur |
-| title | \`--font-family\`, \`--type-size-subtitle\`, \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| body | \`--font-family\`, \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-primary\` |
-| step text | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| padding / gaps / shape | \`--space-500\`, \`--space-300\`, \`--space-200\`, \`--space-100\`, \`--radius-400\` |
+| blurred inverse surface | \`--color-inverse-surface-container-blur\`, 45px backdrop blur |
+| edge | 1px \`--color-inverse-stroke-border-hidden\` (WindowText in win hct) |
+| title | \`--font-family\`, \`--type-size-subtitle\`, \`--font-weight-medium\`, \`--color-inverse-content-primary\` |
+| body | \`--font-family\`, \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-inverse-content-primary\` |
+| arrow (\`arrow\`) | 22 × 9px soft triangle, \`--color-inverse-surface-container-blur\` |
+| padding / gaps / shape | \`--spacing-500\`, \`--spacing-300\`, \`--spacing-200\`, \`--spacing-100\`, \`--radius-400\` |
 | elevation | \`--elevation-5\` (Figma \`elevation/5\`) |
-| trigger focus ring | \`--stroke-200\`, \`--color-primary-primary\`, \`--space-025\` offset |
-| actions | delegated to reusable \`Button\` and \`IconButton\` tokens |
+| trigger focus ring | \`--border-width-200\`, \`--color-primary-fill\`, \`--spacing-025\` offset |
+| actions | \`Button\` and \`IconButton\` with \`tone="inverse"\` (Figma \`hellopc.button.inverse\`) |
+
+hello pc 1.4.0 removed the footer step text ("Step 1 of 4"): \`showStepper\` and
+\`stepperText\` are deprecated and ignored. Use **Coach Mark** for step-by-step
+onboarding, and \`footerStart\` for a leading footer control such as a checkbox.
 
 ## Accessibility
 
@@ -99,8 +105,6 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
     showTitle: true,
     showClose: true,
     showFooter: true,
-    showStepper: true,
-    stepperText: 'Step 1 of 4',
     secondaryActionLabel: 'Secondary',
     primaryActionLabel: 'Primary',
     defaultOpen: true,
@@ -118,7 +122,6 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
     children: { control: 'text', table: { category: 'Content' } },
     triggerAriaLabel: { control: 'text', table: { category: 'Content' } },
     title: { control: 'text', table: { category: 'Content' } },
-    stepperText: { control: 'text', table: { category: 'Content' } },
     actions: { control: false, table: { category: 'Content' } },
     secondaryActionLabel: { control: 'text', table: { category: 'Content' } },
     primaryActionLabel: { control: 'text', table: { category: 'Content' } },
@@ -126,7 +129,7 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
     showTitle: { control: 'boolean', table: { category: 'Appearance' } },
     showClose: { control: 'boolean', table: { category: 'Appearance' } },
     showFooter: { control: 'boolean', table: { category: 'Appearance' } },
-    showStepper: { control: 'boolean', table: { category: 'Appearance' } },
+    arrow: { control: 'boolean', table: { category: 'Appearance' } },
     width: { control: 'text', table: { category: 'Appearance' } },
     side: {
       control: 'inline-radio',
@@ -168,13 +171,12 @@ export const ReadOnly: Story = {
 
 export const CustomActions: Story = {
   args: {
-    showStepper: false,
     actions: (
       <>
-        <Button size="md" intent="secondary" variant="outline">
+        <Button size="md" intent="secondary" variant="ghost" tone="inverse">
           Remind me later
         </Button>
-        <Button size="md">Continue</Button>
+        <Button size="md" tone="inverse">Continue</Button>
       </>
     ),
   },
@@ -182,7 +184,7 @@ export const CustomActions: Story = {
     docs: {
       description: {
         story:
-          'The action slot accepts existing hello pc Buttons, preserving one source of truth for button behavior and styling.',
+          'The action slot accepts hello pc Buttons — use `tone="inverse"` on this surface — preserving one source of truth for button behavior and styling.',
       },
     },
   },
@@ -217,7 +219,10 @@ export const AllVariants: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 520, padding: 80 }}>
       <RichTooltip trigger={<TriggerLabel>Full</TriggerLabel>} defaultOpen>
-        Full guidance with step progress and both default actions.
+        Full guidance with both default actions.
+      </RichTooltip>
+      <RichTooltip trigger={<TriggerLabel>Arrow</TriggerLabel>} defaultOpen arrow align="start">
+        With the soft arrow on the top-start edge.
       </RichTooltip>
       <RichTooltip trigger={<TriggerLabel>Read only</TriggerLabel>} defaultOpen showFooter={false}>
         Structured guidance without actions.

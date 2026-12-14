@@ -35,29 +35,29 @@ type ToneStyle = { bg: string; fg: string };
 /** Semantic families resolve to design-system fills rather than the badge palette. */
 const SEMANTIC_STYLES: Record<BadgeSemantic, Record<BadgeTone, ToneStyle>> = {
   primary: {
-    solid: { bg: 'var(--color-primary-primary)', fg: 'var(--color-text-icon-inverse)' },
-    subtle: { bg: 'var(--color-primary-primary-overlay)', fg: 'var(--color-primary-primary)' },
+    solid: { bg: 'var(--color-primary-fill)', fg: 'var(--color-content-inverse)' },
+    subtle: { bg: 'var(--color-primary-overlay)', fg: 'var(--color-primary-fill)' },
   },
   secondary: {
-    solid: { bg: 'var(--color-secondary-secondary)', fg: 'var(--color-text-icon-inverse)' },
-    subtle: { bg: 'var(--color-secondary-secondary-overlay)', fg: 'var(--color-secondary-secondary)' },
+    solid: { bg: 'var(--color-secondary-fill)', fg: 'var(--color-content-inverse)' },
+    subtle: { bg: 'var(--color-secondary-overlay)', fg: 'var(--color-secondary-fill)' },
   },
   destructive: {
-    solid: { bg: 'var(--color-error-error)', fg: 'var(--color-text-icon-inverse)' },
-    subtle: { bg: 'var(--color-error-error-overlay)', fg: 'var(--color-error-error)' },
+    solid: { bg: 'var(--color-error-fill)', fg: 'var(--color-content-inverse)' },
+    subtle: { bg: 'var(--color-error-overlay)', fg: 'var(--color-error-fill)' },
   },
   disabled: {
-    solid: { bg: 'var(--color-disabled-disabled-inverse)', fg: 'var(--color-disabled-disabled)' },
-    subtle: { bg: 'var(--color-disabled-disabled)', fg: 'var(--color-disabled-disabled-inverse)' },
+    solid: { bg: 'var(--color-disabled-fill-inverse)', fg: 'var(--color-disabled-fill)' },
+    subtle: { bg: 'var(--color-disabled-fill)', fg: 'var(--color-disabled-fill-inverse)' },
   },
 };
 
-/** Palette swatches follow the `--color-badge-*` naming 1:1 with the Figma variables. */
+/** Palette swatches follow the `--color-accent-*` naming 1:1 with the Figma variables (color/accent/*). */
 const paletteStyle = (c: BadgePalette): Record<BadgeTone, ToneStyle> => ({
-  solid: { bg: `var(--color-badge-${c})`, fg: 'var(--color-text-icon-inverse)' },
+  solid: { bg: `var(--color-accent-${c})`, fg: 'var(--color-content-inverse)' },
   subtle: {
-    bg: `var(--color-badge-${c}-light)`,
-    fg: `var(--color-badge-text-icon-on-${c}-light)`,
+    bg: `var(--color-accent-${c}-light)`,
+    fg: `var(--color-accent-on-${c}-light)`,
   },
 });
 
@@ -74,10 +74,10 @@ const Root = styled.span<{ $bg: string; $fg: string; $solidBg: string; $solidFg:
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   /* Figma 122:6268: horizontal padding only (space-050), height hugs the
      12px line so the pill is ~16px tall. */
-  padding: 0 var(--space-050);
+  padding: 0 var(--spacing-050);
   border-radius: var(--radius-1000);
   background: ${(p) => p.$bg};
   color: ${(p) => p.$fg};
@@ -107,9 +107,9 @@ const Root = styled.span<{ $bg: string; $fg: string; $solidBg: string; $solidFg:
 
 const Dot = styled.span`
   flex-shrink: 0;
-  /* Figma left-slot is a fixed 8px status dot; --space-100 == 8px. */
-  width: var(--space-100);
-  height: var(--space-100);
+  /* Figma left-slot is a fixed 8px status dot; --spacing-100 == 8px. */
+  width: var(--spacing-100);
+  height: var(--spacing-100);
   border-radius: var(--radius-1000);
   background: currentColor;
 `;

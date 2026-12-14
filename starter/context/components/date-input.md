@@ -42,7 +42,7 @@ Date Input collects a typed MM/DD/YY date and opens the hello pc Calendar from a
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-success-success-overlay`, `--color-success-success`, `--color-error-error-overlay`, `--color-error-error`, `--color-text-icon-on-surface`, `--color-text-icon-secondary-on-surface`, `--font-weight-bold`, `--color-text-icon-primary`, `--space-050`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--space-200`, `--radius-200`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-success-overlay`, `--color-success-fill`, `--color-error-overlay`, `--color-error-fill`, `--color-content-on-surface`, `--color-content-accent-secondary`, `--font-weight-bold`, `--color-content-primary`, `--spacing-050`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--spacing-200`, `--radius-200`
 
 ## Accessibility
 

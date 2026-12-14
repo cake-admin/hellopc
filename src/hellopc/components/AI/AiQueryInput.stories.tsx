@@ -55,15 +55,15 @@ uploading). Toolbar slots (\`leadingActions\`, \`trailingActions\`) and a
 
 | Part | Tokens |
 | --- | --- |
-| Container | \`--color-surfaces-container\`, \`--radius-400\`, padding \`--space-500\`, shadow 0 1px 2px \`--color-elevation-drop-shadow-light\` |
-| Ring | \`--stroke-200\` gradient \`--color-ai-<segment>-primary-start\` → \`-primary-end\` (39.06°); error \`--color-error-error\` |
-| Row gap | \`--space-600\`; error \`--space-300\` |
-| Text | \`--font-family\`, \`--type-size-body\`, \`--font-weight-medium\`, \`--color-text-icon-primary\`; placeholder \`--color-text-icon-placeholder\`; caret \`--color-ai-<segment>-flat\` |
-| Error message | \`HelperString\` tone \`error\` (\`--color-error-error\`) |
+| Container | \`--color-surface-container\`, \`--radius-400\`, padding \`--spacing-500\`, shadow 0 1px 2px \`--color-elevation-drop-shadow-light\` |
+| Ring | \`--border-width-200\` gradient \`--color-ai-<segment>-primary-start\` → \`-primary-end\` (39.06°); error \`--color-error-fill\` |
+| Row gap | \`--spacing-600\`; error \`--spacing-300\` |
+| Text | \`--font-family\`, \`--type-size-body\`, \`--font-weight-medium\`, \`--color-content-primary\`; placeholder \`--color-content-placeholder\`; caret \`--color-ai-<segment>-flat\` |
+| Error message | \`HelperString\` tone \`error\` (\`--color-error-fill\`) |
 | Add | \`IconButton\` sm · ghost · secondary |
-| Send / Stop / Retry | \`IconButton\` sm · fill with \`--color-ai-<segment>-fill-start\` → \`-fill-end\`, glyph \`--color-ai-<segment>-on-fill\`; hover \`--elevation-1\`; disabled \`--color-disabled-disabled\` / \`-inverse\` |
-| Toolbar gap | \`--space-100\` |
-| Context menu / chips / files | \`AiContextMenu\` (MenuContainer + MenuItem + Divider), \`Chip\` secondary · lg, \`AiFileAttachment\`; attachments → text gap \`--space-300\` |
+| Send / Stop / Retry | \`IconButton\` sm · fill with \`--color-ai-<segment>-fill-start\` → \`-fill-end\`, glyph \`--color-ai-<segment>-on-fill\`; hover \`--elevation-1\`; disabled \`--color-disabled-fill\` / \`-inverse\` |
+| Toolbar gap | \`--spacing-100\` |
+| Context menu / chips / files | \`AiContextMenu\` (MenuContainer + MenuItem + Divider), \`Chip\` secondary · lg, \`AiFileAttachment\`; attachments → text gap \`--spacing-300\` |
 
 ## Accessibility
 
@@ -179,7 +179,7 @@ export const ErrorState: Story = {
     docs: {
       description: {
         story:
-          'Error (Figma State=Error): the ring switches to `--color-error-error`, a `HelperString` (tone `error`) explains the failure, the text is kept, and send becomes **Retry** (`onRetry`).',
+          'Error (Figma State=Error): the ring switches to `--color-error-fill`, a `HelperString` (tone `error`) explains the failure, the text is kept, and send becomes **Retry** (`onRetry`).',
       },
     },
   },

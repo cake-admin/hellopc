@@ -1,18 +1,19 @@
 import React from 'react';
 import { DropdownMenu as RadixDropdownMenu, VisuallyHidden } from 'radix-ui';
 import styled, { css } from 'styled-components';
-import { Download, EllipsisVertical, FileText, RotateCw, X } from 'lucide-react';
+import { CircleCheck, Download, EllipsisVertical, Pin, RotateCw, X } from 'lucide-react';
 
 import { Badge, type BadgeColor } from '../Badge/Badge';
 import { IconButton } from '../Button/IconButton';
 import { Checkbox } from '../Checkbox/Checkbox';
+import { FileTypeIcon, fileTypeFromName, type FileType } from '../FileTypeIcon/FileTypeIcon';
 import { MenuContainer } from '../Menu/MenuContainer';
 import { MenuItem } from '../Menu/MenuItem';
 import { ProgressBar } from '../Progress Indicators/ProgressBar';
 import { SimpleTooltip } from '../Tooltip/SimpleTooltip';
 
-export type DocumentTileLayout = 'tile' | 'compact';
-export type DocumentTilePreview = 'icon' | 'photo';
+export type DocumentTileLayout = 'tile' | 'compact' | 'list';
+export type DocumentTilePreview = 'icon' | 'photo' | 'system-icon';
 export type DocumentTileStatus = 'idle' | 'uploading' | 'uploaded' | 'error';
 
 export interface DocumentTileMenuItem {
@@ -26,17 +27,20 @@ export interface DocumentTileMenuItem {
   disabled?: boolean;
 }
 
-/* ── Geometry (Figma hellopc.document.tile, 17309:294) ──────────────────────
+/* ── Geometry (Figma hellopc.document.tile, 17309:294, 1.4.0) ───────────────
  * Tile: 160px thumbnail, 48px file-type icon, 36px photo badge (24px icon).
- * Compact: 40px icon block (24px icon), 20px photo badge (14px icon).
+ * Compact / list: 56px row, 40px icon block (24px icon), 22px photo badge
+ * (14px icon), 14px pinned / copied glyphs.
  * These are intrinsic component sizes, cited per the devkit rule. */
 const TILE_THUMB_HEIGHT = 160;
 const TILE_ICON = 48;
 const TILE_BADGE = 36;
+const ROW_HEIGHT = 56;
 const COMPACT_BLOCK = 40;
 const COMPACT_ICON = 24;
-const COMPACT_BADGE = 20;
+const COMPACT_BADGE = 22;
 const COMPACT_BADGE_ICON = 14;
+const FOOTER_GLYPH = 14;
 
 const Glyph = styled.span<{ $size: number }>`
   display: inline-flex;
@@ -63,8 +67,8 @@ const Root = styled.div<{
   width: 100%;
   min-width: 0;
   overflow: clip;
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   box-shadow: var(--elevation-0);
   font-family: var(--font-family);
   transition: box-shadow 120ms ease, border-color 120ms ease;
@@ -78,15 +82,37 @@ const Root = styled.div<{
       : css`
           flex-direction: row;
           align-items: center;
-          gap: var(--space-200);
-          /* Figma 18908:488: 12px start/vertical, 8px end (icon buttons carry their own inset). */
-          padding: var(--space-200) var(--space-100) var(--space-200) var(--space-200);
+          gap: var(--spacing-200);
+          /* Figma 1.4.0: 56px row, 8px padding on every side, 12px gaps. */
+          min-height: ${ROW_HEIGHT}px;
+          padding: var(--spacing-100);
           border-radius: var(--radius-200);
         `}
 
+  /* List rows (Figma layout=list) are flat: no container, border or shadow
+     at rest; hover fills surface/onContainerLow. */
+  ${(p) =>
+    p.$layout === 'list'
+      ? css`
+          &,
+          &:hover {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+          }
+          ${p.$interactive
+            ? css`
+                &:hover {
+                  background: var(--color-surface-on-container-low);
+                }
+              `
+            : null}
+        `
+      : null}
+
   /* Hover = elevation/2; photo previews also lift the border to border-high. */
   ${(p) =>
-    p.$interactive
+    p.$interactive && p.$layout !== 'list'
       ? css`
           &:hover {
             box-shadow: var(--elevation-2);
@@ -103,17 +129,17 @@ const Root = styled.div<{
       ? css`
           &,
           &:hover {
-            border-color: var(--color-primary-primary);
+            border-color: var(--color-primary-fill);
             box-shadow: none;
-            outline: var(--stroke-100) solid var(--color-primary-primary);
-            outline-offset: calc(-1 * var(--stroke-200));
+            outline: var(--border-width-100) solid var(--color-primary-fill);
+            outline-offset: calc(-1 * var(--border-width-200));
           }
         `
       : null}
 
   /* Focus = 3px control focus ring drawn outside the tile (Figma 18922:41). */
   &:has([data-document-tile-primary]:focus-visible) {
-    outline: var(--stroke-300) solid var(--color-control-focus-ring);
+    outline: var(--border-width-300) solid var(--color-control-focus-ring);
     outline-offset: 0;
   }
 `;
@@ -129,8 +155,9 @@ const TileThumb = styled.div<{ $preview: DocumentTilePreview }>`
   width: 100%;
   height: ${TILE_THUMB_HEIGHT}px;
   overflow: hidden;
-  background: ${(p) => (p.$preview === 'icon' ? 'var(--color-surfaces-on-container)' : 'transparent')};
-  color: var(--color-text-icon-secondary);
+  background: ${(p) => (p.$preview !== 'photo' ? 'var(--color-surface-on-container)' : 'transparent')};
+  /* System icons match the compact / list rows (Figma content/primary). */
+  color: ${(p) => (p.$preview === 'system-icon' ? 'var(--color-content-primary)' : 'var(--color-content-secondary)')};
 `;
 
 const CompactThumb = styled.div<{ $preview: DocumentTilePreview; $error: boolean }>`
@@ -146,20 +173,14 @@ const CompactThumb = styled.div<{ $preview: DocumentTilePreview; $error: boolean
   ${(p) =>
     p.$error
       ? css`
-          background: var(--color-error-error-overlay);
-          color: var(--color-error-error);
-
-          /* Windows HCT resolves the error overlay and the error glyph to the
-             same color; use the tonal ink so the file icon stays visible. */
-          :root[data-theme='win hct'] &,
-          [data-theme='win hct'] & {
-            color: var(--color-text-icon-on-tonal);
-          }
+          background: var(--color-error-overlay);
         `
-      : p.$preview === 'icon'
+      : p.$preview !== 'photo'
         ? css`
-            background: var(--color-tonal-tonal);
-            color: var(--color-text-icon-on-tonal);
+            /* Figma 1.4.0: neutral block (was tonal); system icons take
+               content/primary. */
+            background: var(--color-surface-on-container);
+            color: var(--color-content-primary);
           `
         : null}
 `;
@@ -179,14 +200,14 @@ const TypeBadge = styled.span<{ $layout: DocumentTileLayout }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  color: var(--color-text-icon-secondary);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  color: var(--color-content-secondary);
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          left: var(--space-200);
-          bottom: var(--space-200);
+          left: var(--spacing-200);
+          bottom: var(--spacing-200);
           width: ${TILE_BADGE}px;
           height: ${TILE_BADGE}px;
           border-radius: var(--radius-150);
@@ -196,7 +217,8 @@ const TypeBadge = styled.span<{ $layout: DocumentTileLayout }>`
           bottom: 0;
           width: ${COMPACT_BADGE}px;
           height: ${COMPACT_BADGE}px;
-          border-radius: var(--radius-50);
+          border: none;
+          border-radius: var(--radius-050);
         `}
 `;
 
@@ -208,8 +230,8 @@ const SelectSlot = styled.span<{ $layout: DocumentTileLayout }>`
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          top: var(--space-200);
-          left: var(--space-200);
+          top: var(--spacing-200);
+          left: var(--spacing-200);
         `
       : null}
 `;
@@ -223,12 +245,12 @@ const Body = styled.div<{ $layout: DocumentTileLayout }>`
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          gap: var(--space-100);
-          padding: var(--space-300);
+          gap: var(--spacing-100);
+          padding: var(--spacing-300);
         `
       : css`
           flex: 1;
-          gap: var(--space-025);
+          gap: ${p.$layout === 'list' ? 'var(--spacing-050)' : 'var(--spacing-025)'};
         `}
 `;
 
@@ -236,7 +258,7 @@ const Name = styled.span<{ $layout: DocumentTileLayout }>`
   display: block;
   max-width: 100%;
   overflow: hidden;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
@@ -290,7 +312,7 @@ const PrimaryButton = styled.button`
 const Footer = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -298,13 +320,36 @@ const Meta = styled.span`
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
   white-space: nowrap;
   text-overflow: ellipsis;
+`;
+
+/** Pinned / copied glyph in the footer (Figma 14px push_pin / check_circle). */
+const FooterGlyph = styled.span<{ $tone: 'secondary' | 'success' }>`
+  display: inline-flex;
+  flex-shrink: 0;
+  width: ${FOOTER_GLYPH}px;
+  height: ${FOOTER_GLYPH}px;
+  color: ${(p) => (p.$tone === 'success' ? 'var(--color-content-success)' : 'var(--color-content-secondary)')};
+
+  & > svg {
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+const Copied = styled.span`
+  color: var(--color-content-success);
+  font-size: var(--type-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
 `;
 
 const Progress = styled.div`
@@ -333,15 +378,20 @@ export interface DocumentTileProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onSelect'> {
   /**
    * Figma `layout`: `tile` is a card with a 160px thumbnail for grids;
-   * `compact` is a single row with a 40px icon block for lists, side panels,
-   * attachments, and upload results. Both stretch to their container.
+   * `compact` is a 56px bordered row with a 40px icon block for side panels,
+   * attachments, and upload results; `list` is the same row without a
+   * container (no border or shadow, hover fill only) for dense file lists,
+   * with a 40px More button, pinned and copied states. All stretch to their
+   * container.
    * @default 'tile'
    */
   layout?: DocumentTileLayout;
   /**
-   * Figma `preview`: `icon` shows the file-type icon on a neutral (tile) or
-   * tonal (compact) block; `photo` shows `thumbnailSrc` with the file-type
-   * icon as a small badge. Upload states always use `icon`.
+   * Figma `preview`: `icon` shows the file-type icon on a neutral block;
+   * `photo` shows `thumbnailSrc` with the file-type icon as a small badge
+   * (`showTypeBadge`); `system-icon` shows `systemIcon` (a monochrome system
+   * glyph, e.g. for a generated article) in content/primary. Upload states
+   * always use `icon`.
    * @default 'icon'
    */
   preview?: DocumentTilePreview;
@@ -356,11 +406,29 @@ export interface DocumentTileProps
   /** Photo preview URL for `preview="photo"`. Decorative (`alt=""`): the file name names the tile. */
   thumbnailSrc?: string;
   /**
-   * File-type glyph (Figma `fileTypeIcon` slot). Swap in an app icon (PDF,
-   * PowerPoint) when the product has one; it inherits color via `currentColor`.
-   * @default <FileText />
+   * File format for the default icon (a hello pc `FileTypeIcon`). Defaults to
+   * the type from `fileName`'s extension, or `unknown`.
+   */
+  fileType?: FileType;
+  /**
+   * Replaces the file-type icon (Figma `fileTypeIcon` slot), e.g. with an app
+   * icon. Defaults to `<FileTypeIcon type={fileType} />`.
    */
   fileTypeIcon?: React.ReactNode;
+  /** Glyph for `preview="system-icon"` (Figma `systemIcon` slot); takes `currentColor`. */
+  systemIcon?: React.ReactNode;
+  /** Shows the file-type badge over a photo preview (Figma `showTypeBadge`). @default true */
+  showTypeBadge?: boolean;
+  /** Shows a pin before the meta line (Figma `showPinned`, list layout). @default false */
+  pinned?: boolean;
+  /**
+   * Copied confirmation (Figma `state=copied`, list layout): the meta line is
+   * replaced by a success check and `copiedMessage` until you clear it.
+   * @default false
+   */
+  copied?: boolean;
+  /** Text for the copied state. @default 'Copied' */
+  copiedMessage?: React.ReactNode;
   /** Hides the tile thumbnail for text-only grids (Figma `showThumbnail`). @default true */
   showThumbnail?: boolean;
   /** Selected treatment: 2px primary border, flat (Figma `state=selected`). Ignored during upload states. @default false */
@@ -450,7 +518,13 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
       tag,
       tagColor = 'violet',
       thumbnailSrc,
+      fileType,
       fileTypeIcon,
+      systemIcon,
+      showTypeBadge = true,
+      pinned = false,
+      copied = false,
+      copiedMessage = 'Copied',
       showThumbnail = true,
       selected = false,
       onSelectedChange,
@@ -492,7 +566,8 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
       window.addEventListener('pointercancel', release, { once: true, capture: true });
     };
 
-    const icon = fileTypeIcon ?? <FileText />;
+    const fileIcon = fileTypeIcon ?? <FileTypeIcon type={fileType ?? fileTypeFromName(fileName)} />;
+    const icon = effectivePreview === 'system-icon' && systemIcon != null ? systemIcon : fileIcon;
 
     /* Preview block */
     const photo =
@@ -502,9 +577,11 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
         <TileThumb $preview={effectivePreview}>
           {photo}
           {effectivePreview === 'photo' ? (
-            <TypeBadge $layout="tile" aria-hidden>
-              <Glyph $size={COMPACT_ICON}>{icon}</Glyph>
-            </TypeBadge>
+            showTypeBadge ? (
+              <TypeBadge $layout="tile" aria-hidden>
+                <Glyph $size={COMPACT_ICON}>{fileIcon}</Glyph>
+              </TypeBadge>
+            ) : null
           ) : (
             <Glyph $size={TILE_ICON} aria-hidden>
               {icon}
@@ -516,9 +593,11 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
       <CompactThumb $preview={effectivePreview} $error={status === 'error'}>
         {photo}
         {effectivePreview === 'photo' ? (
-          <TypeBadge $layout="compact" aria-hidden>
-            <Glyph $size={COMPACT_BADGE_ICON}>{icon}</Glyph>
-          </TypeBadge>
+          showTypeBadge ? (
+            <TypeBadge $layout="compact" aria-hidden>
+              <Glyph $size={COMPACT_BADGE_ICON}>{fileIcon}</Glyph>
+            </TypeBadge>
+          ) : null
         ) : (
           <Glyph $size={COMPACT_ICON} aria-hidden>
             {icon}
@@ -585,7 +664,8 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
     );
 
     /* Actions */
-    const actionSize = 'sm' as const;
+    // List rows carry a 40px More button (Figma layout=list); the rest use 32px.
+    const actionSize = layout === 'list' ? ('md' as const) : ('sm' as const);
     let actions: React.ReactNode = null;
     if (status === 'uploading') {
       actions = onCancel ? (
@@ -703,8 +783,9 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
     ) : null;
 
     /* Status announcements: only transitions, never every percent tick. */
-    const announcement =
-      status === 'uploading'
+    const announcement = copied && layout === 'list' && !uploading
+      ? `${fileName}: ${typeof copiedMessage === 'string' ? copiedMessage : 'copied'}`
+      : status === 'uploading'
         ? `Uploading ${fileName}`
         : status === 'uploaded'
           ? `${fileName}: ${typeof successMessage === 'string' ? successMessage : 'uploaded'}`
@@ -764,9 +845,40 @@ export const DocumentTile = React.forwardRef<HTMLDivElement, DocumentTileProps>(
           <>
             {selectNode}
             {previewNode}
-            <Body $layout="compact">
+            <Body $layout={layout}>
+              {tag != null && layout === 'list' ? (
+                <TagRow>
+                  <Badge color={tagColor} tone="subtle">
+                    {tag}
+                  </Badge>
+                </TagRow>
+              ) : null}
               {nameNode}
-              {uploading ? progressNode : meta != null ? <Meta>{meta}</Meta> : null}
+              {uploading ? (
+                progressNode
+              ) : layout === 'list' && (copied || pinned || meta != null) ? (
+                <Footer style={{ gap: 'var(--spacing-050)' }}>
+                  {copied ? (
+                    <>
+                      <FooterGlyph $tone="success" aria-hidden>
+                        <CircleCheck />
+                      </FooterGlyph>
+                      <Copied>{copiedMessage}</Copied>
+                    </>
+                  ) : (
+                    <>
+                      {pinned ? (
+                        <FooterGlyph $tone="secondary" role="img" aria-label="Pinned">
+                          <Pin />
+                        </FooterGlyph>
+                      ) : null}
+                      {meta != null ? <Meta>{meta}</Meta> : null}
+                    </>
+                  )}
+                </Footer>
+              ) : meta != null ? (
+                <Meta>{meta}</Meta>
+              ) : null}
             </Body>
             {actionsNode}
           </>

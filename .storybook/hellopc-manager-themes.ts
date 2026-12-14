@@ -116,6 +116,6 @@ export const cakeManagerThemes = { light, dark, hct } as const;
 
 export const resolveManagerThemeKey = (raw: unknown): CakeManagerThemeKey => {
   if (raw === 'dark' || raw === 'dark.a') return 'dark';
-  if (raw === 'hct' || raw === 'win hct') return 'hct';
+  if (raw === 'win hct' || (typeof raw === 'string' && raw.startsWith('hct'))) return 'hct';
   return 'light';
 };

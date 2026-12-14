@@ -42,7 +42,7 @@ File Upload is an image-upload dropzone with a primary browse action. It compose
 
 ## Design tokens used
 
-`--color-stroke-border`, `--stroke-100`, `--radius-300`, `--color-tonal-tonal-lightest`, `--color-tonal-tonal-overlay`, `--stroke-200`, `--color-text-icon-on-tonal`, `--color-tonal-tonal`, `--radius-200`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--color-primary-primary`, `--color-primary-primary-overlay`, `--color-text-icon-primary-on-surface`, `--radius-1000`, `--color-warning-warn-overlay`, `--color-warning-warn`, `--color-text-icon-on-surface`, `--space-100`, `--space-300`, `--space-800`
+`--color-stroke-border`, `--border-width-100`, `--radius-300`, `--color-tonal-fill-lightest`, `--color-tonal-overlay`, `--border-width-200`, `--color-content-on-tonal`, `--color-tonal-fill`, `--radius-200`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--color-primary-fill`, `--color-primary-overlay`, `--color-content-accent-primary`, `--radius-1000`, `--color-warning-overlay`, `--color-warning-fill`, `--color-content-on-surface`, `--spacing-100`, `--spacing-300`, `--spacing-800`
 
 ## Accessibility
 

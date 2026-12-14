@@ -990,8 +990,8 @@ body {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  background: var(--color-success-success);
-  color: var(--color-text-icon-inverse);
+  background: var(--color-success-fill);
+  color: var(--color-content-inverse);
   border-radius: 999px;
   padding: 2px 7px;
   line-height: 1.4;

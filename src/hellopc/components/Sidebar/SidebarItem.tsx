@@ -22,8 +22,8 @@ import { useSidebarCollapsed } from './SidebarContext';
  * | row / radius | 32px, `--radius-150` | 48px, `--radius-200` |
  * | leading icon | none | 24px, always |
  * | trailing control | none | optional disclosure chevron |
- * | selected fill | `--color-tonal-tonal-overlay` | `--color-tonal-tonal-lightest` |
- * | selected label | `--color-primary-primary` | `--color-text-icon-on-tonal` |
+ * | selected fill | `--color-tonal-overlay` | `--color-tonal-fill-lightest` |
+ * | selected label | `--color-primary-fill` | `--color-content-on-tonal` |
  * | indicator | 4×16px | 4×32px |
  *
  * Must be rendered inside `SidebarList` within `Sidebar`.
@@ -42,12 +42,12 @@ const Trigger = styled(RadixTabs.Trigger)`
   display: flex;
   align-items: center;
   width: 100%;
-  padding: var(--space-050) var(--space-300);
+  padding: var(--spacing-050) var(--spacing-300);
   border: none;
   appearance: none;
   border-radius: var(--radius-200);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -60,31 +60,31 @@ const Trigger = styled(RadixTabs.Trigger)`
 
   /* Not selected. */
   &:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
+    background: var(--color-tonal-secondary-overlay-press);
   }
-  /* win hct paints the hover/press overlay solid white, so the unselected
-     label switches to its on-overlay pair (same value as text-icon-primary
-     in light and dark). */
+  /* Hover/press tints are the Highlight fill in win hct, so the label moves
+     to its onTint pair (HighlightText there; same value as before in light
+     and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-text-icon-on-tonal-secondary);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
   /* Selected — note the resting fill is tonal/lightest, not the overlay the
      vertical tab row uses. */
   &[data-state='active'] {
-    background: var(--color-tonal-tonal-lightest);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-fill-lightest);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-hover);
+    background: var(--color-tonal-overlay-hover);
   }
   &[data-state='active']:active:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-press);
+    background: var(--color-tonal-overlay-press);
   }
 
   /* Leading indicator, in the same on-tonal color as the label. Figma drops it
@@ -98,7 +98,7 @@ const Trigger = styled(RadixTabs.Trigger)`
     width: ${INDICATOR_WIDTH}px;
     height: ${INDICATOR_HEIGHT}px;
     border-radius: var(--radius-1000);
-    background: var(--color-text-icon-on-tonal);
+    background: var(--color-content-on-tonal);
   }
 
   /* Disabled wins over the selected treatment: no fill, no indicator, and the
@@ -106,7 +106,7 @@ const Trigger = styled(RadixTabs.Trigger)`
   &:disabled {
     cursor: not-allowed;
     background: transparent;
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     font-weight: var(--font-weight-medium);
   }
 
@@ -114,8 +114,8 @@ const Trigger = styled(RadixTabs.Trigger)`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -127,7 +127,7 @@ const Content = styled.span<{ $collapsed: boolean }>`
   display: flex;
   align-items: center;
   justify-content: ${(p) => (p.$collapsed ? 'center' : 'flex-start')};
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   height: ${CONTENT_HEIGHT}px;
 `;

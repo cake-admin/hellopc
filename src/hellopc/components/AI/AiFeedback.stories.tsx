@@ -39,11 +39,11 @@ short feedback form, open it from \`onValueChange\`.
 
 | Part | Tokens |
 | --- | --- |
-| Buttons | 24px, \`--radius-1000\`, 16px glyphs, \`--space-025\` apart |
-| Default | glyph \`--color-secondary-secondary\`; hover \`--color-secondary-secondary-overlay\`, press \`-overlay-hover\` |
-| Liked / disliked | \`--color-tonal-tonal-secondary-overlay\`, glyph \`--color-text-icon-on-tonal-secondary\` (filled) |
+| Buttons | 24px, \`--radius-1000\`, 16px glyphs, \`--spacing-025\` apart |
+| Default | glyph \`--color-secondary-fill\`; hover \`--color-secondary-overlay\`, press \`-overlay-hover\` |
+| Liked / disliked | \`--color-tonal-secondary-overlay\`, glyph \`--color-content-on-tonal-secondary\` (filled) |
 | Copy / regenerate | **IconButton** xs · ghost · secondary |
-| Focus ring | \`--stroke-300\` \`--color-primary-primary\` |
+| Focus ring | \`--border-width-300\` \`--color-primary-fill\` |
 
 ## Accessibility
 

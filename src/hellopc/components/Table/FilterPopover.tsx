@@ -24,12 +24,12 @@ const Content = styled(RadixPopover.Content)`
   z-index: 1100;
   display: flex;
   flex-direction: column;
-  max-width: calc(100vw - var(--space-300));
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  max-width: calc(100vw - var(--spacing-300));
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-150);
   box-shadow: var(--elevation-3);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   outline: none;
 `;
@@ -132,7 +132,7 @@ export function FilterPopover({
 const TriggerLabel = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 export type FilterTriggerAppearance = 'filter' | 'link';

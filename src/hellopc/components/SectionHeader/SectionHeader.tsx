@@ -64,7 +64,7 @@ const Root = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   font-family: var(--font-family);
 `;
@@ -72,20 +72,20 @@ const Root = styled.div`
 const TitleGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   min-width: 0;
 `;
 
 const TitleRow = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
 const Title = styled.h2<{ $size: SectionHeaderSize }>`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   line-height: 1.35;
   overflow-wrap: anywhere;
   ${(p) => titleStyles[p.$size]}
@@ -93,7 +93,7 @@ const Title = styled.h2<{ $size: SectionHeaderSize }>`
 
 const Description = styled.p<{ $size: SectionHeaderSize }>`
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: ${(p) => DESCRIPTION_SIZE[p.$size]};
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
@@ -104,7 +104,7 @@ const Actions = styled.div`
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 /**

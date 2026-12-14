@@ -15,7 +15,7 @@ const Toolbar = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
   align-items: end;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
@@ -25,7 +25,7 @@ const Toolbar = styled.div`
 const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-400);
+  gap: var(--spacing-400);
 
   @media (max-width: 1080px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -48,15 +48,15 @@ const CardContent = styled.div`
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   height: 100%;
-  padding: var(--space-500);
+  padding: var(--spacing-500);
   font-family: var(--font-family);
 `;
 
 const SoundTitle = styled.h3`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-title);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
@@ -64,7 +64,7 @@ const SoundTitle = styled.h3`
 
 const Description = styled.p`
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
@@ -74,7 +74,7 @@ const Description = styled.p`
 const Details = styled.dl`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   margin: 0;
 `;
@@ -82,12 +82,12 @@ const Details = styled.dl`
 const DetailGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 const DetailLabel = styled.dt`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.1px;
@@ -96,7 +96,7 @@ const DetailLabel = styled.dt`
 
 const DetailValue = styled.dd`
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
@@ -104,10 +104,10 @@ const DetailValue = styled.dd`
 `;
 
 const Empty = styled.div`
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-300);
-  padding: var(--space-600);
-  color: var(--color-text-icon-secondary);
+  padding: var(--spacing-600);
+  color: var(--color-content-secondary);
   text-align: center;
 `;
 

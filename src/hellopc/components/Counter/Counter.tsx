@@ -15,7 +15,7 @@ const Root = styled(Badge)<{ $popout: boolean }>`
           /* Figma popout: a 2px ring that separates the counter from busy
              content it overlays (an icon, avatar, or tab). The token is white
              in light/HCT and grey in dark, so it always contrasts the host. */
-          border: var(--stroke-200) solid var(--color-stroke-border-pop);
+          border: var(--border-width-200) solid var(--color-stroke-border-pop);
         `
       : ''}
 `;

@@ -35,7 +35,7 @@ export type FileUploadStatus = 'default' | 'loading' | 'error' | 'uploaded';
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   max-width: ${DROPZONE_WIDTH}px;
   font-family: var(--font-family);
@@ -52,11 +52,11 @@ const Dropzone = styled.div<{
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   min-height: 236px;
-  padding: var(--space-800) var(--space-300);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-800) var(--spacing-300);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-300);
   background: transparent;
   text-align: center;
@@ -67,33 +67,33 @@ const Dropzone = styled.div<{
     !p.$dragging &&
     !p.$loading &&
     css`
-      background: var(--color-tonal-tonal-lightest);
+      background: var(--color-tonal-fill-lightest);
     `}
 
   ${(p) =>
     (p.$dragging || p.$loading) &&
     css`
-      background: var(--color-tonal-tonal-overlay);
+      background: var(--color-tonal-overlay);
     `}
 
   ${(p) =>
     p.$dragging &&
     css`
-      border: var(--stroke-200) dashed var(--color-text-icon-on-tonal);
+      border: var(--border-width-200) dashed var(--color-content-on-tonal);
     `}
 
   ${(p) =>
     p.$loading &&
     css`
-      border: var(--stroke-200) solid var(--color-text-icon-on-tonal);
+      border: var(--border-width-200) solid var(--color-content-on-tonal);
     `}
 
   ${(p) =>
     p.$disabled &&
     css`
-      background: var(--color-disabled-disabled);
-      border-color: var(--color-disabled-disabled-inverse);
-      color: var(--color-disabled-disabled-inverse);
+      background: var(--color-disabled-fill);
+      border-color: var(--color-disabled-fill-inverse);
+      color: var(--color-disabled-fill-inverse);
       cursor: not-allowed;
     `}
 
@@ -102,8 +102,8 @@ const Dropzone = styled.div<{
   }
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
@@ -116,8 +116,8 @@ const MediaPanel = styled.div<{ $disabled: boolean }>`
   height: ${MEDIA_SIZE}px;
   overflow: hidden;
   border-radius: var(--radius-200);
-  background: ${(p) => (p.$disabled ? 'var(--color-surfaces-on-container-low)' : 'var(--color-tonal-tonal)')};
-  color: ${(p) => (p.$disabled ? 'var(--color-text-icon-disabled)' : 'var(--color-text-icon-on-tonal)')};
+  background: ${(p) => (p.$disabled ? 'var(--color-surface-on-container-low)' : 'var(--color-tonal-fill)')};
+  color: ${(p) => (p.$disabled ? 'var(--color-content-disabled)' : 'var(--color-content-on-tonal)')};
 
   & > svg {
     width: ${ICON_SIZE}px;
@@ -131,19 +131,26 @@ const Preview = styled.img`
   object-fit: cover;
 `;
 
-const Message = styled.p<{ $disabled: boolean }>`
+const Message = styled.p<{ $disabled: boolean; $tinted?: boolean }>`
   margin: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-helper);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
-  color: ${(p) => (p.$disabled ? 'var(--color-disabled-disabled-inverse)' : 'var(--color-text-icon-secondary)')};
+  /* On the hover/drag/loading tonal fill (Highlight in win hct) the prompt
+     moves to its onTint pair (HighlightText there; same value in light/dark). */
+  color: ${(p) =>
+    p.$disabled
+      ? 'var(--color-disabled-fill-inverse)'
+      : p.$tinted
+        ? 'var(--color-on-tint-secondary)'
+        : 'var(--color-content-secondary)'};
 `;
 
 const Spinner = styled(LoaderCircle)`
   width: ${ICON_SIZE}px;
   height: ${ICON_SIZE}px;
-  color: var(--color-text-icon-on-tonal);
+  color: var(--color-content-on-tonal);
   animation: file-upload-spin 900ms linear infinite;
 
   @keyframes file-upload-spin {
@@ -157,7 +164,7 @@ const ActionRow = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const RemoveButton = styled.button`
@@ -171,14 +178,14 @@ const RemoveButton = styled.button`
   border: none;
   border-radius: var(--radius-1000);
   background: transparent;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: var(--color-primary-primary-overlay);
+    background: var(--color-primary-overlay);
     /* Equal to primary in light and dark; dark on the solid highlight win hct
        paints for the overlay. */
-    color: var(--color-text-icon-primary-on-surface);
+    color: var(--color-on-tint-accent-primary);
   }
 
   &:focus {
@@ -187,15 +194,15 @@ const RemoveButton = styled.button`
 
   &:focus-visible::after {
     position: absolute;
-    inset: calc(var(--space-025) * -1);
-    border: var(--stroke-200) solid var(--color-primary-primary);
+    inset: calc(var(--spacing-025) * -1);
+    border: var(--border-width-200) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     content: '';
     pointer-events: none;
   }
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 
@@ -208,14 +215,14 @@ const RemoveButton = styled.button`
 const ErrorChip = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   height: 24px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border-radius: var(--radius-1000);
-  background: var(--color-warning-warn-overlay);
+  background: var(--color-warning-overlay);
   /* On an overlay: equal to text-icon-primary in light and dark, dark on the
      solid highlight win hct paints for it. */
-  color: var(--color-text-icon-on-surface);
+  color: var(--color-content-on-surface);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-medium);
@@ -228,7 +235,7 @@ const WarningMark = styled.span`
   justify-content: center;
   width: 16px;
   height: 16px;
-  color: var(--color-warning-warn);
+  color: var(--color-warning-fill);
 
   &::before {
     content: '!';
@@ -419,7 +426,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
               {isUploaded && previewUrl ? <Preview src={previewUrl} alt="" /> : <Image aria-hidden />}
             </MediaPanel>
           )}
-          <Message $disabled={disabled}>{prompt}</Message>
+          <Message $disabled={disabled} $tinted={!disabled && (hovered || dragging || isLoading)}>{prompt}</Message>
           {isUploaded ? (
             <ActionRow>
               <Button

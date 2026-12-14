@@ -13,7 +13,7 @@ edge. Both layers draw in `--color-elevation-drop-shadow-light` and
 Pick a level by what the surface *is*, not by how strong the shadow looks. Use
 the **Theme** toolbar to check any level in Light A, Dark A, and Win HCT.
 
-export const MUTED = 'var(--color-text-icon-secondary)';
+export const MUTED = 'var(--color-content-secondary)';
 export const BORDER = 'var(--color-stroke-border)';
 export const FONT = 'var(--font-family)';
 
@@ -51,7 +51,7 @@ export const LEVELS = [
 
 <div
   style={{
-    background: 'var(--color-surfaces-canvas)',
+    background: 'var(--color-surface-canvas)',
     border: `1px solid ${BORDER}`,
     borderRadius: 20,
     padding: '32px 24px',
@@ -64,7 +64,7 @@ export const LEVELS = [
     <div key={level.n}>
       <div
         style={{
-          background: 'var(--color-surfaces-container)',
+          background: 'var(--color-surface-container)',
           borderRadius: 16,
           boxShadow: `var(--elevation-${level.n})`,
           height: 88,
@@ -72,7 +72,7 @@ export const LEVELS = [
           placeItems: 'center',
           fontFamily: FONT,
           fontSize: 13,
-          color: 'var(--color-text-icon-primary)',
+          color: 'var(--color-content-primary)',
         }}
       >
         <code>elevation/{level.n}</code>

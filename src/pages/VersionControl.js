@@ -43,8 +43,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -62,25 +62,25 @@ const HeroTitle = styled.h1`
 const Content = styled.section`
   flex: 1;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
 `;
 
 const BackLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   align-self: flex-start;
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.2px;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
   text-decoration: none;
 
   svg {
@@ -91,16 +91,16 @@ const BackLink = styled(Link)`
 
   &:hover {
     text-decoration: underline;
-    color: var(--color-primary-primary);
+    color: var(--color-primary-fill);
   }
 `;
 
 const Intro = styled.div`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   max-width: 40rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const IntroText = styled.p`
@@ -109,13 +109,13 @@ const IntroText = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Section = styled.section`
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--spacing-400);
   max-width: 48rem;
 `;
 
@@ -126,7 +126,7 @@ const SectionTitle = styled.h2`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const SectionCopy = styled.p`
@@ -135,15 +135,15 @@ const SectionCopy = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   max-width: 40rem;
 `;
 
 const CardInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
-  padding: var(--space-600);
+  gap: var(--spacing-300);
+  padding: var(--spacing-600);
   box-sizing: border-box;
   font-family: ${ROOKERY};
 `;
@@ -151,7 +151,7 @@ const CardInner = styled.div`
 const TitleBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   align-items: flex-start;
 `;
 
@@ -161,25 +161,25 @@ const CardTitle = styled.h3`
   font-size: var(--type-size-title);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const BadgeRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-150);
+  gap: var(--spacing-150);
 `;
 
 const CardBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   p {
     margin: 0;
@@ -188,12 +188,12 @@ const CardBody = styled.div`
 
 const VersionTimeline = styled.div`
   position: relative;
-  padding-left: var(--space-500);
+  padding-left: var(--spacing-500);
 
   &::before {
     content: '';
     position: absolute;
-    left: var(--space-100);
+    left: var(--spacing-100);
     top: 0;
     bottom: 0;
     width: 2px;
@@ -203,7 +203,7 @@ const VersionTimeline = styled.div`
 
 const VersionEntry = styled.div`
   position: relative;
-  margin-bottom: var(--space-500);
+  margin-bottom: var(--spacing-500);
 
   &:last-child {
     margin-bottom: 0;
@@ -212,16 +212,16 @@ const VersionEntry = styled.div`
   &::before {
     content: '';
     position: absolute;
-    left: calc(-1 * var(--space-500) + var(--space-100) - 5px);
+    left: calc(-1 * var(--spacing-500) + var(--spacing-100) - 5px);
     top: 6px;
     width: 12px;
     height: 12px;
     border-radius: var(--radius-1000);
     background: ${(p) =>
       p.$latest
-        ? 'var(--color-primary-primary)'
-        : 'var(--color-secondary-secondary)'};
-    border: var(--stroke-100) solid var(--color-surfaces-container);
+        ? 'var(--color-primary-fill)'
+        : 'var(--color-secondary-fill)'};
+    border: var(--border-width-100) solid var(--color-surface-container);
     box-shadow: 0 0 0 2px var(--color-stroke-border);
   }
 `;
@@ -229,8 +229,8 @@ const VersionEntry = styled.div`
 const VersionHeader = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-150);
-  margin-bottom: var(--space-300);
+  gap: var(--spacing-150);
+  margin-bottom: var(--spacing-300);
 `;
 
 const VersionNumber = styled.h3`
@@ -238,30 +238,30 @@ const VersionNumber = styled.h3`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-150);
+  gap: var(--spacing-150);
   font-family: ${ROOKERY};
   font-size: var(--type-size-title);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const VersionDate = styled.span`
   font-size: var(--type-size-caption);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   letter-spacing: 0.2px;
 `;
 
 const ChangeList = styled.ul`
   margin: 0;
-  padding-left: var(--space-400);
+  padding-left: var(--spacing-400);
   font-size: var(--type-size-body);
   line-height: 1.5;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 
   li {
-    margin-bottom: var(--space-100);
+    margin-bottom: var(--spacing-100);
 
     &:last-child {
       margin-bottom: 0;
@@ -269,7 +269,7 @@ const ChangeList = styled.ul`
   }
 
   strong {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
     font-weight: var(--font-weight-medium);
   }
 `;
@@ -277,7 +277,7 @@ const ChangeList = styled.ul`
 const StrategyGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-400);
+  gap: var(--spacing-400);
 `;
 
 /** Matches the WhatsNew hello pc 1.3.0 entry (Nov 25, 2026). */

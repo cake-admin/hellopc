@@ -33,7 +33,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>` props.
 
 ## Design tokens used
 
-`--space-300`, `--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--space-100`, `--color-text-icon-primary`, `--type-size-caption`, `--type-size-body`, `--color-secondary-secondary-overlay`, `--color-control-on-hover`, `--color-error-error`, `--color-error-error-hover`, `--color-control-on-destructive-hover`, `--space-050`, `--stroke-300`, `--color-control-focus-ring`
+`--spacing-300`, `--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--spacing-100`, `--color-content-primary`, `--type-size-caption`, `--type-size-body`, `--color-secondary-overlay`, `--color-control-on-hover`, `--color-error-fill`, `--color-error-fill-hover`, `--color-control-on-destructive-hover`, `--spacing-050`, `--border-width-300`, `--color-control-focus-ring`
 
 ## Accessibility
 

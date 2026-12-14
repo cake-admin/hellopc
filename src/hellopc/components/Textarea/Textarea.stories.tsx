@@ -43,16 +43,16 @@ disabled, success and error.
 
 | Part / state | Tokens |
 | --- | --- |
-| Box · default | \`--color-surfaces-on-container-high\`, \`--stroke-100\` \`--color-stroke-border\`, \`--radius-200\`, padding \`--space-100\` \`--space-200\` |
-| Box · hover | \`--color-surfaces-on-container\`, border \`--color-stroke-border-high\` |
-| Box · typing (focus) | \`--color-surfaces-container\`, \`--stroke-150\` \`--color-primary-primary\` |
-| Box · finished typing | \`--color-surfaces-container\`, \`--color-stroke-border\` |
-| Box · success / error | \`--color-success-success-overlay\` / \`--color-error-error-overlay\`, \`--stroke-150\` \`--color-success-success\` / \`--color-error-error\` |
-| Box · disabled | \`--color-disabled-disabled\`, border \`--color-disabled-disabled-inverse\` |
-| Text | \`--type-size-body\` regular, 1.35, 0.2px; \`--color-text-icon-primary\`; placeholder \`--color-text-icon-secondary\` |
+| Box · default | \`--color-surface-on-container-high\`, \`--border-width-100\` \`--color-stroke-border\`, \`--radius-200\`, padding \`--spacing-100\` \`--spacing-200\` |
+| Box · hover | \`--color-surface-on-container\`, border \`--color-stroke-border-high\` |
+| Box · typing (focus) | \`--color-surface-container\`, \`--border-width-150\` \`--color-primary-fill\` |
+| Box · finished typing | \`--color-surface-container\`, \`--color-stroke-border\` |
+| Box · success / error | \`--color-success-overlay\` / \`--color-error-overlay\`, \`--border-width-150\` \`--color-success-fill\` / \`--color-error-fill\` |
+| Box · disabled | \`--color-disabled-fill\`, border \`--color-disabled-fill-inverse\` |
+| Text | \`--type-size-body\` regular, 1.35, 0.2px; \`--color-content-primary\`; placeholder \`--color-content-secondary\` |
 | Label | **InputLabel** \`md\` (medium 16, "(required)" suffix, optional info icon) |
 | Helper + counter | **HelperString** — greyscale, info while typing, success, error, disabled |
-| Gaps | label ↔ box \`--space-050\`; box ↔ helper \`--space-050\` |
+| Gaps | label ↔ box \`--spacing-050\`; box ↔ helper \`--spacing-050\` |
 
 ## Accessibility
 

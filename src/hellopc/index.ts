@@ -21,8 +21,8 @@ export { CakeProvider } from './theme/HellopcProvider';
 export type { CakeProviderProps } from './theme/HellopcProvider';
 export { CakeThemeProvider, CakeGlobalStyle } from './theme/ThemeProvider';
 export type { CakeThemeProviderProps } from './theme/ThemeProvider';
-export { themes } from './tokens/theme';
-export type { ThemeMode } from './tokens/theme';
+export { themes, winHctThemes } from './tokens/theme';
+export type { ThemeMode, WinHctTheme } from './tokens/theme';
 
 /* ── Elements (shared building blocks) ─────────────────────────────────── */
 export * from './components/Elements';
@@ -49,6 +49,7 @@ export * from './components/HorizontalTabs';
 export * from './components/Link';
 export * from './components/Menu';
 export * from './components/Modal';
+export * from './components/FileTypeIcon';
 export * from './components/Notification';
 export * from './components/NotificationPanel';
 export * from './components/NumberDropdown';
@@ -70,5 +71,6 @@ export * from './components/Textarea';
 export * from './components/TimeInput';
 export * from './components/Toast';
 export * from './components/Tooltip';
+export * from './components/CoachMark';
 export * from './components/VerticalTabs';
 export * from './components/WindowTitleBar';

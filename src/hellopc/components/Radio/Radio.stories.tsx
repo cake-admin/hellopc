@@ -49,13 +49,13 @@ target with a 16px ring, an 8px selected dot, a hover wash, and a focus ring.
 
 | Part | Tokens |
 | --- | --- |
-| Ring (unchecked) | \`--stroke-200\` \`--color-text-icon-secondary\` |
-| Ring + dot (checked) | \`--color-primary-primary\`, hover \`--color-primary-primary-hover\` |
-| Hover wash (24px) | \`--color-surfaces-primary\` |
-| Focus ring (20px) | \`--stroke-200\` \`--color-primary-primary\` |
-| Disabled | ring \`--color-disabled-disabled\`, disc \`--color-disabled-disabled-inverse\`, dot \`--color-disabled-disabled\` |
-| Label | \`--font-family\` + \`--type-size-body\`, \`--color-text-icon-primary\`; disabled \`--color-text-icon-disabled\` |
-| Shape / gap | \`--radius-1000\` ring, dot, wash; \`--space-100\` (vertical / label) · \`--space-300\` (horizontal) |
+| Ring (unchecked) | \`--border-width-200\` \`--color-content-secondary\` |
+| Ring + dot (checked) | \`--color-primary-fill\`, hover \`--color-primary-fill-hover\` |
+| Hover wash (24px) | \`--color-surface-primary-tint\` |
+| Focus ring (20px) | \`--border-width-200\` \`--color-primary-fill\` |
+| Disabled | ring \`--color-disabled-fill\`, disc \`--color-disabled-fill-inverse\`, dot \`--color-disabled-fill\` |
+| Label | \`--font-family\` + \`--type-size-body\`, \`--color-content-primary\`; disabled \`--color-content-disabled\` |
+| Shape / gap | \`--radius-1000\` ring, dot, wash; \`--spacing-100\` (vertical / label) · \`--spacing-300\` (horizontal) |
 
 ## Accessibility
 
@@ -128,7 +128,7 @@ export const Vertical: Story = {
     docs: {
       description: {
         story:
-          'The default layout: options stacked with a `--space-100` gap. Arrow ' +
+          'The default layout: options stacked with a `--spacing-100` gap. Arrow ' +
           'keys move the selection; the chosen option shows the primary ring + dot.',
       },
     },
@@ -146,7 +146,7 @@ export const Horizontal: Story = {
     docs: {
       description: {
         story:
-          'Row layout (`orientation="horizontal"`, `--space-300` gap) for short ' +
+          'Row layout (`orientation="horizontal"`, `--spacing-300` gap) for short ' +
           'labels or compact forms.',
       },
     },
@@ -168,8 +168,8 @@ export const Disabled: Story = {
         story:
           'A single option can be disabled, or the whole group via ' +
           '`RadioGroup disabled`. Disabled radios flatten to a ' +
-          '`--color-disabled-disabled-inverse` disc with a ' +
-          '`--color-disabled-disabled` ring, and the label dims.',
+          '`--color-disabled-fill-inverse` disc with a ' +
+          '`--color-disabled-fill` ring, and the label dims.',
       },
     },
   },

@@ -53,13 +53,13 @@ are actual menu items.
 
 | Part | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-container\` |
+| surface | \`--color-surface-container\` |
 | corner | \`--radius-300\` |
 | shadow | \`--elevation-3\` (Figma \`elevation/3\`) |
-| edge | \`--stroke-100\` \`--color-stroke-border-zero-win-hct\` — transparent in light/dark, white in win hct |
-| content slot | \`--space-100\` (padding), \`--space-050\` (row gap) |
-| scrollbar track inset | \`--space-050\` |
-| scrollbar thumb | \`--color-stroke-border-high\`, \`--radius-50\` |
+| edge | \`--border-width-100\` \`--color-stroke-border-pop\` — blends into the light surface, grey edge in dark, WindowText in win hct |
+| content slot | \`--spacing-100\` (padding), \`--spacing-050\` (row gap) |
+| scrollbar track inset | \`--spacing-050\` |
+| scrollbar thumb | \`--color-stroke-border-high\`, \`--radius-050\` |
 
 The 4px scrollbar thumb is intrinsic Figma geometry.
 

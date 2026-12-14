@@ -51,8 +51,8 @@ preferences by remaining static.
 
 | Part | Tokens |
 | --- | --- |
-| primary arc | \`--color-primary-primary\` |
-| greyscale arc | \`--color-text-icon-primary\` |
+| primary arc | \`--color-primary-fill\` |
+| greyscale arc | \`--color-content-primary\` |
 | inactive ring | \`--color-stroke-border-low\` |
 | circular shape | \`--radius-1000\` |
 

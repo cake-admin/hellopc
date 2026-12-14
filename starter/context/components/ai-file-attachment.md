@@ -33,7 +33,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>` props.
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--color-error-error`, `--radius-300`, `--elevation-0`, `--space-200`, `--radius-200`, `--color-ai-`, `--color-surfaces-on-container`, `--color-text-icon-error-on-surface-icon`, `--type-size-body`, `--font-weight-medium`, `--color-text-icon-primary`, `--type-size-caption`, `--color-text-icon-secondary`, `--color-text-icon-error-on-surface-text-destructive-btn`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--color-error-fill`, `--radius-300`, `--elevation-0`, `--spacing-200`, `--radius-200`, `--color-ai-`, `--color-surface-on-container`, `--color-content-error-icon`, `--type-size-body`, `--font-weight-medium`, `--color-content-primary`, `--type-size-caption`, `--color-content-secondary`, `--color-content-error-text`
 
 ## Accessibility
 

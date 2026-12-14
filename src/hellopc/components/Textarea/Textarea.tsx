@@ -38,7 +38,7 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
   font-family: var(--font-family);
 `;
@@ -47,7 +47,7 @@ const Root = styled.div`
 const FieldGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
 `;
 
@@ -55,52 +55,52 @@ const Box = styled.div<{ $status: TextareaStatus }>`
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  padding: var(--space-100) var(--space-200);
+  padding: var(--spacing-100) var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container-high);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   transition: background 120ms ease, border-color 120ms ease;
 
   /* Hover: a darker border on the onContainer surface (Figma state=hover). */
   &:hover:not(:focus-within) {
-    background: var(--color-surfaces-on-container);
+    background: var(--color-surface-on-container);
     border-color: var(--color-stroke-border-high);
   }
 
   /* Finished typing: a filled field rests on the container surface. */
   &:has(textarea:not(:placeholder-shown)) {
-    background: var(--color-surfaces-container);
+    background: var(--color-surface-container);
   }
 
   /* Typing (focus): container surface + 1.5px primary border. */
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   ${(p) =>
     p.$status === 'success' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(textarea:not(:placeholder-shown)) {
-      background: var(--color-success-success-overlay);
-      border: var(--stroke-150) solid var(--color-success-success);
+      background: var(--color-success-overlay);
+      border: var(--border-width-150) solid var(--color-success-fill);
     }
-    & textarea:not(:disabled) { color: var(--color-text-icon-on-surface); }
+    & textarea:not(:disabled) { color: var(--color-content-on-surface); }
   `}
   ${(p) =>
     p.$status === 'error' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(textarea:not(:placeholder-shown)) {
-      background: var(--color-error-error-overlay);
-      border: var(--stroke-150) solid var(--color-error-error);
+      background: var(--color-error-overlay);
+      border: var(--border-width-150) solid var(--color-error-fill);
     }
-    & textarea:not(:disabled) { color: var(--color-text-icon-on-surface); }
+    & textarea:not(:disabled) { color: var(--color-content-on-surface); }
   `}
 
   /* Disabled: flat fill with a disabledInverse border; everything dims. */
   &:has(textarea:disabled) {
-    background: var(--color-disabled-disabled);
-    border: var(--stroke-100) solid var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    border: var(--border-width-100) solid var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -121,18 +121,18 @@ const Field = styled.textarea<{ $rows: number }>`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   /* Figma binds the textarea placeholder to text+icon/secondary. */
   &::placeholder {
-    color: var(--color-text-icon-secondary);
+    color: var(--color-content-secondary);
   }
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
     resize: none;
     &::placeholder {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;

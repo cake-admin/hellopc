@@ -25,9 +25,9 @@ import {
  * (Radix flips it when there is no room).
  *
  * State model:
- * - default: `--color-surfaces-on-container-high` / border hairline.
+ * - default: `--color-surface-on-container-high` / border hairline.
  * - hover: `--color-stroke-border-high`.
- * - typing: white surface + `--stroke-150` primary border.
+ * - typing: white surface + `--border-width-150` primary border.
  * - validation/disabled: the established hello pc form-field semantic treatment.
  */
 
@@ -45,7 +45,7 @@ const Root = styled.div`
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   max-width: 100%;
   font-family: var(--font-family);
 `;
@@ -56,7 +56,7 @@ const DateFieldRoot = styled.div`
   align-items: flex-start;
   width: max-content;
   max-width: 100%;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 const Box = styled.div<{ $status: DateStatus }>`
@@ -67,11 +67,11 @@ const Box = styled.div<{ $status: DateStatus }>`
   width: max-content;
   height: ${FIELD_HEIGHT}px;
   max-width: 100%;
-  padding: 0 0 0 var(--space-200);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  padding: 0 0 0 var(--spacing-200);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  color: var(--color-text-icon-primary);
+  background: var(--color-surface-on-container-high);
+  color: var(--color-content-primary);
   transition: background 120ms ease, border-color 120ms ease;
 
   &:hover:not(:focus-within) {
@@ -79,49 +79,49 @@ const Box = styled.div<{ $status: DateStatus }>`
   }
 
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   ${(p) =>
     p.$status === 'success' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-success-success-overlay);
-        border: var(--stroke-150) solid var(--color-success-success);
+        background: var(--color-success-overlay);
+        border: var(--border-width-150) solid var(--color-success-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      color: var(--color-text-icon-on-surface);
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
-      & button:not(:disabled) { color: var(--color-text-icon-secondary-on-surface); }
-      & button:disabled { color: var(--color-disabled-disabled-inverse); }
+      color: var(--color-content-on-surface);
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
+      & button:not(:disabled) { color: var(--color-content-accent-secondary); }
+      & button:disabled { color: var(--color-disabled-fill-inverse); }
     `}
 
   ${(p) =>
     p.$status === 'error' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-error-error-overlay);
-        border: var(--stroke-150) solid var(--color-error-error);
+        background: var(--color-error-overlay);
+        border: var(--border-width-150) solid var(--color-error-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      color: var(--color-text-icon-on-surface);
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
-      & button:not(:disabled) { color: var(--color-text-icon-secondary-on-surface); }
-      & button:disabled { color: var(--color-disabled-disabled-inverse); }
+      color: var(--color-content-on-surface);
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
+      & button:not(:disabled) { color: var(--color-content-accent-secondary); }
+      & button:disabled { color: var(--color-disabled-fill-inverse); }
     `}
 
   &:has(input:disabled) {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     /* Ghost IconButton defaults to text-icon-disabled (for a plain surface); on
        the disabled fill it takes the on-fill disabled ink. */
     & button:disabled {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -142,26 +142,26 @@ const TextInput = styled.input<{ $bold?: boolean }>`
   font-size: var(--type-size-body);
   font-weight: ${(p) => (p.$bold ? 'var(--font-weight-bold)' : 'var(--font-weight-regular)')};
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &::placeholder {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
     font-weight: var(--font-weight-regular);
   }
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
 
     &::placeholder {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;
 
 const RangeDash = styled.span`
   flex-shrink: 0;
-  padding: 0 var(--space-050);
+  padding: 0 var(--spacing-050);
   color: inherit;
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);

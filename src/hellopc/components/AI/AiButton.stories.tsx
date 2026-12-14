@@ -38,10 +38,10 @@ Renders a real \`<button type="button">\`.
 | --- | --- |
 | Fill | \`--color-ai-<segment>-fill-start\` → \`-fill-end\` (8.35°) |
 | Label / icon | \`--color-ai-<segment>-on-fill\`; \`--type-size-caption\` medium, 0.2px |
-| Shape | 32px, \`--radius-1000\`, padding \`--space-100\` / \`--space-250\` right, gap \`--space-050\` |
+| Shape | 32px, \`--radius-1000\`, padding \`--spacing-100\` / \`--spacing-250\` right, gap \`--spacing-050\` |
 | Hover | \`--elevation-1\` |
-| Disabled | \`--color-disabled-disabled\` / \`--color-disabled-disabled-inverse\` |
-| Focus ring | \`--stroke-300\` \`--color-primary-primary\` |
+| Disabled | \`--color-disabled-fill\` / \`--color-disabled-fill-inverse\` |
+| Focus ring | \`--border-width-300\` \`--color-primary-fill\` |
 
 ## Accessibility
 

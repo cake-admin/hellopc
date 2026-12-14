@@ -35,19 +35,19 @@ const Root = styled.div`
   display: flex;
   align-items: center;
   /* gap-48 between the leading cluster and the trailing slot (Figma 5794:5777) */
-  gap: var(--space-800);
+  gap: var(--spacing-800);
   width: 100%;
   min-height: ${MIN_HEIGHT}px;
   /* py-8 px-12 from Figma 5794:5777 */
-  padding: var(--space-100) var(--space-200);
-  background: var(--color-surfaces-container);
+  padding: var(--spacing-100) var(--spacing-200);
+  background: var(--color-surface-container);
 `;
 
 /** Leading cluster: the select-all checkbox, the selection count, the active action set. */
 const Leading = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   flex-shrink: 0;
 `;
 
@@ -59,7 +59,7 @@ const SelectionLabel = styled.span`
   /* Figma medium.14.body tracking; no token carries letter-spacing. */
   letter-spacing: 0.1px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   white-space: nowrap;
 `;
 
@@ -67,7 +67,7 @@ const SelectionLabel = styled.span`
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 /** Right region: grows to push its content to the trailing edge. */

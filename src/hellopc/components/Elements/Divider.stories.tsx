@@ -40,11 +40,11 @@ element because it is itself a presentational primitive.
 
 | Part · variant | Tokens |
 | --- | --- |
-| primary rule | \`--color-stroke-border\`, \`--stroke-100\` |
-| weak rule | \`--color-stroke-border-low\`, \`--stroke-100\` |
-| clear inset | \`--space-025\` |
-| horizontal geometry | \`--space-025 + --space-025 + --stroke-100\` |
-| vertical geometry | \`--space-025 + --space-025 + --stroke-100\` |
+| primary rule | \`--color-stroke-border\`, \`--border-width-100\` |
+| weak rule | \`--color-stroke-border-low\`, \`--border-width-100\` |
+| clear inset | \`--spacing-025\` |
+| horizontal geometry | \`--spacing-025 + --spacing-025 + --border-width-100\` |
+| vertical geometry | \`--spacing-025 + --spacing-025 + --border-width-100\` |
 
 The Figma specimen is a 118px preview line. The component intentionally fills
 its parent instead, which preserves the same stroke and inset at any usable

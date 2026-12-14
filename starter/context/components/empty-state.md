@@ -35,7 +35,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>` props.
 
 ## Design tokens used
 
-`--color-surfaces-primary`, `--color-primary-primary`, `--color-secondary-secondary-overlay`, `--color-text-icon-secondary`, `--color-error-error-overlay`, `--color-error-error`, `--color-warning-warn-overlay`, `--color-warning-warn`, `--color-success-success-overlay`, `--color-success-success`, `--radius-1000`, `--space-500`, `--space-600`, `--color-text-icon-primary`, `--type-size-subject`, `--type-size-title`, `--type-size-body`, `--space-300`, `--space-050`, `--space-100`
+`--color-surface-primary-tint`, `--color-primary-fill`, `--color-secondary-overlay`, `--color-content-secondary`, `--color-error-overlay`, `--color-error-fill`, `--color-warning-overlay`, `--color-warning-fill`, `--color-success-overlay`, `--color-success-fill`, `--radius-1000`, `--spacing-500`, `--spacing-600`, `--color-content-primary`, `--type-size-subject`, `--type-size-title`, `--type-size-body`, `--spacing-300`, `--spacing-050`, `--spacing-100`
 
 ## Accessibility
 

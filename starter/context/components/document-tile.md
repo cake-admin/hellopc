@@ -5,20 +5,26 @@
 import { DocumentTile } from '@cake-admin/cakeand';
 ```
 
-A file or generated document — a report, an export, an attachment, an upload. Use the tile layout in grids (3–4 columns with --space-500 gaps) where a preview helps people recognise the file, and the compact layout in lists, side panels, attachments, and upload results. Use Card for content that is not a file, and FileUpload for the drop zone that *starts* an upload.
+A file or generated document — a report, an export, an attachment, an upload. Use the tile layout in grids (3–4 columns with --spacing-500 gaps) where a preview helps people recognise the file, and the compact layout in lists, side panels, attachments, and upload results. Use Card for content that is not a file, and FileUpload for the drop zone that *starts* an upload.
 
 ## Props
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `layout` | `'tile' \| 'compact'` | `'tile'` | Figma layout: tile is a card with a 160px thumbnail for grids; compact is a single row with a 40px icon block for lists, side panels, attachments, and upload results. Both stretch to their container. |
-| `preview` | `'icon' \| 'photo'` | `'icon'` | Figma preview: icon shows the file-type icon on a neutral (tile) or tonal (compact) block; photo shows thumbnailSrc with the file-type icon as a small badge. Upload states always use icon. |
+| `layout` | `'tile' \| 'compact' \| 'list'` | `'tile'` | Figma layout: tile is a card with a 160px thumbnail for grids; compact is a 56px bordered row with a 40px icon block for side panels, attachments, and upload results; list is the same row without a container (no border or shadow, hover fill only) for dense file lists, with a 40px More button, pinned and copied states. All stretch to their container. |
+| `preview` | `'icon' \| 'photo' \| 'system-icon'` | `'icon'` | Figma preview: icon shows the file-type icon on a neutral block; photo shows thumbnailSrc with the file-type icon as a small badge (showTypeBadge); system-icon shows systemIcon (a monochrome system glyph, e.g. for a generated article) in content/primary. Upload states always use icon. |
 | `fileName` | `string` | **required** | File name (Figma fileName). Truncates to 2 lines (tile) or 1 (compact); the full name shows in a tooltip. |
 | `meta` | `React.ReactNode` | — | Secondary line, e.g. Modified 22 Jun 2026 · Sam Taylor (Figma meta). Hidden while an upload status is shown. |
 | `tag` | `React.ReactNode` | — | Optional tag text rendered as a violet subtle Badge (Figma showTag, tile only). |
 | `tagColor` | `BadgeColor` | `'violet'` | Badge color for tag. |
 | `thumbnailSrc` | `string` | — | Photo preview URL for preview="photo". Decorative (alt=""): the file name names the tile. |
-| `fileTypeIcon` | `React.ReactNode` | `<FileText />` | File-type glyph (Figma fileTypeIcon slot). Swap in an app icon (PDF, PowerPoint) when the product has one; it inherits color via currentColor. |
+| `fileType` | `FileType` | — | File format for the default icon (a hello pc FileTypeIcon). Defaults to the type from fileName's extension, or unknown. |
+| `fileTypeIcon` | `React.ReactNode` | — | Replaces the file-type icon (Figma fileTypeIcon slot), e.g. with an app icon. Defaults to <FileTypeIcon type={fileType} />. |
+| `systemIcon` | `React.ReactNode` | — | Glyph for preview="system-icon" (Figma systemIcon slot); takes currentColor. |
+| `showTypeBadge` | `boolean` | `true` | Shows the file-type badge over a photo preview (Figma showTypeBadge). |
+| `pinned` | `boolean` | `false` | Shows a pin before the meta line (Figma showPinned, list layout). |
+| `copied` | `boolean` | `false` | Copied confirmation (Figma state=copied, list layout): the meta line is replaced by a success check and copiedMessage until you clear it. |
+| `copiedMessage` | `React.ReactNode` | `'Copied'` | Text for the copied state. |
 | `showThumbnail` | `boolean` | `true` | Hides the tile thumbnail for text-only grids (Figma showThumbnail). |
 | `selected` | `boolean` | `false` | Selected treatment: 2px primary border, flat (Figma state=selected). Ignored during upload states. |
 | `onSelectedChange` | `(selected: boolean) => void` | — | Renders a Checkbox for multi-select (Select <fileName>). Omit to show selection only visually via selected. |
@@ -47,12 +53,15 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onSel
 <DocumentTile layout="compact" status="uploading" progress={42} timeLeft="2 mins left" onCancel={cancel} fileName="Scan.pdf" />
 <DocumentTile layout="compact" status="uploaded" onRemove={remove} fileName="Scan.pdf" />
 <DocumentTile layout="compact" status="error" errorMessage="File is larger than 25 MB." onRetry={retry} fileName="Scan.pdf" />
-<DocumentTile fileName="Budget.xlsx" fileTypeIcon={<SheetIcon />} />
+<DocumentTile layout="list" fileName="Notes.docx" meta="Edited today" pinned menu={items} />
+<DocumentTile layout="list" fileName="Notes.docx" copied />
+<DocumentTile layout="compact" preview="system-icon" systemIcon={<Newspaper />} fileName="Weekly digest" />
+<DocumentTile fileName="Budget.xlsx" fileType="excel" />
 ```
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--elevation-0`, `--radius-300`, `--radius-200`, `--radius-150`, `--radius-50`, `--color-surfaces-on-container`, `--color-text-icon-secondary`, `--color-tonal-tonal`, `--color-text-icon-on-tonal`, `--color-error-error-overlay`, `--color-error-error`, `--elevation-2`, `--color-stroke-border-high`, `--stroke-300`, `--color-control-focus-ring`, `--color-primary-primary`, `--color-badge-violet-light`, `--color-badge-text-icon-on-violet-light`, `--color-text-icon-primary`, `--type-size-body`, `--font-weight-medium`, `--type-size-caption`, `--font-weight-regular`, `--color-success-success`, `--space-300`, `--space-100`, `--space-200`, `--space-025`
+`--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--elevation-0`, `--color-surface-on-container-low`, `--radius-300`, `--radius-200`, `--radius-150`, `--radius-050`, `--color-file-type-`, `--color-surface-on-container`, `--color-content-primary`, `--color-error-overlay`, `--color-content-secondary`, `--color-content-success`, `--elevation-2`, `--color-stroke-border-high`, `--border-width-300`, `--color-control-focus-ring`, `--color-primary-fill`, `--color-accent-violet-light`, `--color-accent-on-violet-light`, `--type-size-body`, `--font-weight-medium`, `--type-size-caption`, `--font-weight-regular`, `--color-success-fill`, `--color-error-fill`, `--spacing-300`, `--spacing-100`, `--spacing-200`, `--spacing-025`, `--spacing-050`
 
 ## Accessibility
 
@@ -69,14 +78,14 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onSel
 | Do | Don't |
 | --- | --- |
 | Keep the extension in fileName and put date, owner, or size in meta. | Put actions or links inside meta — use onDownload and menu. |
-| Use compact for upload results and attachment lists. | Use tile for long lists — previews cost vertical space. |
+| Use compact for upload results and attachments, list for long file lists. | Use tile for long lists — previews cost vertical space. |
 | Pass timeLeft and onCancel while uploading. | Leave a failed upload without errorMessage and onRetry. |
-| Swap fileTypeIcon for the product's app icon when there is one. | Rely on the photo alone to convey the file type. |
+| Let the file name pick the icon, or set fileType; swap fileTypeIcon only for a product's app icon. | Rely on the photo alone to convey the file type. |
 | Give every tile in a grid the same layout and preview mode. | Mix tile and compact layouts in one collection. |
 
 ---
 
 - Behaviour comes from a Radix primitive; hello pc owns the visuals.
-- Related: Badge, IconButton, Card, Checkbox, HelperString, FileUpload, MenuContainer, MenuItem.
+- Related: Badge, IconButton, Card, Checkbox, HelperString, FileTypeIcon, FileUpload, MenuContainer.
 - Source: `src/hellopc/components/DocumentTile/`
 - Storybook: <https://cake.lenovo.com/storybook/?path=/docs/components-document-tile--docs>

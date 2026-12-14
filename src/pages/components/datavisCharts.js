@@ -24,11 +24,11 @@ export function resolveChartChrome(el = document.documentElement) {
     return v || fallback;
   };
   return {
-    text: token('--color-text-icon-primary', '#1a1a1a'),
-    muted: token('--color-text-icon-secondary', '#6b6b6b'),
+    text: token('--color-content-primary', '#1a1a1a'),
+    muted: token('--color-content-secondary', '#6b6b6b'),
     grid: token('--color-stroke-border', '#e0e0e0'),
-    // Match ChartCard (`--color-surfaces-on-container`) so pie/gauge seams blend.
-    surface: token('--color-surfaces-on-container', '#ffffff'),
+    // Match ChartCard (`--color-surface-on-container`) so pie/gauge seams blend.
+    surface: token('--color-surface-on-container', '#ffffff'),
   };
 }
 

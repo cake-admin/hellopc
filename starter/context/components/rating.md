@@ -37,7 +37,7 @@ Also accepts all `Omit<
 
 ## Design tokens used
 
-`--color-control-fill`, `--stroke-100`, `--color-control-border`, `--stroke-200`, `--color-control-border-hover`, `--color-control-selected-fill`, `--color-control-on-selected`, `--color-control-disabled-fill`, `--color-control-disabled-border`, `--color-text-icon-disabled`, `--type-size-subject`, `--font-weight-bold`, `--color-control-on-fill`, `--type-size-caption`, `--font-weight-regular`, `--color-text-icon-secondary`, `--radius-200`, `--space-100`, `--space-600`, `--space-300`, `--color-stroke-border`, `--space-900`, `--stroke-300`, `--color-control-focus-ring`
+`--color-control-fill`, `--border-width-100`, `--color-control-border`, `--border-width-200`, `--color-control-border-hover`, `--color-control-selected-fill`, `--color-control-on-selected`, `--color-control-disabled-fill`, `--color-control-disabled-border`, `--color-content-disabled`, `--type-size-subject`, `--font-weight-bold`, `--color-control-on-fill`, `--type-size-caption`, `--font-weight-regular`, `--color-content-secondary`, `--radius-200`, `--spacing-100`, `--spacing-600`, `--spacing-300`, `--color-stroke-border`, `--spacing-900`, `--border-width-300`, `--color-control-focus-ring`
 
 ## Accessibility
 

@@ -42,8 +42,8 @@ const Shell = styled.div`
   display: flex;
   flex-direction: column;
   background: ${(p) =>
-    p.$home ? 'transparent' : 'var(--color-surfaces-canvas)'};
-  color: var(--color-text-icon-primary);
+    p.$home ? 'transparent' : 'var(--color-surface-canvas)'};
+  color: var(--color-content-primary);
   font-family: var(--font-family);
 `;
 
@@ -69,7 +69,7 @@ const Footer = styled.footer`
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: var(--space-200) var(--space-600);
+  padding: var(--spacing-200) var(--spacing-600);
   box-sizing: border-box;
   background: #000000;
   color: #ffffff;

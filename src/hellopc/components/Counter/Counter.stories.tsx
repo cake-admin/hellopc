@@ -17,7 +17,7 @@ const TONES: CounterTone[] = ['solid', 'subtle'];
 
 /** Renders a counter pinned to the top-right of a host icon, its main use. */
 const OnIcon = ({ children }: { children: React.ReactNode }) => (
-  <span style={{ position: 'relative', display: 'inline-flex', color: 'var(--color-text-icon-primary)' }}>
+  <span style={{ position: 'relative', display: 'inline-flex', color: 'var(--color-content-primary)' }}>
     <Bell />
     <span style={{ position: 'absolute', top: -6, left: 12 }}>{children}</span>
   </span>
@@ -69,14 +69,14 @@ components at once.
 
 | Part | Tokens |
 | --- | --- |
-| shape · padding · gap | \`--radius-1000\` (pill), \`--space-050\` (4px) — inherited from Badge |
+| shape · padding · gap | \`--radius-1000\` (pill), \`--spacing-050\` (4px) — inherited from Badge |
 | value type | \`--type-size-caption\` (12px), \`--font-weight-bold\` |
-| primary | solid \`--color-primary-primary\` / subtle \`--color-primary-primary-overlay\` on \`--color-primary-primary\` |
-| secondary | solid \`--color-secondary-secondary\` / subtle \`--color-secondary-secondary-overlay\` on \`--color-secondary-secondary\` |
-| destructive | solid \`--color-error-error\` / subtle \`--color-error-error-overlay\` on \`--color-error-error\` |
-| disabled | \`--color-disabled-disabled-inverse\` on \`--color-disabled-disabled\` |
-| solid text | \`--color-text-icon-inverse\` |
-| popout ring | \`--stroke-200\` (2px), \`--color-stroke-border-pop\` |
+| primary | solid \`--color-primary-fill\` / subtle \`--color-primary-overlay\` on \`--color-primary-fill\` |
+| secondary | solid \`--color-secondary-fill\` / subtle \`--color-secondary-overlay\` on \`--color-secondary-fill\` |
+| destructive | solid \`--color-error-fill\` / subtle \`--color-error-overlay\` on \`--color-error-fill\` |
+| disabled | \`--color-disabled-fill-inverse\` on \`--color-disabled-fill\` |
+| solid text | \`--color-content-inverse\` |
+| popout ring | \`--border-width-200\` (2px), \`--color-stroke-border-pop\` |
 
 ## Accessibility
 

@@ -99,13 +99,13 @@ controls.
 
 | Part | Tokens |
 | --- | --- |
-| panel surface | \`--color-surfaces-container-blur\` + 45px backdrop blur, \`--radius-400\` (24px) |
+| panel surface | \`--color-surface-container-blur\` + 45px backdrop blur, \`--radius-400\` (24px) |
 | panel elevation | \`--elevation-3\` (Figma \`elevation/3\`) |
-| panel edge (forced-colors) | \`--stroke-100\` \`--color-stroke-border-container\` (transparent in light/dark) |
-| header title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| list container | \`--radius-400\` (24px), \`--stroke-100\` \`--color-stroke-border-low\` border + item dividers |
-| footer alert | \`--color-primary-primary-overlay\` fill, rounded bottom \`--radius-400\`; message \`--color-text-icon-primary\` |
-| padding / gaps | \`--space-300\` (16px) content inset, \`--space-500\` (24px) header↔list, \`--space-100\` (8px) header actions; the footer alert is full-bleed to the panel edges with \`--space-300\` (16px) block / \`--space-600\` (32px) inline padding, and the content inset leaves the gap above it |
+| panel edge (forced-colors) | \`--border-width-100\` \`--color-stroke-border-container\` (transparent in light/dark) |
+| header title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-content-primary\` |
+| list container | \`--radius-400\` (24px), \`--border-width-100\` \`--color-stroke-border-low\` border + item dividers |
+| footer alert | \`--color-primary-overlay\` fill, rounded bottom \`--radius-400\`; message \`--color-content-primary\` |
+| padding / gaps | \`--spacing-300\` (16px) content inset, \`--spacing-500\` (24px) header↔list, \`--spacing-100\` (8px) header actions; the footer alert is full-bleed to the panel edges with \`--spacing-300\` (16px) block / \`--spacing-600\` (32px) inline padding, and the content inset leaves the gap above it |
 
 The panel maxes at 432px (400px list + 16px padding each side) and fills
 narrower containers. The list items are \`Notification\`s with \`flush\` set —

@@ -45,12 +45,12 @@ inside running body copy, keep the paragraph's own type and wrap just the words.
 
 | Part | Tokens |
 | --- | --- |
-| Text · default / hover / press | \`--color-text-icon-link\` / \`-link-hover\` / \`-link-press\` |
-| Text · disabled | \`--color-text-icon-disabled\` |
-| Text · inverse | \`--color-text-icon-on-primary\` (all states; disabled at 50% opacity) |
+| Text · default / hover / press | \`--color-content-link\` / \`-link-hover\` / \`-link-press\` |
+| Text · disabled | \`--color-content-disabled\` |
+| Text · inverse | \`--color-content-on-primary\` (all states; disabled at 50% opacity) |
 | Type | \`--font-family\`, \`--font-weight-medium\`; \`sm\` \`--type-size-caption\`, \`md\` \`--type-size-body\`, \`lg\` \`--type-size-subject\`; line-height 1.35 |
-| Icon | trailing, same size as the text, \`currentColor\`; icon ↔ text gap \`--space-050\` |
-| Focus ring | \`--stroke-300\` in the link color, \`--radius-50\`, 4px (\`--space-050\`) out at the sides |
+| Icon | trailing, same size as the text, \`currentColor\`; icon ↔ text gap \`--spacing-050\` |
+| Focus ring | \`--border-width-300\` in the link color, \`--radius-050\`, 4px (\`--spacing-050\`) out at the sides |
 | Target | 24px minimum height |
 
 ## Accessibility
@@ -122,7 +122,7 @@ const Banner = ({ children }: { children: ReactNode }) => (
       alignItems: 'center',
       padding: 16,
       borderRadius: 16,
-      background: 'var(--color-primary-primary)',
+      background: 'var(--color-primary-fill)',
     }}
   >
     {children}
@@ -155,7 +155,7 @@ export const Icons: Story = {
   ),
 };
 
-/** On colored fills use `inverse` — `--color-text-icon-on-primary` in every state. */
+/** On colored fills use `inverse` — `--color-content-on-primary` in every state. */
 export const Inverse: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
@@ -167,7 +167,7 @@ export const Inverse: Story = {
   ),
 };
 
-/** Disabled: `--color-text-icon-disabled`, no `href`, out of the tab order. Use sparingly. */
+/** Disabled: `--color-content-disabled`, no `href`, out of the tab order. Use sparingly. */
 export const Disabled: Story = { args: { disabled: true } };
 
 /** QA matrix — size × default / disabled, standard and inverse. Audit under every theme via the toolbar. */

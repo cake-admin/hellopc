@@ -34,9 +34,9 @@ lines instead of overflowing.
 
 | Part | Tokens |
 | --- | --- |
-| Glyph + lead-in | \`--color-text-icon-secondary\`; 14px link glyph; lead-in \`--type-size-caption\` medium |
-| Source links | **Link** sm, regular weight — \`--color-text-icon-link\` |
-| Gaps | \`--space-050\` |
+| Glyph + lead-in | \`--color-content-secondary\`; 14px link glyph; lead-in \`--type-size-caption\` medium |
+| Source links | **Link** sm, regular weight — \`--color-content-link\` |
+| Gaps | \`--spacing-050\` |
 
 ## Accessibility
 

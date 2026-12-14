@@ -20,13 +20,13 @@ const Root = styled.section`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  padding: var(--space-500);
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-500);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
 `;
 
@@ -34,7 +34,7 @@ const Root = styled.section`
 const Header = styled.header`
   display: flex;
   align-items: flex-start;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
@@ -43,7 +43,7 @@ const TitleGroup = styled.div`
   display: flex;
   flex: 1 0 0;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
   line-height: 1.35;
 `;
@@ -54,7 +54,7 @@ const Title = styled.h2`
   font-size: var(--type-size-title);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 /** Figma regular.14.body. */
@@ -65,14 +65,14 @@ const Description = styled.p`
   /* Figma regular.14.body tracking; no token carries letter-spacing. */
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 /** Figma 18275:750 `tools` — gap-8. */
 const Tools = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   flex-shrink: 0;
 `;
 
@@ -83,7 +83,7 @@ const Content = styled.div`
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-150);
 `;
 
@@ -91,7 +91,7 @@ const Content = styled.div`
 const Footer = styled.footer`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -104,7 +104,7 @@ const Sources = styled.p`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const FooterSpacer = styled.span`

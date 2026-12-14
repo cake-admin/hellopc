@@ -5,7 +5,7 @@
 import { NumberInput } from '@cake-admin/cakeand';
 ```
 
-A numeric stepper field, composed from the reusable form elements: Input Label above and an optional Helper String below — stacked with a --space-100 label gap per the Figma auto-layout. The decrement/increment buttons reuse Icon Button (variant="ghost", intent="secondary") rather than reimplementing icon buttons from scratch.
+A numeric stepper field, composed from the reusable form elements: Input Label above and an optional Helper String below — stacked with a --spacing-100 label gap per the Figma auto-layout. The decrement/increment buttons reuse Icon Button (variant="ghost", intent="secondary") rather than reimplementing icon buttons from scratch.
 
 ## Props
 
@@ -46,14 +46,14 @@ Also accepts all `Omit<
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-text-icon-secondary`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-text-icon-primary`, `--color-stroke-border-high`, `--color-success-success-overlay`, `--color-success-success`, `--color-text-icon-on-surface`, `--color-text-icon-secondary-on-surface`, `--color-error-error-overlay`, `--color-error-error`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--radius-200`, `--space-200`, `--space-100`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-content-secondary`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-content-primary`, `--color-stroke-border-high`, `--color-success-overlay`, `--color-success-fill`, `--color-content-on-surface`, `--color-content-accent-secondary`, `--color-error-overlay`, `--color-error-fill`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--radius-200`, `--spacing-200`, `--spacing-100`
 
 ## Accessibility
 
 - The label is a real <label htmlFor>; a labelless field must get aria-label. The helper (when present) is wired via aria-describedby.
 - The stepper buttons get accessible names derived from the field label ("Decrease Quantity" / "Increase Quantity") via IconButton's required label prop, and are real, independently focusable <button>s.
 - Native min/max/step attributes give the browser's own spinbutton semantics; arrow-key stepping keeps working even though the visual spin arrows are hidden. Buttons disable themselves at the min/max bound.
-- Focus is conveyed by the typing border (--stroke-150 primary) — restyled, never removed. status="error" also sets aria-invalid.
+- Focus is conveyed by the typing border (--border-width-150 primary) — restyled, never removed. status="error" also sets aria-invalid.
 
 ## Do / Don't
 

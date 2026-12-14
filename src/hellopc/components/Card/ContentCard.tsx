@@ -18,9 +18,9 @@ import styled from 'styled-components';
 const Root = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
   /* p-24 from Figma 183:11846 */
-  padding: var(--space-500);
+  padding: var(--spacing-500);
   font-family: var(--font-family);
 `;
 
@@ -28,23 +28,23 @@ const Content = styled.div`
   display: flex;
   flex: 1 0 0;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
 const Header = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   width: 100%;
 `;
 
 const LeadingRow = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const LeadingIcon = styled.span`
@@ -63,7 +63,7 @@ const Leading = styled.span`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Title = styled.h3`
@@ -72,13 +72,13 @@ const Title = styled.h3`
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const BodyGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
 `;
 
@@ -89,13 +89,13 @@ const Text = styled.p`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 /** Square media slot — 200px in Figma, 16px radius; clips its content. */
@@ -105,7 +105,7 @@ const Media = styled.div`
   height: 200px;
   border-radius: var(--radius-300);
   overflow: hidden;
-  background: var(--color-surfaces-on-container);
+  background: var(--color-surface-on-container);
 `;
 
 /* `title` is redeclared as a ReactNode, so the DOM's `title?: string` (the

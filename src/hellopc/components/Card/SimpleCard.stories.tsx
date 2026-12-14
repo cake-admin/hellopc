@@ -15,7 +15,7 @@ const MediaFill = (
   <div
     style={{
       height: 180,
-      background: 'linear-gradient(135deg, var(--color-tonal-tonal), var(--color-surfaces-on-container))',
+      background: 'linear-gradient(135deg, var(--color-tonal-fill), var(--color-surface-on-container))',
     }}
   />
 );
@@ -76,11 +76,11 @@ import { IconButton } from '@/hellopc/components/Button';
 
 | Part | Tokens |
 | --- | --- |
-| content padding | \`--space-500\` (24px) |
-| stack gaps | \`--space-500\` (24px), \`--space-300\` (16px), \`--space-200\` (12px) title row |
-| media | full-bleed (\`overflow: hidden\`), \`--color-surfaces-on-container\` placeholder |
-| title | \`--type-size-subtitle\` (18px), \`--font-weight-bold\`, \`--color-text-icon-primary\` |
-| body | \`--type-size-body\` (14px), \`--color-text-icon-secondary\` |
+| content padding | \`--spacing-500\` (24px) |
+| stack gaps | \`--spacing-500\` (24px), \`--spacing-300\` (16px), \`--spacing-200\` (12px) title row |
+| media | full-bleed (\`overflow: hidden\`), \`--color-surface-on-container\` placeholder |
+| title | \`--type-size-subtitle\` (18px), \`--font-weight-bold\`, \`--color-content-primary\` |
+| body | \`--type-size-body\` (14px), \`--color-content-secondary\` |
 | menu | hello pc **IconButton** (\`size="sm"\`, ghost) |
 | actions | hello pc **Button** / button group |
 | surface + elevation | provided by the enclosing **Card** |

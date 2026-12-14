@@ -34,7 +34,7 @@ export interface IconButtonProps
    */
   intent?: IconButtonIntent;
   /**
-   * Emphasis treatment (Figma "container"): `fill` (solid), `outline` (1px
+   * Emphasis treatment (Figma "container"): `fill` (solid), `outline` (2px
    * border), `tonal` (translucent overlay wash), `ghost` (bare icon, Figma
    * "none").
    * @default 'fill'
@@ -54,86 +54,143 @@ export interface IconButtonProps
 const DIAMETER: Record<IconButtonSize, number> = { xs: 24, sm: 32, md: 40, lg: 48 };
 const ICON: Record<IconButtonSize, number> = { xs: 16, sm: 24, md: 24, lg: 24 };
 
-/** variant × intent → container/icon colors + hover/press, all from the hello pc
- *  token custom properties (see src/hellopc/tokens/hellopc-vars.css). */
+/** One state ladder: resting colors, then hover / press / focus (each a
+ *  background + glyph color). Every value is a Figma-bound token. */
+interface Ladder {
+  bg: string;
+  fg: string;
+  /** Resting inside stroke (`width color`), drawn as an inset box-shadow. */
+  ring?: string;
+  hover: [string, string];
+  press: [string, string];
+  focus: [string, string];
+  /** Stroke kept in hover/press/focus (outline icon buttons). */
+  stateRing?: string;
+}
+
+const ladder = ({ bg, fg, ring, hover, press, focus, stateRing }: Ladder) => css`
+  background: ${bg};
+  color: ${fg};
+  box-shadow: ${ring ? `inset 0 0 0 ${ring}` : 'none'};
+  &:hover:not(:disabled) {
+    background: ${hover[0]};
+    color: ${hover[1]};
+    box-shadow: ${stateRing ? `inset 0 0 0 ${stateRing}` : 'none'};
+  }
+  &:active:not(:disabled) {
+    background: ${press[0]};
+    color: ${press[1]};
+    box-shadow: ${stateRing ? `inset 0 0 0 ${stateRing}` : 'none'};
+  }
+  &:focus-visible:not(:hover):not(:active) {
+    background: ${focus[0]};
+    color: ${focus[1]};
+    box-shadow: ${stateRing ? `inset 0 0 0 ${stateRing}` : 'none'};
+  }
+`;
+
+const v = (name: string) => `var(--color-${name})`;
+const thin = (name: string) => `var(--border-width-100) ${v(name)}`;
+const thick = (name: string) => `var(--border-width-200) ${v(name)}`;
+
+/** variant × intent → state ladder, bound 1:1 to Figma hellopc.icon.button.
+ *  Resting states use color/button/* (ButtonFace / ButtonText in win hct);
+ *  glyphs on hover/press tints use onTint/* (HighlightText in win hct).
+ *  Outline strokes are 2px (Figma 1.4.0, was 1px). */
 const colorStyles = (intent: IconButtonIntent, variant: IconButtonVariant) => {
   const p = intent === 'primary';
 
   if (variant === 'fill') {
     return p
-      ? css`
-          background: var(--color-primary-primary);
-          color: var(--color-text-icon-inverse);
-          &:hover:not(:disabled) { background: var(--color-primary-primary-hover); }
-          &:active:not(:disabled) { background: var(--color-primary-primary-press); }
-        `
-      : css`
-          background: var(--color-secondary-secondary);
-          color: var(--color-text-icon-on-secondary);
-          &:hover:not(:disabled) { background: var(--color-secondary-secondary-hover); }
-          &:active:not(:disabled) { background: var(--color-secondary-secondary-press); }
-        `;
+      ? ladder({
+          bg: v('button-primary-fill'),
+          fg: v('button-on-primary-fill'),
+          ring: thin('button-primary-border'),
+          hover: [v('primary-fill-hover'), v('content-on-primary')],
+          press: [v('primary-fill-press'), v('content-on-primary')],
+          focus: [v('primary-fill-hover'), v('content-on-primary')],
+        })
+      : ladder({
+          bg: v('button-secondary-fill'),
+          fg: v('button-on-secondary-fill'),
+          ring: thin('button-secondary-border'),
+          hover: [v('secondary-fill-hover'), v('content-on-secondary')],
+          press: [v('secondary-fill-press'), v('content-on-secondary')],
+          focus: [v('secondary-fill-hover'), v('content-on-secondary')],
+        });
   }
 
   if (variant === 'outline') {
     return p
-      ? css`
-          background: transparent;
-          color: var(--color-primary-primary);
-          border: var(--stroke-100) solid var(--color-primary-primary);
-          &:hover:not(:disabled) { background: var(--color-primary-primary-overlay); color: var(--color-text-icon-primary-on-surface); }
-          &:active:not(:disabled) { background: var(--color-primary-primary-overlay-hover); color: var(--color-text-icon-primary-on-surface); }
-        `
-      : css`
-          background: transparent;
-          color: var(--color-secondary-secondary);
-          border: var(--stroke-100) solid var(--color-secondary-secondary);
-          &:hover:not(:disabled) { background: var(--color-secondary-secondary-overlay); color: var(--color-text-icon-secondary-on-surface); }
-          &:active:not(:disabled) { background: var(--color-secondary-secondary-overlay-hover); color: var(--color-text-icon-secondary-on-surface); }
-        `;
+      ? ladder({
+          bg: 'transparent',
+          fg: v('button-primary-text'),
+          ring: thick('button-primary-outline'),
+          hover: [v('primary-overlay'), v('on-tint-primary-fill')],
+          press: [v('primary-overlay-hover'), v('on-tint-primary-fill')],
+          focus: [v('primary-overlay'), v('on-tint-primary-fill')],
+          stateRing: thick('primary-fill'),
+        })
+      : ladder({
+          bg: 'transparent',
+          fg: v('button-secondary-text'),
+          ring: thick('button-secondary-outline'),
+          hover: [v('secondary-overlay'), v('on-tint-secondary-fill')],
+          press: [v('secondary-overlay-hover'), v('on-tint-secondary-fill')],
+          focus: [v('secondary-overlay'), v('on-tint-secondary-fill')],
+          stateRing: thick('secondary-fill'),
+        });
   }
 
   if (variant === 'tonal') {
     return p
-      ? css`
-          background: var(--color-tonal-tonal-overlay);
-          color: var(--color-text-icon-on-tonal);
-          &:hover:not(:disabled) { background: var(--color-tonal-tonal-overlay-hover); }
-          &:active:not(:disabled) { background: var(--color-tonal-tonal-overlay-press); }
-        `
-      : css`
-          background: var(--color-tonal-tonal-secondary-overlay);
-          color: var(--color-text-icon-on-tonal-secondary);
-          &:hover:not(:disabled) { background: var(--color-tonal-tonal-secondary-overlay-hover); }
-          &:active:not(:disabled) { background: var(--color-tonal-tonal-secondary-overlay-press); }
-        `;
+      ? ladder({
+          bg: v('button-tonal-fill'),
+          fg: v('button-on-tonal-fill'),
+          ring: thin('button-tonal-border'),
+          hover: [v('tonal-overlay-hover'), v('content-on-tonal')],
+          press: [v('tonal-overlay-press'), v('content-on-tonal')],
+          focus: [v('tonal-overlay'), v('content-on-tonal')],
+        })
+      : ladder({
+          bg: v('button-secondary-tonal-fill'),
+          fg: v('button-on-secondary-tonal-fill'),
+          ring: thin('button-secondary-tonal-border'),
+          hover: [v('tonal-secondary-overlay-hover'), v('on-tint-on-tonal-secondary')],
+          press: [v('tonal-secondary-overlay-press'), v('on-tint-on-tonal-secondary')],
+          focus: [v('tonal-secondary-overlay'), v('on-tint-on-tonal-secondary')],
+        });
   }
 
   // ghost (Figma container=none)
   return p
-    ? css`
-        background: transparent;
-        color: var(--color-primary-primary);
-        &:hover:not(:disabled) { background: var(--color-primary-primary-overlay); color: var(--color-text-icon-primary-on-surface); }
-        &:active:not(:disabled) { background: var(--color-primary-primary-overlay-hover); color: var(--color-text-icon-primary-on-surface); }
-      `
-    : css`
-        background: transparent;
-        color: var(--color-secondary-secondary);
-        &:hover:not(:disabled) { background: var(--color-secondary-secondary-overlay); color: var(--color-text-icon-secondary-on-surface); }
-        &:active:not(:disabled) { background: var(--color-secondary-secondary-overlay-hover); color: var(--color-text-icon-secondary-on-surface); }
-      `;
+    ? ladder({
+        bg: 'transparent',
+        fg: v('button-primary-text'),
+        hover: [v('primary-overlay'), v('on-tint-primary-fill')],
+        press: [v('primary-overlay-hover'), v('on-tint-primary-fill')],
+        focus: [v('primary-overlay'), v('on-tint-primary-fill')],
+      })
+    : ladder({
+        bg: 'transparent',
+        fg: v('button-secondary-text'),
+        hover: [v('secondary-overlay'), v('on-tint-secondary-fill')],
+        press: [v('secondary-overlay-hover'), v('on-tint-secondary-fill')],
+        focus: [v('secondary-overlay'), v('on-tint-secondary-fill')],
+      });
 };
 
-/** Disabled: fill/outline/tonal flatten to the disabled fill (border drops);
- *  ghost keeps a transparent container — only the icon dims. */
+/** Disabled: fill and tonal flatten to the disabled fill; outline keeps a
+ *  transparent container with a 2px disabled stroke; ghost dims the glyph. */
 const disabledStyles = (variant: IconButtonVariant) => css`
   &:disabled {
     cursor: not-allowed;
     pointer-events: none;
-    background: ${variant === 'ghost' ? 'transparent' : 'var(--color-disabled-disabled)'};
-    border-color: transparent;
-    color: ${variant === 'ghost' ? 'var(--color-text-icon-disabled)' : 'var(--color-disabled-disabled-inverse)'};
+    background: ${variant === 'ghost' || variant === 'outline' ? 'transparent' : 'var(--color-disabled-fill)'};
+    box-shadow: ${variant === 'outline' ? `inset 0 0 0 ${thick('content-disabled')}` : 'none'};
+    color: ${variant === 'ghost' || variant === 'outline'
+      ? 'var(--color-content-disabled)'
+      : 'var(--color-disabled-fill-inverse)'};
   }
 `;
 
@@ -143,21 +200,21 @@ const inverseStyles = (intent: IconButtonIntent, variant: IconButtonVariant) =>
   intent === 'secondary' && variant === 'ghost'
     ? css`
         background: transparent;
-        color: var(--color-inverse-text-icon-primary);
+        color: var(--color-inverse-content-primary);
         &:hover:not(:disabled),
-        &:focus-visible {
-          background: var(--color-inverse-secondary-secondary-overlay);
-          /* Restate the glyph so the default secondary-ghost hover color does
-             not reach the inverse tone. */
-          color: var(--color-inverse-text-icon-primary);
+        &:focus-visible:not(:hover):not(:active) {
+          background: var(--color-inverse-secondary-overlay);
+          /* onTint pair of the inverse glyph: HighlightText on the Highlight
+             hover fill in win hct, same value as the glyph in light/dark. */
+          color: var(--color-on-tint-inverse-primary);
         }
         &:active:not(:disabled) {
-          background: var(--color-inverse-secondary-secondary-overlay-hover);
-          color: var(--color-inverse-text-icon-primary);
+          background: var(--color-inverse-secondary-overlay-hover);
+          color: var(--color-on-tint-inverse-primary);
         }
         &:disabled {
           background: transparent;
-          color: var(--color-inverse-text-icon-disabled);
+          color: var(--color-inverse-content-disabled);
         }
       `
     : null;
@@ -179,7 +236,7 @@ const StyledIconButton = styled.button<{
   width: ${(p) => DIAMETER[p.$size]}px;
   height: ${(p) => DIAMETER[p.$size]}px;
   border-radius: var(--radius-1000);
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
 
   ${(p) => colorStyles(p.$intent, p.$variant)}
   ${(p) => disabledStyles(p.$variant)}
@@ -192,8 +249,8 @@ const StyledIconButton = styled.button<{
     content: '';
     position: absolute;
     inset: -2px;
-    border: var(--stroke-300) solid
-      ${(p) => (p.$tone === 'inverse' ? 'var(--color-inverse-primary-primary)' : 'var(--color-primary-primary)')};
+    border: var(--border-width-300) solid
+      ${(p) => (p.$tone === 'inverse' ? 'var(--color-inverse-primary-fill)' : 'var(--color-primary-fill)')};
     border-radius: var(--radius-1000);
     pointer-events: none;
   }

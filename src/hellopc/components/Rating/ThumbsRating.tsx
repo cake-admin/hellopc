@@ -25,16 +25,16 @@ const THUMB = { sm: '28px', lg: '32px' } as const;
 const Root = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   font-family: var(--font-family);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   line-height: 1.35;
 `;
 
 const Thumbs = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 /** Selected: filled in primary; unselected: a rating-empty outline. */
@@ -47,8 +47,8 @@ const ThumbGlyph = styled.span<{ $size: ThumbsRatingSize; $selected: boolean }>`
     ${(p) =>
       p.$selected
         ? css`
-            fill: var(--color-primary-primary);
-            stroke: var(--color-primary-primary);
+            fill: var(--color-primary-fill);
+            stroke: var(--color-primary-fill);
           `
         : css`
             fill: none;

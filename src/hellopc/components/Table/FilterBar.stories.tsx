@@ -165,7 +165,7 @@ function DemoFilterBar({
 }
 
 const Frame = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ width: 1040, background: 'var(--color-surfaces-container)' }}>{children}</div>
+  <div style={{ width: 1040, background: 'var(--color-surface-container)' }}>{children}</div>
 );
 
 const meta = {
@@ -212,9 +212,9 @@ menu, every rule, and the search. Pass the bar to **Table**'s \`filterBar\` slot
 
 | Part | Tokens |
 | --- | --- |
-| bar | \`--color-surfaces-container\`, bottom \`--stroke-100\` · \`--color-stroke-border\` |
-| padding | \`--space-100\` × \`--space-300\` (8 × 16px) |
-| item gap | \`--space-100\` (8px) |
+| bar | \`--color-surface-container\`, bottom \`--border-width-100\` · \`--color-stroke-border\` |
+| padding | \`--spacing-100\` × \`--spacing-300\` (8 × 16px) |
+| item gap | \`--spacing-100\` (8px) |
 | view divider | **Divider** \`direction="vertical"\`, 24px tall |
 | filter buttons | **Button** \`size="sm"\` secondary — \`outline\` idle, \`tonal\` applied |
 | Advanced filters | **Button** \`size="sm"\` primary ghost + **Counter** |

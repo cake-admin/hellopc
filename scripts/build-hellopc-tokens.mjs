@@ -151,33 +151,104 @@ const buildList = () => {
   return list;
 };
 
-// ---- Value tokens (spacing / radius / stroke) from "& spacing/Value.tokens.json" ----
-// Mode-independent numeric variables. Emitted as ordered arrays so docs can
-// render them grouped exactly as Figma organizes them (Small/Medium/Large…).
+// ---- Value tokens (spacing / radius / border width) from "& spacing/Value.tokens.json" ----
+// Mode-independent numeric variables. Hello PC 1.4.0 flattened them to
+// spacing/<step>, radius/<step> and borderWidth/<step> (were
+// Spacing/<bucket>/space-*, Border/Radius/radius-*, Border/Stroke/stroke-*).
+// Emitted as arrays sorted by size so docs can list them in order.
 const buildValue = () => {
   let raw;
   try {
     raw = JSON.parse(readFileSync(valueFile, 'utf8'));
   } catch {
-    console.warn('[build:hellopc-tokens] "& spacing/Value.tokens.json" not found — skipping spacing/radius/stroke.');
+    console.warn('[build:hellopc-tokens] "& spacing/Value.tokens.json" not found — skipping spacing/radius/border width.');
     return null;
   }
-  const collect = (section, figmaPrefix) => {
-    const items = [];
-    for (const bucket of Object.keys(section || {}).filter((k) => !isMeta(k))) {
-      for (const name of Object.keys(section[bucket]).filter((k) => !isMeta(k))) {
-        const px = section[bucket][name].$value;
-        if (typeof px !== 'number') continue;
-        items.push({ name, px, bucket, figmaPath: `${figmaPrefix}/${bucket}/${name}` });
-      }
-    }
-    return items;
+  const collect = (group, cssPrefix) => {
+    const section = raw[group];
+    if (!section) throw new Error(`[build:hellopc-tokens] "& spacing/Value.tokens.json" has no "${group}" group.`);
+    return Object.keys(section)
+      .filter((k) => !isMeta(k) && typeof section[k].$value === 'number')
+      .map((step) => ({ name: `${cssPrefix}-${step}`, step, px: section[step].$value, figmaPath: `${group}/${step}` }))
+      .sort((a, b) => a.px - b.px || a.step.localeCompare(b.step));
   };
   return {
-    spacing: collect(raw.Spacing, 'Spacing'),
-    radius: collect({ Radius: raw.Border?.Radius }, 'Border').map((t) => ({ ...t, bucket: undefined })),
-    stroke: collect({ Stroke: raw.Border?.Stroke }, 'Border').map((t) => ({ ...t, bucket: undefined })),
+    spacing: collect('spacing', 'spacing'),
+    radius: collect('radius', 'radius'),
+    borderWidth: collect('borderWidth', 'border-width'),
   };
+};
+
+// ---- Windows high contrast: which system color each token uses ----
+// The win hct collection aliases every token to one of the eight Windows
+// system colors ("win hct system"), sometimes through another hellopc token.
+// Follow those aliases to the system color so the CSS can switch between the
+// four Windows contrast themes (and the live OS colors) with one variable each.
+const SYSTEM_COLORS = {
+  SystemColorWindowColor: 'window',
+  SystemColorWindowTextColor: 'windowText',
+  SystemColorHotlightColor: 'hotlight',
+  SystemColorGrayTextColor: 'grayText',
+  SystemColorHighlightColor: 'highlight',
+  SystemColorHighlightTextColor: 'highlightText',
+  SystemColorButtonFaceColor: 'buttonFace',
+  SystemColorButtonTextColor: 'buttonText',
+};
+const winHctSystemOf = (group, leaf, seen = new Set()) => {
+  const key = `${group}/${leaf}`;
+  if (seen.has(key)) throw new Error(`[build:hellopc-tokens] win hct: alias cycle at color/${key}`);
+  seen.add(key);
+  const token = tokenAt(winHct, group, leaf);
+  const alias = token?.$extensions?.['com.figma.aliasData'];
+  if (!alias) return null;
+  if (alias.targetVariableSetName === 'win hct system') return SYSTEM_COLORS[alias.targetVariableName] ?? null;
+  const [root, g, ...rest] = alias.targetVariableName.split('/');
+  if (root !== 'color' || !g) return null;
+  return winHctSystemOf(g, rest.join('/'), seen);
+};
+/* Groups Figma deliberately leaves un-overridden in the win hct extension:
+   brand-fixed marks (file-type icon colors) keep their light.a value, so the
+   map stores that literal hex instead of a system color. */
+const WIN_HCT_FIXED_GROUPS = new Set(['fileType']);
+const buildWinHctMap = () => {
+  const out = {};
+  for (const group of Object.keys(winHct).filter((k) => !isMeta(k))) {
+    const gKey = camel(group);
+    out[gKey] = {};
+    for (const leaf of leafPaths(winHct[group])) {
+      const system = winHctSystemOf(group, leaf);
+      if (!system && WIN_HCT_FIXED_GROUPS.has(group)) {
+        const hex = tokenAt(winHct, group, leaf)?.$value?.hex;
+        if (!hex) throw new Error(`[build:hellopc-tokens] win hct: color/${group}/${leaf} has no value.`);
+        out[gKey][camel(leaf)] = hex.toLowerCase();
+        continue;
+      }
+      if (!system) {
+        throw new Error(
+          `[build:hellopc-tokens] win hct: color/${group}/${leaf} does not resolve to a Windows system color. ` +
+            'Map it to one of the "win hct system" colors in Figma.'
+        );
+      }
+      out[gKey][camel(leaf)] = system;
+    }
+  }
+  return out;
+};
+
+// The four Windows contrast themes, one export each in "& win hct".
+const WIN_HCT_THEMES = { aquatic: 'Aquatic', desert: 'Desert', dusk: 'Dusk', 'night-sky': 'Night sky' };
+const buildWinHctThemes = () => {
+  const out = {};
+  for (const [key, file] of Object.entries(WIN_HCT_THEMES)) {
+    const json = JSON.parse(readFileSync(join(repoRoot, '& win hct', `${file}.tokens.json`), 'utf8'));
+    out[key] = {};
+    for (const [figmaName, name] of Object.entries(SYSTEM_COLORS)) {
+      const hex = json[figmaName]?.$value?.hex;
+      if (!hex) throw new Error(`[build:hellopc-tokens] "& win hct/${file}.tokens.json" has no ${figmaName}.`);
+      out[key][name] = hex.toLowerCase();
+    }
+  }
+  return out;
 };
 
 const value = buildValue();
@@ -192,6 +263,7 @@ const out = {
     'win hct': buildMode(winHct, 'win hct'),
   },
   ...(value ? { value } : {}),
+  winHct: { system: buildWinHctMap(), themes: buildWinHctThemes() },
   list: buildList(),
 };
 
@@ -200,8 +272,8 @@ writeFileSync(join(outDir, 'tokens.json'), JSON.stringify(out, null, 2) + '\n');
 
 const groups = Object.keys(out.theme['light.a']).length;
 const valueCount = value
-  ? value.spacing.length + value.radius.length + value.stroke.length
+  ? value.spacing.length + value.radius.length + value.borderWidth.length
   : 0;
 console.log(
-  `[build:hellopc-tokens] wrote src/hellopc/tokens/tokens.json — ${groups} groups, ${out.list.length} color tokens x${out.modes.length} modes (${out.modes.join(', ')}), ${valueCount} value tokens (spacing/radius/stroke).`
+  `[build:hellopc-tokens] wrote src/hellopc/tokens/tokens.json — ${groups} groups, ${out.list.length} color tokens x${out.modes.length} modes (${out.modes.join(', ')}), ${valueCount} value tokens (spacing/radius/border width), win hct x4 themes.`
 );

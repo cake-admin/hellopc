@@ -64,13 +64,13 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| row | 32px tall, \`--radius-150\` (8px); inset \`--space-300\` leading / \`--space-100\` trailing / \`--space-050\` block |
+| row | 32px tall, \`--radius-150\` (8px); inset \`--spacing-300\` leading / \`--spacing-100\` trailing / \`--spacing-050\` block |
 | label | \`--type-size-body\` (14px), 0.1px tracking; \`--font-weight-medium\` unselected, \`--font-weight-bold\` selected |
-| label color | \`--color-text-icon-primary\`; selected \`--color-primary-primary\`; disabled \`--color-text-icon-disabled\`; unselected hover/press \`--color-text-icon-on-tonal-secondary\` |
-| selected fill | \`--color-tonal-tonal-overlay\` → hover \`--color-tonal-tonal-overlay-hover\` → press \`--color-tonal-tonal-overlay-press\` |
-| unselected fill | transparent → hover \`--color-tonal-tonal-secondary-overlay-hover\` → press \`--color-tonal-tonal-secondary-overlay-press\` |
-| indicator | 4×16px, \`--color-primary-primary\`, \`--radius-1000\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset |
+| label color | \`--color-content-primary\`; selected \`--color-primary-fill\`; disabled \`--color-content-disabled\`; unselected hover/press \`--color-content-on-tonal-secondary\` |
+| selected fill | \`--color-tonal-overlay\` → hover \`--color-tonal-overlay-hover\` → press \`--color-tonal-overlay-press\` |
+| unselected fill | transparent → hover \`--color-tonal-secondary-overlay-hover\` → press \`--color-tonal-secondary-overlay-press\` |
+| indicator | 4×16px, \`--color-primary-fill\`, \`--radius-1000\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset |
 
 The 32px row and the 4×16px indicator are intrinsic geometry from Figma
 145:8457, cited in the source. Following Figma, a **disabled row keeps neither

@@ -12,7 +12,7 @@ import { Tabs as RadixTabs } from 'radix-ui';
  * that go inside `VerticalTabsList`.
  *
  * The rail's own geometry comes from the assembled Figma nav (node 147:8709):
- * `--space-050` padding, `--space-025` between rows, `--radius-200` corners.
+ * `--spacing-050` padding, `--spacing-025` between rows, `--radius-200` corners.
  * Only the rail↔panel gap is still a local choice, since Figma draws the nav on
  * its own without a panel beside it.
  */
@@ -20,7 +20,7 @@ import { Tabs as RadixTabs } from 'radix-ui';
 const Root = styled(RadixTabs.Root)`
   display: flex;
   align-items: flex-start;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   font-family: var(--font-family);
 `;
 
@@ -28,8 +28,8 @@ const List = styled(RadixTabs.List)`
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: var(--space-025);
-  padding: var(--space-050);
+  gap: var(--spacing-025);
+  padding: var(--spacing-050);
   border-radius: var(--radius-200);
 `;
 
@@ -38,14 +38,14 @@ const Content = styled(RadixTabs.Content)`
   min-width: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &:focus {
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 

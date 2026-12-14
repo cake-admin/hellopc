@@ -18,7 +18,7 @@ import { Switch as RadixSwitch } from 'radix-ui';
 import styled from 'styled-components';
 
 const Track = styled(RadixSwitch.Root)`
-  background: ${(p) => p.theme.color.textIcon.placeholder};
+  background: ${(p) => p.theme.color.content.placeholder};
   &[data-state='checked'] {
     background: ${(p) => p.theme.color.primary.primary};
   }
@@ -30,8 +30,8 @@ const Track = styled(RadixSwitch.Root)`
 Every color, space, radius, stroke, and typography value is a CSS custom
 property from the generated token layer (`src/hellopc/tokens/hellopc-vars.css`,
 regenerate with `npm run build:hellopc-tokens` + `npm run build:hellopc-vars`)
-— `var(--color-primary-primary-hover)`, `var(--space-100)`,
-`var(--radius-1000)`, `var(--stroke-200)`, `var(--type-size-body)`,
+— `var(--color-primary-fill-hover)`, `var(--spacing-100)`,
+`var(--radius-1000)`, `var(--border-width-200)`, `var(--type-size-body)`,
 `var(--elevation-3)` — consumed inside styled-components. Variable names mirror
 the Figma variables 1:1
 (colors from `& theme.a`, spacing/radius/stroke from `& spacing`). Never

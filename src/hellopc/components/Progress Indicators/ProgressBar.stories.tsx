@@ -56,15 +56,15 @@ while Radix communicates the resulting range to assistive technology.
 | Part · variant | Tokens |
 | --- | --- |
 | track | \`--color-stroke-border\`, \`--radius-1000\` |
-| info indicator | \`--color-info-info\` |
-| primary indicator | \`--color-primary-primary\` |
-| secondary indicator | \`--color-secondary-secondary\` |
-| success indicator | \`--color-success-success\` |
-| warn indicator | \`--color-warning-warn\` |
-| error indicator | \`--color-error-error\` |
-| layout gap | \`--space-050\` (\`--space-075\` for hairline), \`--space-100\` |
-| label and value | \`--color-text-icon-primary\`, \`--font-weight-medium\`, \`--type-size-subject\` |
-| helper and percentage | HelperString tokens plus \`--color-text-icon-secondary\`; custom \`valueText\` takes the helper tone color |
+| info indicator | \`--color-info-fill\` |
+| primary indicator | \`--color-primary-fill\` |
+| secondary indicator | \`--color-secondary-fill\` |
+| success indicator | \`--color-success-fill\` |
+| warn indicator | \`--color-warning-fill\` |
+| error indicator | \`--color-error-fill\` |
+| layout gap | \`--spacing-050\` (\`--spacing-075\` for hairline), \`--spacing-100\` |
+| label and value | \`--color-content-primary\`, \`--font-weight-medium\`, \`--type-size-subject\` |
+| helper and percentage | HelperString tokens plus \`--color-content-secondary\`; custom \`valueText\` takes the helper tone color |
 
 Figma intrinsic track geometry is 12px for \`thin\` and 18px for \`thick\`.
 \`hairline\` is the 4px inline upload bar from the Document Tile (Figma

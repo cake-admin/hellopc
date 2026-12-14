@@ -32,7 +32,7 @@ ProgressBar instead; for mutually exclusive view switching, use ContentSwitcher.
 
 Every color, spacing, radius, and type value resolves from hello pc CSS custom
 properties that mirror Figma variables (\`color/success/success\` ⇄
-\`--color-success-success\`). The **Theme** toolbar toggle re-themes every
+\`--color-success-fill\`). The **Theme** toolbar toggle re-themes every
 example on this page live via \`[data-theme]\`; nothing is hardcoded.
 
 Renders a \`<nav>\` landmark wrapping an ordered list. Stages derive from
@@ -57,15 +57,15 @@ without it the stepper is display-only (no focus stops).
 
 | Part · stage | Tokens |
 | --- | --- |
-| Complete marker | \`--color-success-success\` disc, \`--color-text-icon-inverse\` check, \`--radius-1000\` |
-| Current marker | \`--stroke-200\` \`--color-primary-primary\` ring, 8px \`--color-primary-primary\` dot |
-| Incomplete marker | \`--stroke-200\` \`--color-text-icon-secondary\` ring |
-| Complete / incomplete title | \`--type-size-body\`, \`--font-weight-regular\`, \`--color-text-icon-primary\` |
-| Current title | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-text-icon-secondary\` |
-| Description | \`--type-size-caption\`, \`--color-text-icon-secondary\` |
-| Connector complete | \`--stroke-100\` \`--color-success-success\`, 40px length |
-| Connector incomplete | \`--stroke-100\` \`--color-stroke-border\`, 40px length |
-| Layout | \`--space-050\` icon↔text, \`--space-100\` horizontal gap, \`--space-200\` connector pad |
+| Complete marker | \`--color-success-fill\` disc, \`--color-content-inverse\` check, \`--radius-1000\` |
+| Current marker | \`--border-width-200\` \`--color-primary-fill\` ring, 8px \`--color-primary-fill\` dot |
+| Incomplete marker | \`--border-width-200\` \`--color-content-secondary\` ring |
+| Complete / incomplete title | \`--type-size-body\`, \`--font-weight-regular\`, \`--color-content-primary\` |
+| Current title | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-content-secondary\` |
+| Description | \`--type-size-caption\`, \`--color-content-secondary\` |
+| Connector complete | \`--border-width-100\` \`--color-success-fill\`, 40px length |
+| Connector incomplete | \`--border-width-100\` \`--color-stroke-border\`, 40px length |
+| Layout | \`--spacing-050\` icon↔text, \`--spacing-100\` horizontal gap, \`--spacing-200\` connector pad |
 
 Figma intrinsic geometry (nodes 5326:2949 / 5326:2970): 24px marker slot, 16px
 glyph, 40px connector.
@@ -78,7 +78,7 @@ glyph, 40px connector.
 - Without \`onStepClick\` the stepper is display-only — no tab stops, no
   interactive roles on markers.
 - With \`onStepClick\`, non-current steps render as buttons with a restyled
-  \`:focus-visible\` ring (\`--stroke-200\` \`--color-primary-primary\`).
+  \`:focus-visible\` ring (\`--border-width-200\` \`--color-primary-fill\`).
 - Markers are \`aria-hidden\`; the title text is the accessible name.
 
 ## Do / Don't
@@ -130,8 +130,8 @@ export const Orientations: Story = {
       description: {
         story:
           'Figma ships two compositions: `&vertical.stepper` (stacked, connectors ' +
-          'pad with `--space-200` under the 24px marker) and `&horizontal.stepper` ' +
-          '(row with `--space-100` gaps). Same stages and tokens either way.',
+          'pad with `--spacing-200` under the 24px marker) and `&horizontal.stepper` ' +
+          '(row with `--spacing-100` gaps). Same stages and tokens either way.',
       },
     },
   },

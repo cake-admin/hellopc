@@ -36,7 +36,10 @@ const Content = styled(Dialog.Content)<{ $size: SideSheetSize }>`
   /* The sheet is flush with the right edge, so only the leading (left)
      corners round. */
   border-radius: var(--radius-300) 0 0 var(--radius-300);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   /* Figma elevation/5 — the top of the scale, for surfaces with a scrim. */
   box-shadow: var(--elevation-5);
   font-family: var(--font-family);
@@ -55,11 +58,11 @@ const Header = styled.div<{ $density: SideSheetDensity }>`
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   padding: ${(p) =>
     p.$density === 'compact'
-      ? 'var(--space-200) var(--space-300)'
-      : 'var(--space-400) var(--space-500)'};
+      ? 'var(--spacing-200) var(--spacing-300)'
+      : 'var(--spacing-400) var(--spacing-500)'};
 `;
 
 /* Figma fixes this group at 27px (22px compact), which clips the description;
@@ -68,13 +71,13 @@ const TitleGroup = styled.div`
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
 `;
 
 const Title = styled(Dialog.Title)<{ $density: SideSheetDensity }>`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: ${(p) =>
     p.$density === 'compact' ? 'var(--type-size-subject)' : 'var(--type-size-title)'};
@@ -85,7 +88,7 @@ const Title = styled(Dialog.Title)<{ $density: SideSheetDensity }>`
 
 const Description = styled(Dialog.Description)`
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -97,7 +100,7 @@ const HeaderAction = styled.div`
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const TabsRoot = styled(HorizontalTabs)`
@@ -111,16 +114,15 @@ const TabsRoot = styled(HorizontalTabs)`
 const TabBar = styled.div<{ $density: SideSheetDensity }>`
   flex: none;
   padding: 0
-    ${(p) => (p.$density === 'compact' ? 'var(--space-300)' : 'var(--space-500)')};
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+    ${(p) => (p.$density === 'compact' ? 'var(--spacing-300)' : 'var(--spacing-500)')};
 `;
 
 const Body = styled.div<{ $density: SideSheetDensity }>`
   flex: 1;
   min-height: 0;
   overflow: hidden auto;
-  padding: ${(p) => (p.$density === 'compact' ? 'var(--space-300)' : 'var(--space-500)')};
-  color: var(--color-text-icon-primary);
+  padding: ${(p) => (p.$density === 'compact' ? 'var(--spacing-300)' : 'var(--spacing-500)')};
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   ${nativeScrollbarStyles}
 
@@ -128,15 +130,15 @@ const Body = styled.div<{ $density: SideSheetDensity }>`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 `;
 
 const FooterActions = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 export interface SideSheetProps {

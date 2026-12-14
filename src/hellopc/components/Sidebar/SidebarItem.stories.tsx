@@ -47,8 +47,8 @@ dimension, so they're separate components that happen to share a rail:
 | row / radius | 32px, \`--radius-150\` | 48px, \`--radius-200\` |
 | leading icon | none | 24px |
 | trailing control | none | optional chevron |
-| selected fill | \`--color-tonal-tonal-overlay\` | \`--color-tonal-tonal-lightest\` |
-| selected label | \`--color-primary-primary\` | \`--color-text-icon-on-tonal\` |
+| selected fill | \`--color-tonal-overlay\` | \`--color-tonal-fill-lightest\` |
+| selected label | \`--color-primary-fill\` | \`--color-content-on-tonal\` |
 | indicator | 4×16px | 4×32px |
 
 > **Requires context.** Must be rendered inside \`SidebarList\` within
@@ -95,14 +95,14 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| row | 48px (40px content + \`--space-050\` block padding), \`--radius-200\` (12px), \`--space-300\` inline |
-| content gap | \`--space-300\` (16px) |
+| row | 48px (40px content + \`--spacing-050\` block padding), \`--radius-200\` (12px), \`--spacing-300\` inline |
+| content gap | \`--spacing-300\` (16px) |
 | label | \`--type-size-body\` (14px), 0.1px tracking; \`--font-weight-medium\`, \`--font-weight-bold\` when selected |
-| label / icon color | \`--color-text-icon-primary\`; selected \`--color-text-icon-on-tonal\`; disabled \`--color-text-icon-disabled\`; unselected hover/press \`--color-text-icon-on-tonal-secondary\` |
-| selected fill | \`--color-tonal-tonal-lightest\` → hover \`--color-tonal-tonal-overlay-hover\` → press \`--color-tonal-tonal-overlay-press\` |
-| unselected fill | transparent → hover \`--color-tonal-tonal-secondary-overlay-hover\` → press \`--color-tonal-tonal-secondary-overlay-press\` |
-| indicator | 4×32px, \`--color-text-icon-on-tonal\`, \`--radius-1000\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset |
+| label / icon color | \`--color-content-primary\`; selected \`--color-content-on-tonal\`; disabled \`--color-content-disabled\`; unselected hover/press \`--color-content-on-tonal-secondary\` |
+| selected fill | \`--color-tonal-fill-lightest\` → hover \`--color-tonal-overlay-hover\` → press \`--color-tonal-overlay-press\` |
+| unselected fill | transparent → hover \`--color-tonal-secondary-overlay-hover\` → press \`--color-tonal-secondary-overlay-press\` |
+| indicator | 4×32px, \`--color-content-on-tonal\`, \`--radius-1000\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset |
 
 The 48px row, 24px icon, and 4×32px indicator are intrinsic geometry from Figma
 156:8736. Following Figma, a **disabled row keeps neither the fill nor the

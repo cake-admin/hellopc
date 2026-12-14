@@ -131,20 +131,21 @@ part of v1.
 
 | Part | Default density | Compact density |
 | --- | --- | --- |
-| surface | \`--color-surfaces-container\` | same |
+| surface | \`--color-surface-container\` | same |
 | elevation | \`--elevation-5\` (Figma \`elevation/5\`) | same |
 | corners | \`--radius-300\` (16px) top-left + bottom-left only | same |
 | scrim | \`--color-overlay-scrim\` + \`blur(12px)\` (shared with Modal) | same |
 | width | sm 400 / md 480 / lg 640px (intrinsic), max \`100vw\` | same |
-| header padding · gap | \`--space-400\` / \`--space-500\` (20/24px) · \`--space-100\` | \`--space-200\` / \`--space-300\` (12/16px) |
-| title | \`--type-size-title\` (20px) \`--font-weight-bold\` \`--color-text-icon-primary\` | \`--type-size-subject\` (16px) |
-| description | \`--type-size-body\` \`--font-weight-regular\` \`--color-text-icon-secondary\`, \`--space-050\` below the title | same |
+| header padding · gap | \`--spacing-400\` / \`--spacing-500\` (20/24px) · \`--spacing-100\` | \`--spacing-200\` / \`--spacing-300\` (12/16px) |
+| title | \`--type-size-title\` (20px) \`--font-weight-bold\` \`--color-content-primary\` | \`--type-size-subject\` (16px) |
+| description | \`--type-size-body\` \`--font-weight-regular\` \`--color-content-secondary\`, \`--spacing-050\` below the title | same |
 | header action | consumer Button, usually \`size="sm"\` (32px) | same |
 | close | IconButton \`size="sm"\` (32px, 24px icon) \`intent="secondary"\` \`variant="ghost"\` | same |
-| tabs | HorizontalTabs \`size="default"\` (48px), \`--space-500\` side inset | \`size="compact"\` (~36px), \`--space-300\` inset |
-| rules (under tabs, over footer) | \`--stroke-100\` \`--color-stroke-border\` | same |
-| content padding | \`--space-500\` (24px) | \`--space-300\` (16px) |
-| footer | ModalFooter \`divider\`, \`--space-300\` / \`--space-500\` (16/24px), actions gap \`--space-100\` | ModalFooter \`density="compact"\` — \`--space-200\` / \`--space-300\` (12/16px) |
+| tabs | HorizontalTabs \`size="default"\` (48px), \`--spacing-500\` side inset | \`size="compact"\` (~36px), \`--spacing-300\` inset |
+| rule over footer (no rule under the tabs) | \`--border-width-100\` \`--color-stroke-border\` | same |
+| sheet edge | \`--border-width-100\` \`--color-stroke-border-pop\` (grey in dark, WindowText in win hct) | same |
+| content padding | \`--spacing-500\` (24px) | \`--spacing-300\` (16px) |
+| footer | ModalFooter \`divider\`, \`--spacing-300\` / \`--spacing-500\` (16/24px), actions gap \`--spacing-100\` | ModalFooter \`density="compact"\` — \`--spacing-200\` / \`--spacing-300\` (12/16px) |
 
 Where Figma and the build differ, on purpose:
 
@@ -154,8 +155,8 @@ Where Figma and the build differ, on purpose:
   "bold 14", but the rendered tabs (and the existing HorizontalTabs) use bold
   only for the selected tab. The sheet follows HorizontalTabs.
 - **Compact paddings map to tokens.** Figma's compact variants use raw px
-  (12/16/6/8/4); they map exactly onto \`--space-200\`, \`--space-300\`,
-  \`--space-075\`, \`--space-100\`, \`--space-050\`.
+  (12/16/6/8/4); they map exactly onto \`--spacing-200\`, \`--spacing-300\`,
+  \`--spacing-075\`, \`--spacing-100\`, \`--spacing-050\`.
 - **Right edge only.** The sheet always enters from the physical right edge,
   in right-to-left layouts too. An RTL mirror is a follow-up.
 

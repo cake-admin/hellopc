@@ -36,8 +36,8 @@ type Stripe = 'default' | 'inverse';
 
 /** state → row background token (see hellopc-vars.css). */
 const STRIPE_BACKGROUND: Record<Stripe, string> = {
-  default: 'var(--color-surfaces-container)',
-  inverse: 'var(--color-surfaces-on-container-high)',
+  default: 'var(--color-surface-container)',
+  inverse: 'var(--color-surface-on-container-high)',
 };
 
 const Root = styled.tr<{
@@ -50,14 +50,14 @@ const Root = styled.tr<{
   display: flex;
   width: 100%;
   background: ${(p) => STRIPE_BACKGROUND[p.$stripe]};
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   transition: background-color 120ms ease, box-shadow 120ms ease;
 
   ${(p) =>
     !p.$disabled && !p.$selected
       ? css`
           &:hover {
-            background: var(--color-surfaces-on-container);
+            background: var(--color-surface-on-container);
             box-shadow: var(--elevation-0);
           }
         `
@@ -73,18 +73,18 @@ const Root = styled.tr<{
   ${(p) =>
     p.$selected && !p.$disabled
       ? css`
-          background: var(--color-tonal-tonal-lightest);
+          background: var(--color-tonal-fill-lightest);
           /* Text on the tonal highlight: equal to text-icon-primary in light and
              dark, and dark on the solid highlight win hct paints here. */
-          color: var(--color-text-icon-on-surface);
+          color: var(--color-on-tint-on-surface);
         `
       : ''}
 
   ${(p) =>
     p.$disabled
       ? css`
-          background: var(--color-disabled-disabled);
-          color: var(--color-disabled-disabled-inverse);
+          background: var(--color-disabled-fill);
+          color: var(--color-disabled-fill-inverse);
           cursor: not-allowed;
         `
       : ''}
@@ -95,8 +95,8 @@ const cellBase = css`
   box-sizing: border-box;
   text-align: start;
   min-height: ${ROW_HEIGHT}px;
-  border-top: var(--stroke-100) solid var(--color-stroke-border-low);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border-low);
+  border-top: var(--border-width-100) solid var(--color-stroke-border-low);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border-low);
 `;
 
 /** Fixed leading/trailing rail cell — centers a checkbox or row action. */
@@ -108,7 +108,7 @@ const RailCell = styled.td`
   align-items: center;
   justify-content: center;
   /* py-10 px-8 from Figma 171:9845 */
-  padding: var(--space-150) var(--space-100);
+  padding: var(--spacing-150) var(--spacing-100);
 `;
 
 const CellRoot = styled.td`
@@ -119,7 +119,7 @@ const CellRoot = styled.td`
   min-width: 0;
   overflow: hidden;
   /* py-10 px-8 from Figma 171:9757 */
-  padding: var(--space-150) var(--space-100);
+  padding: var(--spacing-150) var(--spacing-100);
 `;
 
 /** Text content — 14px regular, truncates to a single ellipsized line. */

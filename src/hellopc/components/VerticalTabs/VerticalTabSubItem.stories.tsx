@@ -40,10 +40,10 @@ selected at a time.
 
 Four deliberate differences from the parent row, all taken from Figma:
 
-1. It indents to \`--space-600\` (32px) instead of \`--space-300\` (16px).
+1. It indents to \`--spacing-600\` (32px) instead of \`--spacing-300\` (16px).
 2. It has **no** leading indicator — the indent carries the nesting.
 3. Selected-at-rest carries **no fill**, just the bold accent label.
-4. Disabled paints a solid \`--color-disabled-disabled\` fill, where the parent
+4. Disabled paints a solid \`--color-disabled-fill\` fill, where the parent
    row stays transparent.
 
 > **Worth a designer's eye:** #4 is a genuine inconsistency between the two
@@ -76,13 +76,13 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| row | 32px tall, \`--radius-150\` (8px); inset \`--space-600\` (32px) leading / \`--space-100\` trailing |
+| row | 32px tall, \`--radius-150\` (8px); inset \`--spacing-600\` (32px) leading / \`--spacing-100\` trailing |
 | label | \`--type-size-body\` (14px), 0.1px tracking; \`--font-weight-medium\`, \`--font-weight-bold\` when selected |
-| label color | \`--color-text-icon-primary\`; selected \`--color-primary-primary\`; disabled \`--color-disabled-disabled-inverse\`; unselected hover/press \`--color-text-icon-on-tonal-secondary\` |
-| selected fill | none at rest → hover \`--color-tonal-tonal-overlay-hover\` → press \`--color-tonal-tonal-overlay-press\` |
-| unselected fill | transparent → hover \`--color-tonal-tonal-secondary-overlay-hover\` → press \`--color-tonal-tonal-secondary-overlay-press\` |
-| disabled fill | \`--color-disabled-disabled\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset |
+| label color | \`--color-content-primary\`; selected \`--color-primary-fill\`; disabled \`--color-disabled-fill-inverse\`; unselected hover/press \`--color-content-on-tonal-secondary\` |
+| selected fill | none at rest → hover \`--color-tonal-overlay-hover\` → press \`--color-tonal-overlay-press\` |
+| unselected fill | transparent → hover \`--color-tonal-secondary-overlay-hover\` → press \`--color-tonal-secondary-overlay-press\` |
+| disabled fill | \`--color-disabled-fill\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset |
 
 Figma defines no **press** state for the sub-item (only default/hover/disabled).
 A press treatment is added here for parity with the parent row, since a
@@ -192,7 +192,7 @@ export const Disabled: Story = {
       description: {
         story:
           'Unlike the parent row, a disabled sub-item paints a solid ' +
-          '`--color-disabled-disabled` fill — faithful to Figma, and flagged above ' +
+          '`--color-disabled-fill` fill — faithful to Figma, and flagged above ' +
           'as an inconsistency between the two components.',
       },
     },

@@ -39,7 +39,7 @@ import { IconButton } from '@/hellopc/components/Button';
 
 ## Design tokens used
 
-`--space-500`, `--space-300`, `--space-200`, `--color-surfaces-on-container`, `--type-size-subtitle`, `--font-weight-bold`, `--color-text-icon-primary`, `--type-size-body`, `--color-text-icon-secondary`
+`--spacing-500`, `--spacing-300`, `--spacing-200`, `--color-surface-on-container`, `--type-size-subtitle`, `--font-weight-bold`, `--color-content-primary`, `--type-size-body`, `--color-content-secondary`
 
 ## Accessibility
 

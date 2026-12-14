@@ -57,7 +57,7 @@ const [collapsed, setCollapsed] = useState(false);
 
 ## Design tokens used
 
-`--space-500`, `--space-200`, `--space-050`, `--space-300`, `--space-150`, `--type-size-subtitle`, `--color-text-icon-primary`, `--color-surfaces-container`, `--stroke-100`, `--color-stroke-border`, `--type-size-caption`, `--font-weight-medium`
+`--spacing-500`, `--spacing-200`, `--spacing-050`, `--spacing-300`, `--spacing-150`, `--type-size-subtitle`, `--color-content-primary`, `--color-surface-container`, `--border-width-100`, `--color-stroke-border`, `--type-size-caption`, `--font-weight-medium`
 
 ## Accessibility
 

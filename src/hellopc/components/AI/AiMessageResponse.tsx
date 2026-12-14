@@ -39,16 +39,16 @@ const Root = styled.article`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-200);
-  padding: var(--space-300) var(--space-600) var(--space-300) 0;
+  gap: var(--spacing-200);
+  padding: var(--spacing-300) var(--spacing-600) var(--spacing-300) 0;
   font-family: var(--font-family);
 `;
 
 const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
-  color: var(--color-text-icon-primary);
+  gap: var(--spacing-200);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;

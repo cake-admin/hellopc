@@ -59,17 +59,17 @@ const Root = styled(RadixToggle.Root)<{ $segment: AiSegment }>`
   border-radius: var(--radius-1000);
   cursor: pointer;
   background: transparent;
-  color: var(--color-secondary-secondary);
+  color: var(--color-secondary-fill);
   transition: background-color 120ms ease, color 120ms ease;
 
   /* Off — matches IconButton ghost · secondary */
   &[data-state='off']:hover:not(:disabled) {
-    background: var(--color-secondary-secondary-overlay);
-    color: var(--color-text-icon-secondary-on-surface);
+    background: var(--color-secondary-overlay);
+    color: var(--color-on-tint-accent-secondary);
   }
   &[data-state='off']:active:not(:disabled) {
-    background: var(--color-secondary-secondary-overlay-hover);
-    color: var(--color-text-icon-secondary-on-surface);
+    background: var(--color-secondary-overlay-hover);
+    color: var(--color-on-tint-accent-secondary);
   }
 
   /* On — segment surface gradient + filled glyph in the segment accent */
@@ -82,7 +82,7 @@ const Root = styled(RadixToggle.Root)<{ $segment: AiSegment }>`
     cursor: not-allowed;
     pointer-events: none;
     background: transparent;
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
   }
 
   &:focus {
@@ -92,7 +92,7 @@ const Root = styled(RadixToggle.Root)<{ $segment: AiSegment }>`
     content: '';
     position: absolute;
     inset: -2px;
-    border: var(--stroke-300) solid var(--color-primary-primary);
+    border: var(--border-width-300) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }

@@ -51,13 +51,13 @@ const ToastViewport = styled(RadixToast.Viewport)`
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: var(--space-400);
+  bottom: var(--spacing-400);
   z-index: 1100;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-300);
-  width: min(calc(100% - var(--space-800)), 40rem);
+  gap: var(--spacing-300);
+  width: min(calc(100% - var(--spacing-800)), 40rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -68,8 +68,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -89,10 +89,10 @@ const Content = styled.section`
   width: 100%;
   box-sizing: border-box;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
@@ -102,7 +102,7 @@ const Layout = styled(VerticalTabs)`
   display: grid !important;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: none;
   flex: 1;
@@ -121,7 +121,7 @@ const Panel = styled(VerticalTabsContent)`
   grid-column: 2;
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -139,25 +139,25 @@ const Panel = styled(VerticalTabsContent)`
 const Section = styled.section`
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
 `;
 
 const Block = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--spacing-400);
 `;
 
 const SectionHeader = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-150);
+  gap: var(--spacing-150);
   max-width: 48rem;
 `;
 
 const SectionTitle = styled.h2`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: ${ROOKERY};
   font-size: var(--type-size-page);
   font-weight: var(--font-weight-regular);
@@ -166,7 +166,7 @@ const SectionTitle = styled.h2`
 
 const Subhead = styled.h3`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: ${ROOKERY};
   font-size: var(--type-size-subtitle);
   line-height: 1.35;
@@ -175,7 +175,7 @@ const Subhead = styled.h3`
 const Lead = styled.p`
   margin: 0;
   max-width: 52rem;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: ${ROOKERY};
   font-size: var(--type-size-title);
   line-height: 1.45;
@@ -184,7 +184,7 @@ const Lead = styled.p`
 const Copy = styled.p`
   margin: 0;
   max-width: 48rem;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-body);
   line-height: 1.55;
 `;
@@ -193,7 +193,7 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(${(props) => props.$columns || 3}, minmax(0, 1fr));
   align-items: stretch;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 
   & > * {
     align-self: stretch;
@@ -244,13 +244,13 @@ const Tile = styled(Card)`
 const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 const TagList = styled.ul`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -264,7 +264,7 @@ const EditorialTemplate = styled(SimpleCard).attrs({
 const TitleCluster = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 const SECTIONS = [

@@ -29,23 +29,23 @@ const Row = styled.div<{ $variant: MenuItemVariant; $selected: boolean; $disable
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   min-height: ${ROW_HEIGHT}px;
-  padding: var(--space-100);
+  padding: var(--spacing-100);
   border-radius: var(--radius-200);
   background: ${(p) =>
     p.$disabled
-      ? 'var(--color-disabled-disabled)'
+      ? 'var(--color-disabled-fill)'
       : p.$selected
-        ? 'var(--color-tonal-tonal-overlay)'
+        ? 'var(--color-tonal-overlay)'
         : 'transparent'};
   transition: background 120ms ease;
 
   ${(p) =>
     p.$variant === 'sub-item' &&
     css`
-      padding-left: var(--space-500);
+      padding-left: var(--spacing-500);
     `}
 
   ${(p) =>
@@ -58,14 +58,14 @@ const Row = styled.div<{ $variant: MenuItemVariant; $selected: boolean; $disable
       &:hover,
       &:has(> button[data-highlighted]) {
         background: ${p.$selected
-          ? 'var(--color-tonal-tonal-overlay-hover)'
-          : 'var(--color-tonal-tonal-secondary-overlay-hover)'};
+          ? 'var(--color-tonal-overlay-hover)'
+          : 'var(--color-tonal-secondary-overlay-hover)'};
       }
 
       &:active {
         background: ${p.$selected
-          ? 'var(--color-tonal-tonal-overlay-press)'
-          : 'var(--color-tonal-tonal-secondary-overlay-press)'};
+          ? 'var(--color-tonal-overlay-press)'
+          : 'var(--color-tonal-secondary-overlay-press)'};
       }
     `}
 
@@ -73,13 +73,13 @@ const Row = styled.div<{ $variant: MenuItemVariant; $selected: boolean; $disable
     !p.$disabled &&
     !p.$selected &&
     css`
-      /* The unselected hover/press overlay is solid white in win hct, so the
-         label moves to its on-overlay pair (equal to secondary in light and
-         dark). */
+      /* Hover/press tints are the Highlight fill in win hct, so the label moves
+     to its onTint pair (HighlightText there; same value as before in light
+     and dark). */
       &:hover > button,
       &:has(> button[data-highlighted]) > button,
       &:active > button {
-        color: var(--color-text-icon-on-tonal-secondary);
+        color: var(--color-on-tint-on-tonal-secondary);
       }
     `}
 `;
@@ -87,7 +87,7 @@ const Row = styled.div<{ $variant: MenuItemVariant; $selected: boolean; $disable
 const Action = styled.button<{ $selected: boolean; $disabled: boolean }>`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   flex: 1;
   min-width: 0;
   padding: 0;
@@ -95,10 +95,10 @@ const Action = styled.button<{ $selected: boolean; $disabled: boolean }>`
   background: transparent;
   color: ${(p) =>
     p.$disabled
-      ? 'var(--color-disabled-disabled-inverse)'
+      ? 'var(--color-disabled-fill-inverse)'
       : p.$selected
-        ? 'var(--color-text-icon-on-tonal)'
-        : 'var(--color-secondary-secondary)'};
+        ? 'var(--color-content-on-tonal)'
+        : 'var(--color-secondary-fill)'};
   cursor: ${(p) => (p.$disabled ? 'not-allowed' : 'pointer')};
   font-family: var(--font-family);
   font-size: var(--type-size-body);
@@ -111,8 +111,8 @@ const Action = styled.button<{ $selected: boolean; $disabled: boolean }>`
   }
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
     border-radius: var(--radius-100);
   }
 

@@ -26,14 +26,14 @@ import { nativeScrollbarStyles } from '../Elements/Scrollbar';
  * via `[data-theme]`.
  *
  * State model:
- *  - default (no value): `--color-surfaces-on-container-high` fill,
+ *  - default (no value): `--color-surface-on-container-high` fill,
  *    `--color-stroke-border` hairline; hover raises it to `--color-stroke-border-high`.
- *  - open (`data-state=open`): white `--color-surfaces-container` fill with a
- *    `--stroke-150` `--color-primary-primary` border; the arrow flips up.
+ *  - open (`data-state=open`): white `--color-surface-container` fill with a
+ *    `--border-width-150` `--color-primary-fill` border; the arrow flips up.
  *  - has value (closed, chosen): `--color-stroke-border-high` border, primary text
  *    (extrapolated from `Dropdown`'s "finish selecting" state — not exported
  *    for this component, but kept consistent across the family).
- *  - disabled: flat `--color-disabled-disabled` fill, no border (also
+ *  - disabled: flat `--color-disabled-fill` fill, no border (also
  *    extrapolated — no disabled row was exported for this component).
  *
  * Deviations from Figma (design corrections, verified against tokens.json):
@@ -65,7 +65,7 @@ export interface NumberDropdownOption {
 const Root = styled.div<{ $size: 'sm' | 'md' }>`
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: ${(p) => FIELD_WIDTH[p.$size]}px;
   max-width: 240px;
   font-family: var(--font-family);
@@ -75,7 +75,7 @@ const Root = styled.div<{ $size: 'sm' | 'md' }>`
 const FieldGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -83,16 +83,16 @@ const Trigger = styled(RadixSelect.Trigger)<{ $size: 'sm' | 'md' }>`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   height: ${(p) => TRIGGER_HEIGHT[p.$size]}px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container-high);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: pointer;
   outline: none;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
@@ -108,33 +108,33 @@ const Trigger = styled(RadixSelect.Trigger)<{ $size: 'sm' | 'md' }>`
 
   /* Open: white surface + 1.5px primary border. */
   &[data-state='open'] {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   &:focus-visible {
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   &:disabled {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 
   /* Same HCT trigger affordance as Dropdown — collapsed stroke tokens. */
   :root[data-theme='win hct'] &:hover:not([data-state='open']):not(:disabled),
   [data-theme='win hct'] &:hover:not([data-state='open']):not(:disabled) {
-    background: var(--color-surfaces-inverse-container);
-    border-color: var(--color-primary-primary);
-    color: var(--color-text-icon-inverse);
+    background: var(--color-surface-inverse-container);
+    border-color: var(--color-primary-fill);
+    color: var(--color-content-inverse);
   }
 
   :root[data-theme='win hct'] &[data-state='open'],
   [data-theme='win hct'] &[data-state='open'] {
-    background: var(--color-surfaces-inverse-container);
-    color: var(--color-text-icon-inverse);
+    background: var(--color-surface-inverse-container);
+    color: var(--color-content-inverse);
   }
 `;
 
@@ -142,7 +142,7 @@ const Trigger = styled(RadixSelect.Trigger)<{ $size: 'sm' | 'md' }>`
 const Value = styled(RadixSelect.Value)`
   flex: 1;
   min-width: 0;
-  padding: 0 var(--space-100);
+  padding: 0 var(--spacing-100);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -152,11 +152,11 @@ const Value = styled(RadixSelect.Value)`
 
   &[data-placeholder],
   ${Trigger}:not([data-has-value='true']) & {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
   }
 
   ${Trigger}:disabled & {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
   }
 
   :root[data-theme='win hct'] ${Trigger}:hover:not([data-state='open']):not(:disabled) &,
@@ -193,23 +193,21 @@ const Content = styled(RadixSelect.Content)`
   z-index: 1;
   width: var(--radix-select-trigger-width);
   max-height: var(--radix-select-content-available-height);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   border-radius: var(--radius-200);
   box-shadow: var(--elevation-3);
   overflow: hidden;
 
-  :root[data-theme='win hct'] &,
-  [data-theme='win hct'] & {
-    border: var(--stroke-100) solid var(--color-stroke-border);
-    box-shadow: none;
-  }
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
 `;
 
 const Viewport = styled(RadixSelect.Viewport)`
-  padding: var(--space-050);
+  padding: var(--spacing-050);
   display: flex;
   flex-direction: column;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
 
   /* Native-overflow scrollbar shared with the Scrollbar element, so Radix
      Select's own viewport matches every other hello pc scrollbar. */
@@ -220,15 +218,15 @@ const Item = styled(RadixSelect.Item)`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   min-height: ${ITEM_HEIGHT}px;
-  padding: var(--space-100);
-  border-radius: var(--radius-50);
+  padding: var(--spacing-100);
+  border-radius: var(--radius-050);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   cursor: pointer;
   outline: none;
   user-select: none;
@@ -236,27 +234,27 @@ const Item = styled(RadixSelect.Item)`
   /* Highlighted (pointer/keyboard hover) — not shown in this Figma frame,
      added for consistency with Dropdown's item interaction feedback. */
   &[data-highlighted] {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
-    color: var(--color-text-icon-on-tonal-secondary);
+    background: var(--color-tonal-secondary-overlay-hover);
+    color: var(--color-on-tint-on-tonal-secondary);
   }
 
   /* Current selection — a persistent primary-tonal wash, per the Figma menu
      screenshot (item "2" highlighted while closed/idle). */
   &[data-state='checked'] {
-    background: var(--color-tonal-tonal-overlay);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-overlay);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-medium);
   }
 
   /* HCT: secondary-overlay hover is solid white (good); keep inverse text. */
   :root[data-theme='win hct'] &[data-highlighted],
   [data-theme='win hct'] &[data-highlighted] {
-    background: var(--color-surfaces-inverse-container);
-    color: var(--color-text-icon-inverse);
+    background: var(--color-surface-inverse-container);
+    color: var(--color-content-inverse);
   }
 
   &[data-disabled] {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     cursor: not-allowed;
     pointer-events: none;
   }

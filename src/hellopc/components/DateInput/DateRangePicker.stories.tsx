@@ -42,7 +42,7 @@ selection use the wrapping tonal ribbon on the grid.
 | Part · state | Tokens |
 | --- | --- |
 | field | same recipe as Date Input; hugs content, \`--radius-200\` |
-| range dash | \`--font-weight-bold\`, \`--color-text-icon-primary\`, \`--space-050\` (4px) on both sides |
+| range dash | \`--font-weight-bold\`, \`--color-content-primary\`, \`--spacing-050\` (4px) on both sides |
 | calendar action | **IconButton** \`xs\` \`ghost\` \`secondary\` |
 
 ## Accessibility

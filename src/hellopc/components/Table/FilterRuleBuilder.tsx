@@ -36,9 +36,9 @@ const OPERATOR_WIDTH = 140;
 const Panel = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   /* p-16 from Figma 18224:58 */
-  padding: var(--space-300);
+  padding: var(--spacing-300);
 `;
 
 const Title = styled.h2`
@@ -48,13 +48,13 @@ const Title = styled.h2`
   /* Figma medium.14.body tracking; no token carries letter-spacing. */
   letter-spacing: 0.1px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Row = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -64,14 +64,14 @@ const Text = styled.span`
   /* Figma regular.14.body tracking. */
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   white-space: nowrap;
 `;
 
 const Rules = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const Fixed = styled.div<{ $width: number }>`
@@ -91,7 +91,7 @@ const Start = styled.div`
 const Footer = styled.div`
   display: flex;
   justify-content: flex-end;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 /** One filter condition. */

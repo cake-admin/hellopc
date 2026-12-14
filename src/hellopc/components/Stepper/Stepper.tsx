@@ -97,7 +97,7 @@ const List = styled.ol<{ $orientation: StepperOrientation }>`
       ? css`
           flex-direction: row;
           align-items: center;
-          gap: var(--space-100);
+          gap: var(--spacing-100);
         `
       : css`
           flex-direction: column;
@@ -117,7 +117,7 @@ const Item = styled.li`
 const StepRow = styled.div<{ $interactive: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -131,11 +131,11 @@ const StepRow = styled.div<{ $interactive: boolean }>`
     p.$interactive
       ? css`
           cursor: pointer;
-          border-radius: var(--radius-50);
+          border-radius: var(--radius-050);
 
           &:focus-visible {
-            outline: var(--stroke-200) solid var(--color-primary-primary);
-            outline-offset: var(--space-025);
+            outline: var(--border-width-200) solid var(--color-primary-fill);
+            outline-offset: var(--spacing-025);
           }
         `
       : css`
@@ -162,8 +162,8 @@ const CompleteGlyph = styled.span`
   width: ${MARKER_GLYPH}px;
   height: ${MARKER_GLYPH}px;
   border-radius: var(--radius-1000);
-  background: var(--color-success-success);
-  color: var(--color-text-icon-inverse);
+  background: var(--color-success-fill);
+  color: var(--color-content-inverse);
 
   & > svg {
     width: 10px;
@@ -181,9 +181,9 @@ const RingGlyph = styled.span<{ $current: boolean }>`
   width: ${MARKER_GLYPH}px;
   height: ${MARKER_GLYPH}px;
   border-radius: var(--radius-1000);
-  border: var(--stroke-200) solid
+  border: var(--border-width-200) solid
     ${(p) =>
-      p.$current ? 'var(--color-primary-primary)' : 'var(--color-text-icon-secondary)'};
+      p.$current ? 'var(--color-primary-fill)' : 'var(--color-content-secondary)'};
   background: transparent;
 `;
 
@@ -192,7 +192,7 @@ const Dot = styled.span`
   width: ${MARKER_DOT}px;
   height: ${MARKER_DOT}px;
   border-radius: var(--radius-1000);
-  background: var(--color-primary-primary);
+  background: var(--color-primary-fill);
 `;
 
 const TextCol = styled.span`
@@ -210,15 +210,15 @@ const Title = styled.span<{ $stage: StepperStage }>`
     p.$stage === 'current' ? 'var(--font-weight-medium)' : 'var(--font-weight-regular)'};
   color: ${(p) =>
     p.$stage === 'current'
-      ? 'var(--color-text-icon-secondary)'
-      : 'var(--color-text-icon-primary)'};
+      ? 'var(--color-content-secondary)'
+      : 'var(--color-content-primary)'};
   white-space: nowrap;
 `;
 
 const Description = styled.span`
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Connector = styled.li<{
@@ -234,28 +234,28 @@ const Connector = styled.li<{
   ${(p) =>
     p.$orientation === 'vertical'
       ? css`
-          padding: 0 var(--space-200);
+          padding: 0 var(--spacing-200);
         `
       : css`
-          padding: var(--space-200) 0;
+          padding: var(--spacing-200) 0;
         `}
 
   &::before {
     content: '';
     display: block;
     background: ${(p) =>
-      p.$complete ? 'var(--color-success-success)' : 'var(--color-stroke-border)'};
+      p.$complete ? 'var(--color-success-fill)' : 'var(--color-stroke-border)'};
     border-radius: var(--radius-1000);
 
     ${(p) =>
       p.$orientation === 'vertical'
         ? css`
-            width: var(--stroke-100);
+            width: var(--border-width-100);
             height: ${CONNECTOR_LENGTH}px;
           `
         : css`
             width: ${CONNECTOR_LENGTH}px;
-            height: var(--stroke-100);
+            height: var(--border-width-100);
           `}
   }
 `;

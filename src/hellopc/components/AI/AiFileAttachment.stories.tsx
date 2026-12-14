@@ -37,10 +37,10 @@ The glyph defaults by extension (image vs document) and can be overridden.
 
 | Part | Tokens |
 | --- | --- |
-| Tile | \`--color-surfaces-container\`, \`--stroke-100\` \`--color-stroke-border\` (error \`--color-error-error\`), \`--radius-300\`, \`--elevation-0\`, padding/gap \`--space-200\` |
-| File-type tile | 40px, \`--radius-200\`, \`--color-ai-<segment>-surface-start\` → \`-end\`; glyph \`--color-ai-<segment>-flat\`. Error: \`--color-surfaces-on-container\` + \`--color-text-icon-error-on-surface-icon\` |
-| Name | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| Details | \`--type-size-caption\`, \`--color-text-icon-secondary\`; error \`--color-text-icon-error-on-surface-text-destructive-btn\` |
+| Tile | \`--color-surface-container\`, \`--border-width-100\` \`--color-stroke-border\` (error \`--color-error-fill\`), \`--radius-300\`, \`--elevation-0\`, padding/gap \`--spacing-200\` |
+| File-type tile | 40px, \`--radius-200\`, \`--color-ai-<segment>-surface-start\` → \`-end\`; glyph \`--color-ai-<segment>-flat\`. Error: \`--color-surface-on-container\` + \`--color-content-error-icon\` |
+| Name | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-content-primary\` |
+| Details | \`--type-size-caption\`, \`--color-content-secondary\`; error \`--color-content-error-text\` |
 | Actions | \`IconButton\` xs · ghost · secondary |
 
 ## Accessibility

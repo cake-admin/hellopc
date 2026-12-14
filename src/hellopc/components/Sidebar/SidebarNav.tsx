@@ -46,10 +46,10 @@ const Frame = styled.nav<{ $collapsed: boolean; $surface: SidebarNavSurface }>`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: ${(p) => (p.$collapsed ? WIDTH_COLLAPSED : WIDTH_EXPANDED)}px;
   height: 100%;
-  padding: var(--space-500) var(--space-200) var(--space-200);
+  padding: var(--spacing-500) var(--spacing-200) var(--spacing-200);
   font-family: var(--font-family);
 
   /* Figma's platform axis: the web rail is an opaque panel with a right-hand
@@ -57,8 +57,8 @@ const Frame = styled.nav<{ $collapsed: boolean; $surface: SidebarNavSurface }>`
   ${(p) =>
     p.$surface === 'solid' &&
     `
-    background: var(--color-surfaces-container);
-    border-right: var(--stroke-100) solid var(--color-stroke-border);
+    background: var(--color-surface-container);
+    border-right: var(--border-width-100) solid var(--color-stroke-border);
   `}
 `;
 
@@ -67,7 +67,7 @@ const Main = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   flex: 1 1 auto;
   /* Without this the rows overflow this box instead of shrinking it, and spill
@@ -93,14 +93,14 @@ const Main = styled.div`
  * Root's right edge, so instead of trying to inset the rows around it (fragile —
  * the row and its selected pill are full-width), we narrow the scrolling
  * viewport by this much. The bar then lives in the freed strip and the rows
- * physically cannot sit under it, whatever their alignment. --space-300 (16px)
+ * physically cannot sit under it, whatever their alignment. --spacing-300 (16px)
  * covers the bar's hover-widened track (8px thumb + 4px each side).
  *
  * The brand and footer sit outside the scroll area, so they take the same gutter
  * as plain right padding — that keeps every icon, the logo and the footer
  * controls centred/aligned in one usable column beside the bar.
  */
-const RAIL_GUTTER = 'var(--space-300)';
+const RAIL_GUTTER = 'var(--spacing-300)';
 
 const Rail = styled(Scrollbar)`
   flex: 1 1 auto;
@@ -116,14 +116,14 @@ const Brand = styled.div<{ $collapsed: boolean }>`
   display: flex;
   flex: none;
   align-items: center;
-  gap: ${(p) => (p.$collapsed ? 'var(--space-150)' : 'var(--space-300)')};
+  gap: ${(p) => (p.$collapsed ? 'var(--spacing-150)' : 'var(--spacing-300)')};
   /* min-height, not height: the two-line lockup runs a little over 40px at
      18px, and a fixed height clipped the app name's descenders. Figma's row
      doesn't clip either. */
   min-height: ${BRAND_ROW_HEIGHT}px;
   box-sizing: border-box;
   width: 100%;
-  padding-left: ${(p) => (p.$collapsed ? '0' : 'var(--space-100)')};
+  padding-left: ${(p) => (p.$collapsed ? '0' : 'var(--spacing-100)')};
   /* Same gutter the rail reserves for the scrollbar, so the logo shares the
      usable column with the row icons rather than sitting beside the bar. */
   padding-right: ${RAIL_GUTTER};
@@ -152,7 +152,7 @@ const BrandText = styled.div`
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-subtitle);
   letter-spacing: -0.4px;
   /* Enough leading for descenders — 1.15 cropped the "p" in "Appname". */
@@ -197,7 +197,7 @@ const Footer = styled.div`
  *   row icon   16 (row pad) + 12 (half of 24) = 28
  *   footer     12 (this)    + 16 (half of 32) = 28
  */
-const FOOTER_INSET = 'calc(var(--space-300) - var(--space-050))';
+const FOOTER_INSET = 'calc(var(--spacing-300) - var(--spacing-050))';
 
 const ToggleRow = styled.div<{ $collapsed: boolean }>`
   display: flex;
@@ -208,18 +208,18 @@ const ToggleRow = styled.div<{ $collapsed: boolean }>`
   width: 100%;
   /* Footer already reserves the scrollbar gutter, so only the left inset varies:
      nudged for glyph-centre alignment when expanded, none when centred. */
-  padding: var(--space-200) 0 var(--space-200) ${(p) => (p.$collapsed ? '0' : FOOTER_INSET)};
+  padding: var(--spacing-200) 0 var(--spacing-200) ${(p) => (p.$collapsed ? '0' : FOOTER_INSET)};
 `;
 
 const UserRow = styled.div<{ $collapsed: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   box-sizing: border-box;
   width: 100%;
   /* Same as the toggle: the Footer reserves the gutter, so only the left inset
      varies — the 4px avatar-centre nudge when expanded, none when centred. */
-  padding: var(--space-200) 0 var(--space-200) ${(p) => (p.$collapsed ? '0' : FOOTER_INSET)};
+  padding: var(--spacing-200) 0 var(--spacing-200) ${(p) => (p.$collapsed ? '0' : FOOTER_INSET)};
   justify-content: ${(p) => (p.$collapsed ? 'center' : 'flex-start')};
 `;
 
@@ -227,7 +227,7 @@ const UserIdentity = styled.div<{ $collapsed: boolean }>`
   display: flex;
   flex: 1 1 0%;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   min-width: 0;
   justify-content: ${(p) => (p.$collapsed ? 'center' : 'flex-start')};
 `;
@@ -235,7 +235,7 @@ const UserIdentity = styled.div<{ $collapsed: boolean }>`
 const UserName = styled.span`
   flex: 1 1 0%;
   min-width: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.2px;

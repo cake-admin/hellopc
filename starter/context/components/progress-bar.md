@@ -41,7 +41,7 @@ Also accepts all `Omit<React.ComponentPropsWithoutRef<typeof RadixProgress.Root>
 
 ## Design tokens used
 
-`--color-stroke-border`, `--radius-1000`, `--color-info-info`, `--color-primary-primary`, `--color-secondary-secondary`, `--color-success-success`, `--color-warning-warn`, `--color-error-error`, `--space-050`, `--space-075`, `--space-100`, `--color-text-icon-primary`, `--font-weight-medium`, `--type-size-subject`, `--color-text-icon-secondary`
+`--color-stroke-border`, `--radius-1000`, `--color-info-fill`, `--color-primary-fill`, `--color-secondary-fill`, `--color-success-fill`, `--color-warning-fill`, `--color-error-fill`, `--spacing-050`, `--spacing-075`, `--spacing-100`, `--color-content-primary`, `--font-weight-medium`, `--type-size-subject`, `--color-content-secondary`
 
 ## Accessibility
 

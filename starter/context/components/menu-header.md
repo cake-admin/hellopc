@@ -27,7 +27,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>` props.
 
 ## Design tokens used
 
-`--space-150`, `--space-075`, `--color-text-icon-primary`, `--font-family`, `--type-size-body`, `--font-weight-medium`
+`--spacing-150`, `--spacing-075`, `--color-content-primary`, `--font-family`, `--type-size-body`, `--font-weight-medium`
 
 ## Accessibility
 

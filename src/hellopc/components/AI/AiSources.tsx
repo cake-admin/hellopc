@@ -22,12 +22,12 @@ const Root = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 /** 14px link glyph (Figma hellopc.ai.sources 17312:419, geometry). */
@@ -52,7 +52,7 @@ const List = styled.ul`
 
   & > li:not(:last-child)::after {
     content: ',';
-    margin-right: var(--space-050);
+    margin-right: var(--spacing-050);
   }
 `;
 

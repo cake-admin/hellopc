@@ -80,36 +80,36 @@ import { DATAVIZ_THEME_SWATCHES } from './datavisPalettes';
 const DatavisThemeCharts = lazy(() => import('./DatavisThemeCharts'));
 
 const ChartsSuspenseFallback = styled.div`
-  margin-top: var(--space-400);
+  margin-top: var(--spacing-400);
   min-height: 180px;
   display: flex;
   align-items: center;
   font-family: ${ROOKERY};
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const CardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-400);
+  gap: var(--spacing-400);
   width: 100%;
 `;
 
 const MediaBlock = styled.div`
   width: 100%;
   height: 120px;
-  background: var(--color-surfaces-on-container);
+  background: var(--color-surface-on-container);
 `;
 
 const SidebarPanelBox = styled.div`
   flex: 1;
   min-width: 0;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
   border-radius: var(--radius-300);
-  background: var(--color-surfaces-on-container-high);
+  background: var(--color-surface-on-container-high);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const AVATAR_PHOTO = 'https://i.pravatar.cc/150?img=47';
@@ -117,7 +117,7 @@ const AVATAR_PHOTO = 'https://i.pravatar.cc/150?img=47';
 const CompactField = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   align-items: flex-start;
   width: fit-content;
   max-width: 100%;
@@ -127,18 +127,18 @@ const ScrollPreviewFrame = styled.div`
   width: 100%;
   max-width: 28rem;
   border-radius: var(--radius-200);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  background: var(--color-surfaces-on-container-high);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container-high);
   overflow: hidden;
 `;
 
 const ScrollPreviewRow = styled.div`
-  padding: var(--space-200) var(--space-300);
+  padding: var(--spacing-200) var(--spacing-300);
   font-family: ${ROOKERY};
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  color: var(--color-content-primary);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
 
   &:last-child {
     border-bottom: none;
@@ -153,7 +153,7 @@ const ToastPreviewShell = ({ children }) => (
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        gap: 'var(--space-300)',
+        gap: 'var(--spacing-300)',
         width: '100%',
         maxWidth: 640,
         margin: 0,
@@ -170,12 +170,12 @@ const InverseSurface = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: fit-content;
   max-width: 100%;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
   border-radius: var(--radius-400);
-  background: var(--color-inverse-surfaces-container-blur);
+  background: var(--color-inverse-surface-container-blur);
 `;
 
 /** Preview chrome: a primary-fill banner to host inverse links. */
@@ -183,12 +183,12 @@ const PrimaryBanner = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: fit-content;
   max-width: 100%;
-  padding: var(--space-300) var(--space-500);
+  padding: var(--spacing-300) var(--spacing-500);
   border-radius: var(--radius-400);
-  background: var(--color-primary-primary);
+  background: var(--color-primary-fill);
 `;
 
 const SATISFACTION = [
@@ -705,7 +705,7 @@ export const TablesPreview = () => (
 const DocSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
 `;
 
@@ -715,13 +715,13 @@ const DocSubhead = styled.h3`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const DocCardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
 `;
 
@@ -733,8 +733,8 @@ const StretchCard = styled(Card)`
 const DocCardInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
-  padding: var(--space-400);
+  gap: var(--spacing-200);
+  padding: var(--spacing-400);
   box-sizing: border-box;
   height: 100%;
 `;
@@ -745,7 +745,7 @@ const DocCardTitle = styled.h4`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const DocCardBody = styled.p`
@@ -755,7 +755,7 @@ const DocCardBody = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const DocLead = styled.p`
@@ -765,15 +765,15 @@ const DocLead = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.5;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   max-width: 40rem;
 `;
 
 const ThemeBlurb = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
-  margin: 0 0 var(--space-300);
+  gap: var(--spacing-100);
+  margin: 0 0 var(--spacing-300);
   max-width: 40rem;
 `;
 
@@ -784,7 +784,7 @@ const ThemeHint = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.45;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const ThemeMetaLine = styled.p`
@@ -794,25 +794,25 @@ const ThemeMetaLine = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.45;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const ThemeMetaStrong = styled.span`
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 /** Foundations Color–style swatches (GroupLabel + grid + named cards). */
 const SwatchGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 const SwatchCard = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -821,7 +821,7 @@ const Swatch = styled.div`
   height: 48px;
   border-radius: var(--radius-150);
   background: ${(p) => p.$color};
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   box-sizing: border-box;
 `;
 
@@ -829,7 +829,7 @@ const SwatchName = styled.span`
   font-family: ${ROOKERY};
   font-size: 11px;
   line-height: 1.3;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   overflow-wrap: anywhere;
 `;
 

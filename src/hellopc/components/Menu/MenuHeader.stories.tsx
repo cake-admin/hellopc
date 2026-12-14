@@ -39,9 +39,9 @@ production dropdown menu and does not trigger an action or manage menu state.
 
 | Part | Tokens |
 | --- | --- |
-| horizontal inset | \`--space-150\` |
-| vertical inset | \`--space-075\` |
-| text | \`--color-text-icon-primary\` |
+| horizontal inset | \`--spacing-150\` |
+| vertical inset | \`--spacing-075\` |
+| text | \`--color-content-primary\` |
 | typography | \`--font-family\`, \`--type-size-body\`, \`--font-weight-medium\` |
 
 The generated Figma reference has 10.5px/7px padding but no corresponding

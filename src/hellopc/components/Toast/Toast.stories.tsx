@@ -131,20 +131,20 @@ import { Toast } from '@cake-admin/cakeand';
 | Part | Tokens |
 | --- | --- |
 | corner radius | \`--radius-400\` (24px) |
-| surface (both variants) | \`--color-inverse-surfaces-container-blur\` — an **inverse** surface: dark in \`light.a\`, light in \`dark.a\` |
+| surface (both variants) | \`--color-inverse-surface-container-blur\` — an **inverse** surface: dark in \`light.a\`, light in \`dark.a\` |
 | pop-out only | 45px backdrop blur + \`--elevation-3\` (Figma \`elevation/3\`) |
 | inline | same surface, flush — no blur, no elevation |
-| accessibility outline | \`--stroke-100\` \`--color-inverse-stroke-border-zero-win-hct\` border — transparent in light/dark, white in win hct, so the surface keeps an edge there |
-| status icon | \`--color-inverse-info-info\`, \`--color-inverse-success-success\`, \`--color-inverse-warning-warn\`, \`--color-inverse-error-error\`, \`--color-inverse-text-icon-primary\` (neutral) |
-| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-inverse-text-icon-primary\` |
-| description | \`--type-size-body\` (14px), \`--font-weight-regular\`; \`--color-inverse-text-icon-primary\` (simple) / \`--color-inverse-text-icon-secondary\` (complex), as Figma binds them |
-| timestamp | \`--type-size-caption\` (12px), \`--color-inverse-text-icon-secondary\` |
+| accessibility outline | \`--border-width-100\` \`--color-inverse-stroke-border-hidden\` border — transparent in light/dark, white in win hct, so the surface keeps an edge there |
+| status icon | \`--color-inverse-info-fill\`, \`--color-inverse-success-fill\`, \`--color-inverse-warning-fill\`, \`--color-inverse-error-fill\`, \`--color-inverse-content-primary\` (neutral) |
+| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-inverse-content-primary\` |
+| description | \`--type-size-body\` (14px), \`--font-weight-regular\`; \`--color-inverse-content-primary\` (simple) / \`--color-inverse-content-secondary\` (complex), as Figma binds them |
+| timestamp | \`--type-size-caption\` (12px), \`--color-inverse-content-secondary\` |
 | actions / close | **Button** and **IconButton** with \`tone="inverse"\` (Figma \`hellopc.button.inverse\` / \`hellopc.icon.button.inverse\`) |
-| \`simple\` row padding | \`--space-500\` (24px) leading, \`--space-300\` (16px) trailing/vertical |
-| \`simple\` content gaps | \`--space-300\` (16px) icon↔text, \`--space-500\` (24px) content↔actions, \`--space-100\` (8px) actions↔close |
-| \`complex\` layout padding | \`--space-300\` (16px) on every side, \`--space-300\` (16px) between the content row and the footer |
-| \`complex\` content gaps | \`--space-300\` (16px) icon↔text, \`--space-600\` (32px) text↔close, \`--space-075\` (6px) title↔description |
-| \`complex\` footer | \`--space-700\` (40px) indent (icon width + gap), \`--space-300\` (16px) timestamp↔actions |
+| \`simple\` row padding | \`--spacing-500\` (24px) leading, \`--spacing-300\` (16px) trailing/vertical |
+| \`simple\` content gaps | \`--spacing-300\` (16px) icon↔text, \`--spacing-500\` (24px) content↔actions, \`--spacing-100\` (8px) actions↔close |
+| \`complex\` layout padding | \`--spacing-300\` (16px) on every side, \`--spacing-300\` (16px) between the content row and the footer |
+| \`complex\` content gaps | \`--spacing-300\` (16px) icon↔text, \`--spacing-600\` (32px) text↔close, \`--spacing-075\` (6px) title↔description |
+| \`complex\` footer | \`--spacing-700\` (40px) indent (icon width + gap), \`--spacing-300\` (16px) timestamp↔actions |
 
 Figma's Simple layout specifies a 640px width and Complex specifies 480px;
 treat both as a maximum, not a fixed size — Toast fills whatever width its
@@ -267,7 +267,7 @@ export const Surface: Story = {
     docs: {
       description: {
         story:
-          'Both variants sit on the inverse surface (`--color-inverse-surfaces-container-blur`). `pop-out` adds a 45px background blur and `--elevation-3` for floating placement; `inline` is the same surface, flush, for embedding in page content.',
+          'Both variants sit on the inverse surface (`--color-inverse-surface-container-blur`). `pop-out` adds a 45px background blur and `--elevation-3` for floating placement; `inline` is the same surface, flush, for embedding in page content.',
       },
     },
   },

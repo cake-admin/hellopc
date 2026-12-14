@@ -72,24 +72,24 @@ const Bar = styled(RadixScrollArea.Scrollbar)`
   background: transparent;
 
   &[data-orientation='vertical'] {
-    width: calc(${THUMB_REST} + var(--space-050) * 2);
-    padding: var(--space-050);
+    width: calc(${THUMB_REST} + var(--spacing-050) * 2);
+    padding: var(--spacing-050);
     transition: width 140ms ease;
   }
   &[data-orientation='vertical']:hover,
   &[data-orientation='vertical'][data-state='visible']:active {
-    width: calc(${THUMB_ACTIVE} + var(--space-050) * 2);
+    width: calc(${THUMB_ACTIVE} + var(--spacing-050) * 2);
   }
 
   &[data-orientation='horizontal'] {
     flex-direction: column;
-    height: calc(${THUMB_REST} + var(--space-050) * 2);
-    padding: var(--space-050);
+    height: calc(${THUMB_REST} + var(--spacing-050) * 2);
+    padding: var(--spacing-050);
     transition: height 140ms ease;
   }
   &[data-orientation='horizontal']:hover,
   &[data-orientation='horizontal'][data-state='visible']:active {
-    height: calc(${THUMB_ACTIVE} + var(--space-050) * 2);
+    height: calc(${THUMB_ACTIVE} + var(--spacing-050) * 2);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -99,7 +99,7 @@ const Bar = styled(RadixScrollArea.Scrollbar)`
 
 const Thumb = styled(RadixScrollArea.Thumb)`
   flex: 1;
-  border-radius: var(--radius-50);
+  border-radius: var(--radius-050);
   background: var(--color-stroke-border-high);
 `;
 
@@ -109,7 +109,7 @@ const Corner = styled(RadixScrollArea.Corner)`
 
 /**
  * Native-overflow scrollbar styling — the same grey thumb (`4px`,
- * `--color-stroke-border-high`, `--radius-50`) applied via `scrollbar-*` /
+ * `--color-stroke-border-high`, `--radius-050`) applied via `scrollbar-*` /
  * `::-webkit-scrollbar` rules. Use it on surfaces that must keep native
  * overflow and can't host a `ScrollArea` (e.g. a Radix `Select` viewport), so
  * their scrollbar matches the `Scrollbar` component.
@@ -119,12 +119,12 @@ export const nativeScrollbarStyles = css`
   scrollbar-color: var(--color-stroke-border-high) transparent;
 
   &::-webkit-scrollbar {
-    width: var(--space-050);
-    height: var(--space-050);
+    width: var(--spacing-050);
+    height: var(--spacing-050);
   }
   &::-webkit-scrollbar-thumb {
     background: var(--color-stroke-border-high);
-    border-radius: var(--radius-50);
+    border-radius: var(--radius-050);
   }
 `;
 

@@ -11,9 +11,9 @@ A read-only star score — how a supplier, product or review was rated. It shows
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `value` | `number` | **required** | The score, 0–max. Whole stars are drawn; the number is rounded for the stars. |
+| `value` | `number` | **required** | The score, 0–max. Stars are drawn to the nearest half (3.4 → 3½ stars). |
 | `max` | `number` | `5` | How many stars make the scale. |
-| `size` | `'sm' \| 'lg'` | `'sm'` | sm 28px stars (12px text), lg 32px stars (bold 20 value, medium 16 label). |
+| `size` | `'xs' \| 'sm' \| 'lg'` | `'sm'` | xs 16px stars (12px text, for dense rows and cards), sm 28px stars (12px text), lg 32px stars (bold 20 value, medium 16 label). |
 | `showValue` | `boolean` | `false` | Shows the score as text before the stars (Figma showValue), formatted with one decimal ("4.0") unless you pass valueText. |
 | `valueText` | `string` | — | Custom score text (e.g. "4.3 (128)"); implies showValue. |
 | `label` | `string` | — | Optional label after the stars ("Approved supplier"). |
@@ -28,11 +28,12 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>` props.
 <StarRating value={4.3} valueText="4.3 (128)" />
 <StarRating value={5} label="Approved supplier" />
 <StarRating value={2} size="lg" showValue label="Relationship" />
+<StarRating value={3.5} size="xs" showValue />
 ```
 
 ## Design tokens used
 
-`--color-rating-filled`, `--color-rating-outline`, `--color-rating-empty`, `--space-050`, `--color-text-icon-primary`, `--type-size-caption`, `--type-size-title`, `--type-size-subject`, `--space-100`
+`--color-rating-filled`, `--color-rating-outline`, `--color-rating-empty`, `--spacing-025`, `--spacing-050`, `--color-content-primary`, `--type-size-caption`, `--type-size-title`, `--type-size-subject`, `--spacing-100`
 
 ## Accessibility
 
@@ -45,7 +46,7 @@ Also accepts all `Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>` props.
 | Do | Don't |
 | --- | --- |
 | Use to show a score someone already gave | Use to collect a score — that's Rating |
-| Add showValue when the exact number matters | Rely on half-filled stars (they aren't drawn) |
+| Add showValue when the exact number matters | Rely on a half star alone to tell 3.4 from 3.6 |
 | Keep the scale at 5 | Change max between screens |
 | Label what was rated when it isn't obvious | Leave a row of stars unexplained |
 

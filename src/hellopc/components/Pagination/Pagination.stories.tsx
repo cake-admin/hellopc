@@ -55,15 +55,15 @@ import { Pagination } from '@/hellopc/components/Pagination';
 
 | Part | Tokens |
 | --- | --- |
-| page button | \`--radius-1000\` pill, \`--type-size-caption\` (12px), \`--font-weight-bold\`, \`--color-surfaces-inverse-container\` |
-| current page | \`--color-secondary-secondary-overlay\`, label \`--color-text-icon-on-surface\` + \`aria-current="page"\` |
-| page hover / press | \`--color-secondary-secondary-overlay-hover\` / \`--color-tonal-tonal-secondary-overlay-press\`; label \`--color-text-icon-on-surface\` / \`--color-text-icon-on-tonal-secondary\` |
-| row gap | \`--space-075\` (6px) |
+| page button | \`--radius-1000\` pill, \`--type-size-caption\` (12px), \`--font-weight-bold\`, \`--color-surface-inverse-container\` |
+| current page | \`--color-secondary-overlay\`, label \`--color-content-on-surface\` + \`aria-current="page"\` |
+| page hover / press | \`--color-secondary-overlay-hover\` / \`--color-tonal-secondary-overlay-press\`; label \`--color-content-on-surface\` / \`--color-content-on-tonal-secondary\` |
+| row gap | \`--spacing-075\` (6px) |
 | nav controls | **IconButton** \`size="sm"\` \`intent="secondary"\` \`variant="ghost"\` |
 | "…" overflow trigger | **IconButton** \`size="md"\` (40px), same intent/variant |
 | overflow menu | **Menu Container** + **Menu Item** (\`selected\` marks the current page) |
-| "of N pages" | \`--type-size-body\` (14px), \`--color-text-icon-primary\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\` at \`--space-025\` offset |
+| "of N pages" | \`--type-size-body\` (14px), \`--color-content-primary\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\` at \`--spacing-025\` offset |
 
 The page button is the one piece not built from the shared \`Button\`: hello pc's
 ghost/secondary Button carries a permanent underline so it reads as a link
@@ -190,7 +190,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
         <Pagination count={13} maxPageButtons={5} page={page} onPageChange={setPage} />
-        <span style={{ fontFamily: 'var(--font-family)', fontSize: 14, color: 'var(--color-text-icon-secondary)' }}>
+        <span style={{ fontFamily: 'var(--font-family)', fontSize: 14, color: 'var(--color-content-secondary)' }}>
           Showing page {page}
         </span>
       </div>

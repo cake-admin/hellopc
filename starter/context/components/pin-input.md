@@ -44,14 +44,14 @@ A masked, multi-digit PIN or one-time-code field. It composes the reusable Input
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--stroke-150`, `--color-primary-primary`, `--color-surfaces-container`, `--color-error-error`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--space-050`, `--space-300`, `--radius-200`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--color-stroke-border-high`, `--border-width-150`, `--color-primary-fill`, `--color-surface-container`, `--color-error-fill`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--spacing-050`, `--spacing-300`, `--radius-200`
 
 ## Accessibility
 
 - Radix provides numeric validation, paste/autofill handling, roving focus, keyboard navigation, and a single native hidden form value.
 - Provide label; a labelless field must receive aria-label. The helper is connected with aria-describedby, and error state sets aria-invalid.
 - Each digit slot has an explicit accessible position name. The visibility action is an existing IconButton with a stateful accessible name.
-- Focus is never removed: the current/entered slots receive the primary --stroke-150 border; disabled blocks all slots and the visibility action.
+- Focus is never removed: the current/entered slots receive the primary --border-width-150 border; disabled blocks all slots and the visibility action.
 
 ## Do / Don't
 

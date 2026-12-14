@@ -16,7 +16,7 @@ import storybookTile from '../assets/resources/storybook-tile.png';
 import datavizIcon from '../assets/resources/dataviz-icon.svg';
 
 /**
- * Hero title on the wallpaper. `--color-text-icon-inverse` flips wrong in
+ * Hero title on the wallpaper. `--color-content-inverse` flips wrong in
  * dark.a, so Resources owns the same mapping as Home: white in light/dark,
  * black in HCT.
  */
@@ -48,8 +48,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -67,28 +67,28 @@ const HeroTitle = styled.h1`
 const Content = styled.section`
   flex: 1;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
 `;
 
 const Intro = styled.div`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   max-width: 40rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
 `;
 
 const IntroBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const IntroText = styled.p`
@@ -97,7 +97,7 @@ const IntroText = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 /**
@@ -108,7 +108,7 @@ const IntroText = styled.p`
 const Grid = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   align-items: stretch;
 
   @media (min-width: 640px) {
@@ -148,7 +148,7 @@ const MediaBand = styled.div`
   align-items: center;
   height: 96px;
   flex-shrink: 0;
-  padding: var(--space-500);
+  padding: var(--spacing-500);
   box-sizing: border-box;
   background: ${(p) => p.$gradient};
 `;
@@ -206,8 +206,8 @@ const GithubTile = styled.div`
 const Body = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
-  padding: var(--space-500);
+  gap: var(--spacing-500);
+  padding: var(--spacing-500);
   /* Fill remaining card height below the media band. */
   flex: 1 1 auto;
   min-height: 0;
@@ -216,7 +216,7 @@ const Body = styled.div`
 const TextBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   /* Absorb extra height so CardActions stays at the bottom. */
   flex: 1 1 auto;
   min-height: 0;
@@ -230,7 +230,7 @@ const CardActions = styled.div`
 const TitleStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   align-items: flex-start;
 `;
 
@@ -240,7 +240,7 @@ const CardTitle = styled.h3`
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const CardSubtitle = styled.p`
@@ -249,7 +249,7 @@ const CardSubtitle = styled.p`
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const CardBody = styled.p`
@@ -258,7 +258,7 @@ const CardBody = styled.p`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const AccessNote = styled.p`
@@ -267,7 +267,7 @@ const AccessNote = styled.p`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const RESOURCES = [

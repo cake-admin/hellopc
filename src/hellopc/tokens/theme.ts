@@ -10,6 +10,17 @@ import { font } from './typography';
  */
 export type ThemeMode = 'light.a' | 'dark.a' | 'win hct';
 
+/**
+ * The Windows contrast theme used when `mode` is `win hct`. The four named
+ * themes match Windows 11 (Settings › Accessibility › Contrast themes);
+ * `system` uses the CSS system colors, so the app follows whatever theme
+ * Windows is set to. Applied as `data-win-hct` next to `data-theme`.
+ */
+export type WinHctTheme = 'aquatic' | 'desert' | 'dusk' | 'night-sky' | 'system';
+
+/** Hex values of the eight Windows system colors in each contrast theme. */
+export const winHctThemes = tokensData.winHct.themes;
+
 export type CakeColors = (typeof tokensData)['theme']['light.a'];
 
 const space = {
@@ -70,7 +81,9 @@ const makeTheme = (mode: ThemeMode) => {
 
 export const lightTheme = makeTheme('light.a');
 export const darkTheme = makeTheme('dark.a');
-/** Windows High-Contrast theme contributed in Figma ("& win hct"). */
+/** Windows High-Contrast theme contributed in Figma ("& win hct"). Its JS
+ *  colors are the Aquatic theme; components read CSS vars, which follow
+ *  `data-win-hct` (see WinHctTheme). */
 export const winHctTheme = makeTheme('win hct');
 
 export const themes: Record<ThemeMode, CakeTheme> = {
@@ -81,6 +94,8 @@ export const themes: Record<ThemeMode, CakeTheme> = {
 
 export type CakeTheme = ReturnType<typeof makeTheme>;
 
-// win hct is a dark-canvas theme, so treat it as dark for any luminance-based
-// UI decisions (e.g. syntax-highlight themes, image treatments).
-export const isDarkMode = (mode: ThemeMode) => mode !== 'light.a';
+// For luminance-based UI decisions (e.g. syntax-highlight themes, image
+// treatments). Aquatic, Dusk and Night sky have dark windows; Desert is light.
+// 'system' can't be known from JS here and counts as dark, as before.
+export const isDarkMode = (mode: ThemeMode, winHct?: WinHctTheme) =>
+  mode === 'dark.a' || (mode === 'win hct' && winHct !== 'desert');

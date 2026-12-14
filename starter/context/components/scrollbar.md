@@ -44,7 +44,7 @@ const Viewport = styled(Select.Viewport)`
 
 ## Design tokens used
 
-`--color-stroke-border-high`, `--radius-50`, `--space-050`
+`--color-stroke-border-high`, `--radius-050`, `--spacing-050`
 
 ## Accessibility
 

@@ -32,11 +32,14 @@ const OUTPUTS = [
   { collection: 'hellopc', mode: 'dark.a', file: '& theme.a/Dark.a.tokens.json' },
   // Windows High Contrast is an *extended* collection of "hellopc" whose values
   // point at the "win hct system" colors. Its light.a mode is the one we ship.
-  { extensionOf: 'hellopc', mode: 'light.a', file: '& theme.a/Win hct.tokens.json' },
+  // "hellopc" has more than one extension (chromeOS too), so it is named.
+  { extensionOf: 'hellopc', name: 'win hct', mode: 'light.a', file: '& theme.a/Win hct.tokens.json' },
   // One file per Windows contrast theme.
   { collection: 'win hct system', eachMode: (mode) => `& win hct/${mode}.tokens.json` },
-  // Spacing / radius / stroke numbers. Matched by content, not name.
-  { containsPrefix: ['Spacing/', 'Border/'], file: '& spacing/Value.tokens.json' },
+  // Spacing / radius / border-width numbers. Matched by content, not name.
+  // Hello PC 1.4.0 flattened these to spacing/<step>, radius/<step> and
+  // borderWidth/<step> (were Spacing/<bucket>/space-*, Border/Radius|Stroke/*).
+  { containsPrefix: ['spacing/', 'radius/', 'borderWidth/'], file: '& spacing/Value.tokens.json' },
 ];
 
 // ---- CLI ------------------------------------------------------------------
@@ -204,10 +207,12 @@ export function convert(response) {
   for (const spec of OUTPUTS) {
     if (spec.extensionOf) {
       const parent = byName(spec.extensionOf);
-      const exts = all.filter((c) => parentOf(c) === parent.id && !c.remote);
+      const exts = all.filter(
+        (c) => parentOf(c) === parent.id && !c.remote && (!spec.name || c.name === spec.name)
+      );
       if (exts.length !== 1) {
         throw new Error(
-          `expected one extended collection of "${spec.extensionOf}", found ${exts.length} ` +
+          `expected one extended collection of "${spec.extensionOf}"${spec.name ? ` named "${spec.name}"` : ''}, found ${exts.length} ` +
             '(run with --list; the Windows High Contrast mapping may need updating)'
         );
       }

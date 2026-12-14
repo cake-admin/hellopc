@@ -32,7 +32,7 @@ export const HorizontalTabsSizeContext = React.createContext<HorizontalTabsSize>
 const Root = styled(RadixTabs.Root)`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   font-family: var(--font-family);
   min-width: 0;
 `;
@@ -73,14 +73,14 @@ const Content = styled(RadixTabs.Content)`
   min-width: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &:focus {
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 

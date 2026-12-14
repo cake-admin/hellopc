@@ -45,8 +45,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -66,10 +66,10 @@ const Content = styled.section`
   width: 100%;
   box-sizing: border-box;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
@@ -79,7 +79,7 @@ const Layout = styled(VerticalTabs)`
   display: grid !important;
   grid-template-columns: 220px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: none;
   flex: 1;
@@ -100,7 +100,7 @@ const Panel = styled(VerticalTabsContent)`
   grid-column: 2;
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: none;
   min-width: 0;

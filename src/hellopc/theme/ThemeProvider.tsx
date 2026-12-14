@@ -16,8 +16,10 @@ export const CakeGlobalStyle = createGlobalStyle`
   body {
     margin: 0;
     font-family: ${(p) => p.theme.font.family};
-    color: ${(p) => p.theme.color.textIcon.primary};
-    background: ${(p) => p.theme.color.surfaces.canvas};
+    /* CSS vars first so the page follows data-win-hct (Desert, Dusk, …);
+       the JS theme values are the fallback. */
+    color: var(--color-content-primary, ${(p) => p.theme.color.content.primary});
+    background: var(--color-surface-canvas, ${(p) => p.theme.color.surface.canvas});
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

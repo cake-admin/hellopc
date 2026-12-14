@@ -78,20 +78,20 @@ const [open, setOpen] = useState(true);
 | Part | Tokens |
 | --- | --- |
 | panel | \`--radius-200\` (12px), clipped |
-| translucent surface | \`--color-surfaces-container-pop-windows\` |
-| solid surface | \`--color-surfaces-container-pop-web\` |
-| sub-item inset | \`--space-050\` (4px) translucent, \`--space-025\` (2px) solid |
-| sub-item gap | \`--space-025\` (2px) |
+| translucent surface | \`--color-surface-container-pop\` |
+| solid surface | \`--color-surface-deprecated-container-pop-web\` |
+| sub-item inset | \`--spacing-050\` (4px) translucent, \`--spacing-025\` (2px) solid |
+| sub-item gap | \`--spacing-025\` (2px) |
 
 Row-level tokens live on **Sidebar Item** and **Sidebar Sub-item**.
 
 > ### Token gap worth fixing
 >
-> \`--color-surfaces-container-pop-web\` is defined in the **dark** and **win
+> \`--color-surface-deprecated-container-pop-web\` is defined in the **dark** and **win
 > hct** themes but **not in \`light.a\`**. Used bare it resolves to nothing in the
 > default theme, and the solid panel would come out transparent. Until the light
 > value is added, \`surface="solid"\` falls back to
-> \`--color-surfaces-on-container-high\` so it still reads as a surface. This is a
+> \`--color-surface-on-container-high\` so it still reads as a surface. This is a
 > gap to close in the token source, not a styling decision — Figma shows
 > \`#f0f0f0\` for the light web surface.
 >

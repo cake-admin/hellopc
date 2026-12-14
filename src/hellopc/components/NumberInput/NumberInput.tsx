@@ -29,18 +29,18 @@ import { IconButton } from '../Button/IconButton';
  * via `[data-theme]`.
  *
  * State model (matching the Figma variants):
- *  - default/hover (pristine, not yet edited): `--color-surfaces-on-container-high`
- *    fill, dim `--color-text-icon-secondary` value text; hover raises the
+ *  - default/hover (pristine, not yet edited): `--color-surface-on-container-high`
+ *    fill, dim `--color-content-secondary` value text; hover raises the
  *    border to `--color-stroke-border-high`.
- *  - typing (focus): white `--color-surfaces-container` fill, `--stroke-150`
- *    `--color-primary-primary` border, value promotes to
- *    `--color-text-icon-primary`.
+ *  - typing (focus): white `--color-surface-container` fill, `--border-width-150`
+ *    `--color-primary-fill` border, value promotes to
+ *    `--color-content-primary`.
  *  - finished typing (has a value, blurred): keeps the white fill with the
  *    `--color-stroke-border-high` hairline.
- *  - success / error (`status`): tinted `…Overlay` fill + `--stroke-150`
+ *  - success / error (`status`): tinted `…Overlay` fill + `--border-width-150`
  *    semantic border.
- *  - disabled: flat `--color-disabled-disabled` fill **with a visible**
- *    `--color-disabled-disabled-inverse` **border** — verified against the
+ *  - disabled: flat `--color-disabled-fill` fill **with a visible**
+ *    `--color-disabled-fill-inverse` **border** — verified against the
  *    Figma export; this is a real deviation from `TextInput`'s borderless
  *    disabled chrome, not an oversight.
  */
@@ -52,7 +52,7 @@ const HEIGHT = { md: 40, sm: 32 } as const;
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
   font-family: var(--font-family);
 `;
@@ -61,7 +61,7 @@ const Root = styled.div`
 const FieldGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -72,8 +72,8 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
   width: 100%;
   height: ${(p) => HEIGHT[p.$size]}px;
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container-high);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   overflow: hidden;
   transition: background 120ms ease, border-color 120ms ease;
 
@@ -89,8 +89,8 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
 
   /* Typing (focus): white surface + 1.5px primary border. */
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   /* Validation states override the resting/hover/focus chrome. */
@@ -98,38 +98,38 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
     p.$status === 'success' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(input:not(:placeholder-shown)) {
-      background: var(--color-success-success-overlay);
-      border: var(--stroke-150) solid var(--color-success-success);
+      background: var(--color-success-overlay);
+      border: var(--border-width-150) solid var(--color-success-fill);
     }
     /* The validation overlay is solid highlight in win hct: content on it
        takes the on-overlay text tokens (same values as before in light/dark). */
-    & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
-    & button:not(:disabled) { color: var(--color-text-icon-secondary-on-surface); }
-    & button:disabled { color: var(--color-disabled-disabled-inverse); }
+    & input:not(:disabled) { color: var(--color-content-on-surface); }
+    & button:not(:disabled) { color: var(--color-content-accent-secondary); }
+    & button:disabled { color: var(--color-disabled-fill-inverse); }
   `}
   ${(p) =>
     p.$status === 'error' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(input:not(:placeholder-shown)) {
-      background: var(--color-error-error-overlay);
-      border: var(--stroke-150) solid var(--color-error-error);
+      background: var(--color-error-overlay);
+      border: var(--border-width-150) solid var(--color-error-fill);
     }
     /* The validation overlay is solid highlight in win hct: content on it
        takes the on-overlay text tokens (same values as before in light/dark). */
-    & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
-    & button:not(:disabled) { color: var(--color-text-icon-secondary-on-surface); }
-    & button:disabled { color: var(--color-disabled-disabled-inverse); }
+    & input:not(:disabled) { color: var(--color-content-on-surface); }
+    & button:not(:disabled) { color: var(--color-content-accent-secondary); }
+    & button:disabled { color: var(--color-disabled-fill-inverse); }
   `}
 
   /* Disabled: flat fill, but (unlike TextInput) NumberInput keeps a visible
      border per the Figma "disabled" variant. */
   &:has(input:disabled) {
-    background: var(--color-disabled-disabled);
-    border-color: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    border-color: var(--color-disabled-fill-inverse);
     /* Ghost IconButton steppers default to text-icon-disabled (for a plain
        surface); on the disabled fill they take the on-fill disabled ink. */
     & button:disabled {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;
@@ -138,14 +138,14 @@ const Input = styled.input`
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 var(--space-100) 0 var(--space-200);
+  padding: 0 var(--spacing-100) 0 var(--spacing-200);
   border: none;
   outline: none;
   background: transparent;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 
   /* Hide native spin arrows — the hello pc stepper buttons replace them. */
   appearance: textfield;
@@ -157,38 +157,38 @@ const Input = styled.input`
   }
 
   &::placeholder {
-    color: var(--color-text-icon-secondary);
+    color: var(--color-content-secondary);
   }
 
   /* A committed value (typing or finished typing) promotes to full-strength ink. */
   &:focus,
   &:not(:placeholder-shown) {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
     &::placeholder {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;
 
 const Suffix = styled.span`
   flex-shrink: 0;
-  padding-right: var(--space-100);
+  padding-right: var(--spacing-100);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 
   ${Box}:focus-within & {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 
   ${Box}:has(input:disabled) & {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
   }
 `;
 

@@ -32,8 +32,8 @@ const Content = styled(Dialog.Content)`
   box-sizing: border-box;
   width: ${DEFAULT_WIDTH}px;
   min-width: ${MIN_WIDTH}px;
-  max-width: min(${MAX_WIDTH}px, calc(100vw - var(--space-500) * 2));
-  max-height: calc(100vh - var(--space-800));
+  max-width: min(${MAX_WIDTH}px, calc(100vw - var(--spacing-500) * 2));
+  max-height: calc(100vh - var(--spacing-800));
   overflow: hidden auto;
   /* Native-overflow scrollbar shared with the Scrollbar element — Dialog.Content
      is itself the scroll container (Radix owns it for focus trapping and
@@ -42,7 +42,10 @@ const Content = styled(Dialog.Content)`
   ${nativeScrollbarStyles}
   transform: translate(-50%, -50%);
   border-radius: var(--radius-400);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
+  /* Figma stroke/borderPop: invisible on the light surface, a grey edge in
+     dark, WindowText in win hct where the shadow is stripped. */
+  border: var(--border-width-100) solid var(--color-stroke-border-pop);
   /* Figma elevation/5 — the top of the scale, for surfaces with a scrim. */
   box-shadow: var(--elevation-5);
   animation: ${contentIn} 180ms ease;
@@ -60,7 +63,7 @@ const Body = styled.div`
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 

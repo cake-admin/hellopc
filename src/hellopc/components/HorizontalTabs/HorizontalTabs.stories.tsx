@@ -7,9 +7,9 @@ import { HorizontalTabItem } from './HorizontalTabItem';
 const Panel = ({ title }: { title: string }) => (
   <div
     style={{
-      padding: 'var(--space-300)',
+      padding: 'var(--spacing-300)',
       borderRadius: 'var(--radius-300)',
-      background: 'var(--color-surfaces-on-container-high)',
+      background: 'var(--color-surface-on-container-high)',
     }}
   >
     <p style={{ margin: 0 }}>Panel content for {title}.</p>
@@ -84,11 +84,11 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| root | column, \`--space-300\` (16px) bar↔panel gap |
+| root | column, \`--spacing-300\` (16px) bar↔panel gap |
 | scroll controls | **IconButton** \`size="md"\` (40px) \`intent="secondary"\` \`variant="ghost"\` |
-| size · compact | ~36px tabs: label padding \`--space-075\` / \`--space-100\`, column inset \`--space-050\` (default is 48px) |
-| panel | \`--type-size-body\`, \`--color-text-icon-primary\` |
-| panel focus ring | \`--stroke-200\` \`--color-primary-primary\` at \`--space-025\` offset |
+| size · compact | ~36px tabs: label padding \`--spacing-075\` / \`--spacing-100\`, column inset \`--spacing-050\` (default is 48px) |
+| panel | \`--type-size-body\`, \`--color-content-primary\` |
+| panel focus ring | \`--border-width-200\` \`--color-primary-fill\` at \`--spacing-025\` offset |
 
 Tab-level tokens live on **Horizontal Tab Item**.
 
@@ -226,7 +226,7 @@ export const ScrollButtonModes: Story = {
               margin: '0 0 4px',
               fontFamily: 'var(--font-family)',
               fontSize: 'var(--type-size-caption)',
-              color: 'var(--color-text-icon-secondary)',
+              color: 'var(--color-content-secondary)',
             }}
           >
             scrollButtons=&quot;{mode}&quot;

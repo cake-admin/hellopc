@@ -13,8 +13,8 @@ const Root = styled.div`
   display: flex;
   align-items: flex-start;
   width: 100%;
-  padding: var(--space-300) var(--space-500);
-  background: var(--color-surfaces-container);
+  padding: var(--spacing-300) var(--spacing-500);
+  background: var(--color-surface-container);
 `;
 
 const Content = styled.div`
@@ -23,7 +23,7 @@ const Content = styled.div`
   align-items: flex-start;
   min-width: 0;
   min-height: ${CONTROL_SIZE}px;
-  padding-right: var(--space-100);
+  padding-right: var(--spacing-100);
 `;
 
 const LeadingAndText = styled.div`
@@ -32,7 +32,7 @@ const LeadingAndText = styled.div`
   align-self: stretch;
   align-items: center;
   min-width: 0;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const Leading = styled.span`
@@ -43,13 +43,13 @@ const Leading = styled.span`
   flex: none;
   width: ${CONTROL_SIZE}px;
   height: ${CONTROL_SIZE}px;
-  padding-top: var(--space-050);
+  padding-top: var(--spacing-050);
 `;
 
 /* Cancel ModalIcon's 4px state-layer inset so the glyph's visible left edge
    aligns with the 24px content/footer edge instead of sitting 4px inward. */
 const LeadingIcon = styled(ModalIcon)`
-  margin-left: calc(-1 * var(--space-050));
+  margin-left: calc(-1 * var(--spacing-050));
 `;
 
 const Text = styled.div`
@@ -59,14 +59,14 @@ const Text = styled.div`
   justify-content: center;
   min-width: 0;
   min-height: ${CONTROL_SIZE}px;
-  padding-top: var(--space-050);
+  padding-top: var(--spacing-050);
 `;
 
 const Title = styled(Dialog.Title)`
   width: 100%;
   margin: 0;
   overflow: hidden;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-medium);
@@ -79,7 +79,7 @@ const Subtitle = styled(Dialog.Description)`
   width: 100%;
   margin: 0;
   overflow: hidden;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -95,7 +95,7 @@ const Close = styled(IconButton)`
      "X" itself is drawn further inside its own box than a typical filled glyph.
      Offset the control so the X's *visible* edge lands ~24px from the modal
      edge, matching the leading icon's visible edge and the content inset. */
-  margin-right: calc(-1 * (var(--space-100) + var(--space-050)));
+  margin-right: calc(-1 * (var(--spacing-100) + var(--spacing-050)));
 `;
 
 /* `title` is redeclared as a ReactNode heading, so the DOM's `title?: string`

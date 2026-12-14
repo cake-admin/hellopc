@@ -50,20 +50,20 @@ function pair(group, leaf) {
 
 // chart token name → DTCG path (color.<group>.<leaf>)
 const tokens = {
-  referencePrimary: pair('primary', 'primary'),
-  referenceSecondary: pair('secondary', 'secondary'),
-  surfaceCanvas: pair('surfaces', 'canvas'),
-  surfaceCard: pair('surfaces', 'container'),
-  surfaceOnContainerHigh: pair('surfaces', 'onContainer high'),
-  borderWeak: pair('stroke', 'border low'),
+  referencePrimary: pair('primary', 'fill'),
+  referenceSecondary: pair('secondary', 'fill'),
+  surfaceCanvas: pair('surface', 'canvas'),
+  surfaceCard: pair('surface', 'container'),
+  surfaceOnContainerHigh: pair('surface', 'onContainerHigh'),
+  borderWeak: pair('stroke', 'borderLow'),
   borderStandard: pair('stroke', 'border'),
-  textPrimary: pair('text+icon', 'primary'),
-  textSecondary: pair('text+icon', 'secondary'),
-  referenceHelper: pair('text+icon', 'placeholder'),
-  referenceFocus: pair('primary', 'primary'),
-  tooltipBg: pair('surfaces', 'inverseContainer'),
-  tooltipText: pair('text+icon', 'inverse'),
-  onPrimary: pair('text+icon', 'onPrimary'),
+  textPrimary: pair('content', 'primary'),
+  textSecondary: pair('content', 'secondary'),
+  referenceHelper: pair('content', 'placeholder'),
+  referenceFocus: pair('primary', 'fill'),
+  tooltipBg: pair('surface', 'inverseContainer'),
+  tooltipText: pair('content', 'inverse'),
+  onPrimary: pair('content', 'onPrimary'),
 };
 
 // Categorical chart palette = hand-picked hello pc "hero" tones (60–80) chosen to
@@ -141,9 +141,9 @@ const diverging = { lightA: divHexes, darkA: divHexes };
 // chart-semantic tokens exist (swap these two lines when they do).
 const sameMode = (h) => ({ lightA: h, darkA: h });
 const semantic = {
-  positive: pair('success', 'success'),
-  negative: pair('error', 'error'),
-  info: pair('info', 'info'),
+  positive: pair('success', 'fill'),
+  negative: pair('error', 'fill'),
+  info: pair('info', 'fill'),
   warning: sameMode(heroHex('gold', '80')),
   neutral: sameMode(heroHex('pure neutral', '70')),
 };

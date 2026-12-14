@@ -54,7 +54,7 @@ Also accepts all `Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit' | '
 
 ## Design tokens used
 
-`--color-surfaces-container`, `--radius-400`, `--space-500`, `--color-elevation-drop-shadow-light`, `--stroke-200`, `--color-ai-`, `--color-error-error`, `--space-600`, `--space-300`, `--font-family`, `--type-size-body`, `--font-weight-medium`, `--color-text-icon-primary`, `--color-text-icon-placeholder`, `--elevation-1`, `--color-disabled-disabled`, `--space-100`
+`--color-surface-container`, `--radius-400`, `--spacing-500`, `--color-elevation-drop-shadow-light`, `--border-width-200`, `--color-ai-`, `--color-error-fill`, `--spacing-600`, `--spacing-300`, `--font-family`, `--type-size-body`, `--font-weight-medium`, `--color-content-primary`, `--color-content-placeholder`, `--elevation-1`, `--color-disabled-fill`, `--spacing-100`
 
 ## Accessibility
 

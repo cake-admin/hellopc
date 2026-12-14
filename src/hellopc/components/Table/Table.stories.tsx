@@ -43,7 +43,7 @@ const ROWS: Person[] = NAMES.map((name, i) => ({
 
 /** The trailing per-row info affordance. */
 const InfoAction = (
-  <span aria-hidden style={{ display: 'inline-flex', width: 24, height: 24, color: 'var(--color-text-icon-secondary)' }}>
+  <span aria-hidden style={{ display: 'inline-flex', width: 24, height: 24, color: 'var(--color-content-secondary)' }}>
     <Info width="100%" height="100%" strokeWidth={2} />
   </span>
 );
@@ -219,10 +219,10 @@ import { Table, TableFooter, ActionBar, HeaderRow, HeaderCell, DataRow, DataCell
 
 | Part | Tokens |
 | --- | --- |
-| table surface | \`--radius-50\` (4px), \`--color-surfaces-container\`, \`overflow: hidden\` |
-| body scroll | \`nativeScrollbarStyles\` (\`--color-stroke-border-high\` thumb, \`--radius-50\`) |
-| footer | \`--space-100\` padding, \`--space-500\` gap, right-aligned |
-| footer range | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-primary\` |
+| table surface | \`--radius-050\` (4px), \`--color-surface-container\`, \`overflow: hidden\` |
+| body scroll | \`nativeScrollbarStyles\` (\`--color-stroke-border-high\` thumb, \`--radius-050\`) |
+| footer | \`--spacing-100\` padding, \`--spacing-500\` gap, right-aligned |
+| footer range | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-primary\` |
 | footer pager | **Pagination** (\`count\` = \`ceil(total / pageSize)\`) |
 | action bar | **Action Bar** (Checkbox · IconButton · tonal Button · TextInput) |
 | header / body | **Header Row** / **Data Row** (own token tables) |

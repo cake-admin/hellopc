@@ -19,14 +19,14 @@ import styled from 'styled-components';
 export type SidebarBlockSurface = 'translucent' | 'solid';
 
 /*
- * `--color-surfaces-container-pop-web` is defined in the dark and win-hct
+ * `--color-surface-deprecated-container-pop-web` is defined in the dark and win-hct
  * themes but *not* in light.a, so used bare it resolves to nothing in the
  * default theme and the panel would come out transparent. The fallback keeps
  * the solid surface reading as a surface until the token is filled in — see
  * the docs page, this is a token gap to close rather than a styling choice.
  */
 const SOLID_SURFACE =
-  'var(--color-surfaces-container-pop-web, var(--color-surfaces-on-container-high))';
+  'var(--color-surface-deprecated-container-pop-web, var(--color-surface-on-container-high))';
 
 const Block = styled.div<{ $surface: SidebarBlockSurface }>`
   box-sizing: border-box;
@@ -37,7 +37,7 @@ const Block = styled.div<{ $surface: SidebarBlockSurface }>`
   border-radius: var(--radius-200);
   overflow: hidden;
   background: ${(p) =>
-    p.$surface === 'solid' ? SOLID_SURFACE : 'var(--color-surfaces-container-pop-windows)'};
+    p.$surface === 'solid' ? SOLID_SURFACE : 'var(--color-surface-container-pop)'};
 `;
 
 /** The nested rows. Figma insets the translucent panel by 4px and the solid one
@@ -46,9 +46,9 @@ const SubItems = styled.div<{ $surface: SidebarBlockSurface }>`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   width: 100%;
-  padding: ${(p) => (p.$surface === 'solid' ? 'var(--space-025)' : 'var(--space-050)')};
+  padding: ${(p) => (p.$surface === 'solid' ? 'var(--spacing-025)' : 'var(--spacing-050)')};
 `;
 
 export interface SidebarBlockProps extends React.HTMLAttributes<HTMLDivElement> {

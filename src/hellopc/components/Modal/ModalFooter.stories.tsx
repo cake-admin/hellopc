@@ -53,14 +53,14 @@ secondary ghost first, primary filled second. Supply \`checkbox\` or
 
 | Part | Tokens |
 | --- | --- |
-| footer surface | \`--color-surfaces-container\` |
-| footer inset | \`--space-300\` (16px vertical), \`--space-500\` (24px horizontal) |
-| footer inset · compact | \`--space-200\` (12px vertical), \`--space-300\` (16px horizontal) |
-| divider | \`--stroke-100\` \`--color-stroke-border\` top rule |
-| checkbox label gap | \`--space-100\` (8px) |
-| action group gap | \`--space-300\` (16px) |
-| checkbox label | \`--color-text-icon-secondary\`, \`--font-weight-medium\`, \`--type-size-body\` |
-| default checkbox | Checkbox tokens, including \`--color-text-icon-secondary\` and \`--color-primary-primary\` |
+| footer surface | \`--color-surface-container\` |
+| footer inset | \`--spacing-300\` (16px vertical), \`--spacing-500\` (24px horizontal) |
+| footer inset · compact | \`--spacing-200\` (12px vertical), \`--spacing-300\` (16px horizontal) |
+| divider | \`--border-width-100\` \`--color-stroke-border\` top rule |
+| checkbox label gap | \`--spacing-100\` (8px) |
+| action group gap | \`--spacing-300\` (16px) |
+| checkbox label | \`--color-content-secondary\`, \`--font-weight-medium\`, \`--type-size-body\` |
+| default checkbox | Checkbox tokens, including \`--color-content-secondary\` and \`--color-primary-fill\` |
 | secondary action | Button \`secondary · ghost · sm\` tokens |
 | primary action | Button \`primary · fill · sm\` tokens |
 

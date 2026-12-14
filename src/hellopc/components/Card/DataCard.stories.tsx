@@ -112,13 +112,13 @@ slot except \`title\` is optional; the footer only renders when it has content.
 
 | Part | Tokens |
 | --- | --- |
-| card | \`--color-surfaces-container\`, \`--stroke-100\` · \`--color-stroke-border\`, \`--radius-200\` (12px), no shadow |
-| card padding / section gap | \`--space-500\` (24px) / \`--space-300\` (16px) |
-| header gap · title ↔ description | \`--space-300\` (16px) · \`--space-050\` (4px) |
-| title | \`--type-size-title\` (20px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
+| card | \`--color-surface-container\`, \`--border-width-100\` · \`--color-stroke-border\`, \`--radius-200\` (12px), no shadow |
+| card padding / section gap | \`--spacing-500\` (24px) / \`--spacing-300\` (16px) |
+| header gap · title ↔ description | \`--spacing-300\` (16px) · \`--spacing-050\` (4px) |
+| title | \`--type-size-title\` (20px), \`--font-weight-medium\`, \`--color-content-primary\` |
 | description | \`--type-size-body\` (14px), \`--font-weight-regular\` |
-| tools gap / footer gap | \`--space-100\` (8px) |
-| content well | \`--stroke-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px) |
+| tools gap / footer gap | \`--spacing-100\` (8px) |
+| content well | \`--border-width-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px) |
 | sources | \`--type-size-caption\` (12px), \`--font-weight-regular\` |
 | tools / action | **ContentSwitcher** \`size="sm"\`, **Button** \`size="sm"\` (primary tonal / primary ghost), **IconButton** \`size="sm"\` |
 
@@ -223,7 +223,7 @@ export const CustomContent: Story = {
             ['Win rate', '31%'],
           ].map(([k, v]) => (
             <div key={k} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <span style={{ fontSize: 'var(--type-size-caption)', color: 'var(--color-text-icon-secondary)' }}>{k}</span>
+              <span style={{ fontSize: 'var(--type-size-caption)', color: 'var(--color-content-secondary)' }}>{k}</span>
               <span style={{ fontSize: 'var(--type-size-subtitle)', fontWeight: 500 }}>{v}</span>
             </div>
           ))}

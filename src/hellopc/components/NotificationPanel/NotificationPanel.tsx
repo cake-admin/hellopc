@@ -29,12 +29,12 @@ const Panel = styled.section`
   max-width: 432px;
   border-radius: var(--radius-400);
   overflow: hidden;
-  background: var(--color-surfaces-container-blur);
+  background: var(--color-surface-container-blur);
   backdrop-filter: blur(45px);
   -webkit-backdrop-filter: blur(45px);
   /* Figma "win.htc.border": transparent in light/dark, repainted by
      forced-colors so the blurred surface keeps an edge. */
-  border: var(--stroke-100) solid var(--color-stroke-border-container);
+  border: var(--border-width-100) solid var(--color-stroke-border-container);
   /* pop-out elevation (Figma elevation/3, same as Toast pop-out). */
   box-shadow: var(--elevation-3);
 `;
@@ -45,11 +45,11 @@ const Body = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   min-width: 0;
   min-height: 0;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
 `;
 
 const Header = styled.div`
@@ -57,7 +57,7 @@ const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   min-width: 0;
 `;
@@ -66,7 +66,7 @@ const Heading = styled.h2`
   flex: 1 1 0%;
   min-width: 0;
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
@@ -77,7 +77,7 @@ const HeaderActions = styled.div`
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 /** The rounded, clipped list container — supplies the corner radius, the
@@ -90,10 +90,10 @@ const List = styled.div`
   overflow-x: hidden;
   overflow-y: auto;
   border-radius: var(--radius-400);
-  border: var(--stroke-100) solid var(--color-stroke-border-low);
+  border: var(--border-width-100) solid var(--color-stroke-border-low);
 
   & > * + * {
-    border-top: var(--stroke-100) solid var(--color-stroke-border-low);
+    border-top: var(--border-width-100) solid var(--color-stroke-border-low);
   }
 `;
 
@@ -108,11 +108,11 @@ const Footer = styled.div`
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   min-width: 0;
-  padding: var(--space-300) var(--space-600);
-  background: var(--color-primary-primary-overlay);
+  padding: var(--spacing-300) var(--spacing-600);
+  background: var(--color-primary-overlay);
   border-bottom-left-radius: var(--radius-400);
   border-bottom-right-radius: var(--radius-400);
 `;
@@ -120,7 +120,7 @@ const Footer = styled.div`
 const FooterMessage = styled.span`
   flex: 1 1 0%;
   min-width: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -132,7 +132,7 @@ const FooterActions = styled.div`
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 export interface NotificationPanelFooter {

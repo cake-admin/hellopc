@@ -45,7 +45,7 @@ import { Breadcrumb } from '@/hellopc/components/Breadcrumb';
 
 ## Design tokens used
 
-`--color-text-icon-link`, `--type-size-subject`, `--font-weight-medium`, `--color-text-icon-secondary`, `--color-text-icon-primary`, `--space-050`, `--space-075`, `--stroke-300`, `--radius-50`
+`--color-content-link`, `--type-size-subject`, `--font-weight-medium`, `--color-content-secondary`, `--color-content-primary`, `--spacing-050`, `--spacing-075`, `--border-width-300`, `--radius-050`
 
 ## Accessibility
 

@@ -43,9 +43,9 @@ const CYCLE: AvatarColor[] = ['primary', 'teal', 'amber', 'violet'];
 
 /** Overlap per size — Figma -6 / -8 / -10. */
 const OVERLAP: Record<AvatarSize, string> = {
-  sm: 'calc(-1 * var(--space-075))',
-  md: 'calc(-1 * var(--space-100))',
-  lg: 'calc(-1 * var(--space-150))',
+  sm: 'calc(-1 * var(--spacing-075))',
+  md: 'calc(-1 * var(--spacing-100))',
+  lg: 'calc(-1 * var(--spacing-150))',
 };
 
 /** Overflow chip diameter matches Avatar (Figma 32/40/48, geometry). */
@@ -68,7 +68,7 @@ const Item = styled.span<{ $size: AvatarSize; $z: number }>`
   z-index: ${(p) => p.$z};
   display: inline-flex;
   border-radius: var(--radius-1000);
-  box-shadow: 0 0 0 var(--stroke-200) var(--color-surfaces-container);
+  box-shadow: 0 0 0 var(--border-width-200) var(--color-surface-container);
 
   /* Not "& + &": items differ in z-index, so each gets its own class and a
      sibling selector would apply one size's overlap to all of them. */
@@ -89,8 +89,8 @@ const Overflow = styled.span<{ $size: AvatarSize }>`
   width: ${(p) => DIAMETER[p.$size]};
   height: ${(p) => DIAMETER[p.$size]};
   border-radius: var(--radius-1000);
-  background: var(--color-surfaces-on-container-low);
-  color: var(--color-text-icon-secondary);
+  background: var(--color-surface-on-container-low);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: ${(p) => COUNT_SIZE[p.$size]};
   font-weight: var(--font-weight-medium);

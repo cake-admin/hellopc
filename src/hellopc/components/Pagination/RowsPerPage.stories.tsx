@@ -44,9 +44,9 @@ import { RowsPerPage, Pagination } from '@/hellopc/components/Pagination';
 
 | Part | Tokens |
 | --- | --- |
-| label / range text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-primary\`, 0.2px tracking |
-| label ↔ dropdown gap | \`--space-300\` (16px) |
-| group gap | \`--space-500\` (24px) |
+| label / range text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-primary\`, 0.2px tracking |
+| label ↔ dropdown gap | \`--spacing-300\` (16px) |
+| group gap | \`--spacing-500\` (24px) |
 | dropdown | **NumberDropdown** \`size="md"\` (40px) — its own tokens |
 
 ## Accessibility

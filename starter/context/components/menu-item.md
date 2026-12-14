@@ -41,7 +41,7 @@ Also accepts all `Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'
 
 ## Design tokens used
 
-`--space-100`, `--radius-200`, `--type-size-body`, `--space-500`, `--color-secondary-secondary`, `--color-tonal-tonal-secondary-overlay-hover`, `--color-tonal-tonal-secondary-overlay-press`, `--color-text-icon-on-tonal-secondary`, `--color-tonal-tonal-overlay`, `--color-text-icon-on-tonal`, `--color-tonal-tonal-overlay-hover`, `--color-tonal-tonal-overlay-press`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--stroke-200`, `--color-primary-primary`, `--radius-100`
+`--spacing-100`, `--radius-200`, `--type-size-body`, `--spacing-500`, `--color-secondary-fill`, `--color-tonal-secondary-overlay-hover`, `--color-tonal-secondary-overlay-press`, `--color-content-on-tonal-secondary`, `--color-tonal-overlay`, `--color-content-on-tonal`, `--color-tonal-overlay-hover`, `--color-tonal-overlay-press`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--border-width-200`, `--color-primary-fill`, `--radius-100`
 
 ## Accessibility
 

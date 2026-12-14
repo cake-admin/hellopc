@@ -12,7 +12,7 @@ A text link that navigates — to another page, a section, or an external resour
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Type size, always Rookery New Medium: sm 12px (Figma link.12), md 14px (link.14.body), lg 16px (link.16). The icon matches the text size. |
-| `inverse` | `boolean` | `false` | For links on a colored fill (banners, promos): text, icon and focus ring all use --color-text-icon-on-primary (Figma hellopc.link.inverse). Never place the standard link on a colored surface. |
+| `inverse` | `boolean` | `false` | For links on a colored fill (banners, promos): text, icon and focus ring all use --color-content-on-primary (Figma hellopc.link.inverse). Never place the standard link on a colored surface. |
 | `external` | `boolean` | `false` | The link leaves the app — a browser, a new window, another app. Shows the trailing open-in-new icon, opens in a new tab (target="_blank", rel="noopener noreferrer") unless you pass your own target / rel, and announces "(opens in a new window)" to screen readers. |
 | `icon` | `React.ReactNode` | — | Replaces the trailing icon (Figma icon swap). Inherits the link color and size — don't size or color it yourself. Shown whenever it is set. |
 | `disabled` | `boolean` | `false` | Renders the link inert: no href, aria-disabled="true", removed from the tab order, clicks ignored. Use sparingly — prefer hiding a destination that doesn't exist. |
@@ -32,7 +32,7 @@ Also accepts all `React.AnchorHTMLAttributes<HTMLAnchorElement>` props.
 
 ## Design tokens used
 
-`--color-text-icon-link`, `--color-text-icon-disabled`, `--color-text-icon-on-primary`, `--font-family`, `--font-weight-medium`, `--type-size-caption`, `--type-size-body`, `--type-size-subject`, `--space-050`, `--stroke-300`, `--radius-50`
+`--color-content-link`, `--color-content-disabled`, `--color-content-on-primary`, `--font-family`, `--font-weight-medium`, `--type-size-caption`, `--type-size-body`, `--type-size-subject`, `--spacing-050`, `--border-width-300`, `--radius-050`
 
 ## Accessibility
 

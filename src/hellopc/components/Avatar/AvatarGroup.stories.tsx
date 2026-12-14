@@ -48,10 +48,10 @@ name, and the "+N" chip lists the hidden names.
 
 | Part | Tokens |
 | --- | --- |
-| Avatar colors | **Avatar** \`color\`: primary \`--color-primary-primary-overlay\`; teal / amber / violet \`--color-badge-<hue>-light\` + \`--color-badge-text-icon-on-<hue>-light\` |
-| Cut-out ring | \`--stroke-200\` \`--color-surfaces-container\` |
-| Overlap | \`--space-075\` (\`sm\`) / \`--space-100\` (\`md\`) / \`--space-150\` (\`lg\`) |
-| Overflow chip | \`--color-surfaces-on-container-low\`, \`--color-text-icon-secondary\`, medium; \`--type-size-caption\` / \`-body\` / \`-subject\` |
+| Avatar colors | **Avatar** \`color\`: primary \`--color-primary-overlay\`; teal / amber / violet \`--color-badge-<hue>-light\` + \`--color-badge-text-icon-on-<hue>-light\` |
+| Cut-out ring | \`--border-width-200\` \`--color-surface-container\` |
+| Overlap | \`--spacing-075\` (\`sm\`) / \`--spacing-100\` (\`md\`) / \`--spacing-150\` (\`lg\`) |
+| Overflow chip | \`--color-surface-on-container-low\`, \`--color-content-secondary\`, medium; \`--type-size-caption\` / \`-body\` / \`-subject\` |
 | Tooltip | **SimpleTooltip** |
 
 ## Accessibility

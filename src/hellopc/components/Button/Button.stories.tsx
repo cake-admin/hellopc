@@ -48,37 +48,42 @@ intentionally unsupported here — that's the separate IconButton component.
 ## Design tokens used
 
 Custom-property names mirror the Figma variables (\`color/primary/primaryHover\`
-⇄ \`--color-primary-primary-hover\`).
+⇄ \`--color-primary-fill-hover\`).
 
 | Variant · intent | Background | Text | Hover / Press |
 | --- | --- | --- | --- |
-| fill · primary | \`--color-button-primary-fill\` + \`--stroke-100\` \`--color-button-primary-border\` inset stroke | \`--color-button-on-primary-fill\` (hover/press \`--color-text-icon-on-primary\`) | \`--color-primary-primary-hover\` / \`-press\` |
-| fill · secondary | \`--color-secondary-secondary\` | \`--color-text-icon-inverse\` | \`…secondary-hover\` / \`…secondary-press\` |
-| outline · primary | \`--color-surfaces-container\` + \`--stroke-200\` \`--color-primary-primary\` inset stroke | \`--color-primary-primary\` (hover/press \`--color-text-icon-primary-on-surface\`) | \`…primary-overlay\` / \`…primary-overlay-hover\` |
-| outline · secondary | \`--color-surfaces-container\` + \`--stroke-200\` \`--color-secondary-secondary\` inset stroke | \`--color-secondary-secondary\` (hover/press \`--color-text-icon-secondary-on-surface\`) | \`…secondary-overlay\` / \`…secondary-overlay-hover\` |
-| tonal · primary | \`--color-tonal-tonal-overlay\` | \`--color-text-icon-on-tonal\` | \`…tonal-overlay-hover\` / \`…tonal-overlay-press\` |
-| tonal · secondary | \`--color-tonal-tonal-secondary-overlay\` | \`--color-text-icon-on-tonal-secondary\` | \`…secondary-overlay-hover\` / \`…secondary-overlay-press\` |
-| ghost · primary | transparent | \`--color-primary-primary\` (hover/press \`--color-text-icon-primary-on-surface\`) | \`…primary-overlay\` / \`…primary-overlay-hover\` |
-| ghost · secondary | transparent | \`--color-secondary-secondary\` (label underlined; hover/press \`--color-text-icon-secondary-on-surface\`) | \`…secondary-overlay\` / \`…secondary-overlay-hover\` |
-| fill · destructive | \`--color-error-error\` | \`--color-text-icon-inverse\` | \`--color-error-error-hover\` / \`-press\` |
-| outline · destructive | transparent + \`--stroke-200\` \`--color-error-error\` inset stroke | \`--color-text-icon-error-on-surface-text-destructive-btn\` | \`--color-error-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
-| tonal · destructive | \`--color-error-error-overlay\` | \`--color-text-icon-error-on-surface-text-destructive-btn\` | \`…-overlay-hover\` / \`…-overlay-press\` |
-| ghost · destructive | transparent | \`--color-text-icon-error-on-surface-text-destructive-btn\` | \`--color-error-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
-| inverse · fill · primary | \`--color-inverse-button-primary-fill\` + \`--color-inverse-button-primary-border\` | \`--color-inverse-button-on-primary-fill\` (hover/press/focus \`--color-inverse-text-icon-on-primary\`) | \`--color-inverse-primary-primary-hover\` / \`-press\` |
-| inverse · ghost · secondary | transparent | \`--color-inverse-surfaces-inverse-container\` (underlined) | \`--color-inverse-secondary-secondary-overlay\` / \`-overlay-hover\` |
-| disabled · fill / tonal | \`--color-disabled-disabled\` | \`--color-disabled-disabled-inverse\` | — |
-| disabled · outline / ghost | surface / transparent (outline ring \`--color-disabled-disabled\`, destructive \`--color-text-icon-disabled\`) | \`--color-text-icon-disabled\` | — |
-| disabled · inverse | \`--color-inverse-disabled-disabled\` (fill) | \`--color-inverse-disabled-disabled-inverse\` | — |
+| fill · primary | \`--color-button-primary-fill\` + \`--border-width-100\` \`--color-button-primary-border\` inset stroke | \`--color-button-on-primary-fill\` (hover/press \`--color-content-on-primary\`) | \`--color-primary-fill-hover\` / \`-press\` |
+| fill · secondary | \`--color-button-secondary-fill\` + 1px \`--color-button-secondary-border\` | \`--color-button-on-secondary-fill\` (hover/press \`--color-content-inverse\`) | \`--color-secondary-fill-hover\` / \`-press\` (focus \`--color-surface-inverse-container\`) |
+| outline · primary | transparent + 2px \`--color-button-primary-outline\` (hover 2px \`--color-primary-fill\`) | \`--color-button-primary-text\` (hover/press \`--color-on-tint-primary-fill\`) | \`--color-primary-overlay\` / \`-overlay-hover\` |
+| outline · secondary | transparent + 2px \`--color-button-secondary-outline\` (hover 2px \`--color-surface-inverse-container\`) | \`--color-button-secondary-text\` (hover/press \`--color-on-tint-surface-inverse-container\`) | \`--color-secondary-overlay\` / \`-overlay-hover\` |
+| tonal · primary | \`--color-button-tonal-fill\` + 1px \`--color-button-tonal-border\` | \`--color-button-on-tonal-fill\` (hover/press \`--color-content-on-tonal\`) | \`--color-tonal-overlay-hover\` / \`-press\` |
+| tonal · secondary | \`--color-button-secondary-tonal-fill\` + 1px border | \`--color-button-on-secondary-tonal-fill\` (hover/press \`--color-on-tint-on-tonal-secondary\`) | \`--color-tonal-secondary-overlay-hover\` / \`-press\` |
+| ghost · primary | transparent | \`--color-button-primary-text\` (hover/press \`--color-on-tint-primary-fill\`) | \`--color-primary-overlay\` / \`-overlay-hover\` |
+| ghost · secondary | transparent | \`--color-button-secondary-text\` (label underlined; hover/press \`--color-on-tint-surface-inverse-container\`) | \`--color-secondary-overlay\` / \`-overlay-hover\` |
+| fill · destructive | \`--color-button-destructive-fill\` + 1px \`--color-button-destructive-border\` | \`--color-button-on-destructive-fill\` (hover/press \`--color-on-tint-inverse\`) | \`--color-error-fill-hover\` / \`-press\` |
+| outline · destructive | transparent + \`--border-width-200\` \`--color-button-destructive-outline\` inset stroke | \`--color-button-destructive-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
+| tonal · destructive | \`--color-button-destructive-tonal-fill\` + 1px \`--color-button-destructive-tonal-border\` | \`--color-button-on-destructive-tonal-fill\` (hover/press \`--color-on-tint-error-text\`) | \`…-overlay-hover\` / \`…-overlay-press\` |
+| ghost · destructive | transparent | \`--color-button-destructive-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
+| inverse · fill · primary | \`--color-inverse-button-primary-fill\` + \`--color-inverse-button-primary-border\` | \`--color-inverse-button-on-primary-fill\` (hover/press/focus \`--color-inverse-content-on-primary\`) | \`--color-inverse-primary-fill-hover\` / \`-press\` |
+| inverse · ghost · secondary | transparent | \`--color-inverse-content-primary\` (underlined; hover/press \`--color-on-tint-inverse-surface-container\`) | \`--color-inverse-secondary-overlay\` / \`-overlay-hover\` |
+| disabled · fill / tonal | \`--color-disabled-fill\` | \`--color-disabled-fill-inverse\` | — |
+| disabled · outline / ghost | transparent (outline ring \`--color-content-disabled\`) | \`--color-content-disabled\` | — |
+| disabled · inverse | \`--color-inverse-disabled-fill\` (fill) | \`--color-inverse-disabled-fill-inverse\` | — |
 
 (\`…\` = the same family prefix as the row's background.) Shape is
-\`--radius-1000\`; the focus ring is a \`--stroke-300\` \`--color-primary-primary\`
-(\`--color-inverse-primary-primary\` when inverse) outline drawn at −2px inset;
-icon↔label gap is \`--space-100\` (\`--space-050\` at sm and tonal·md); per-size
-paddings use \`--space-050\`…\`--space-400\`.
+\`--radius-1000\`; the focus ring is a \`--border-width-300\` \`--color-primary-fill\`
+(\`--color-inverse-primary-fill\` when inverse) outline drawn at −2px inset;
+icon↔label gap is \`--spacing-100\` (\`--spacing-050\` at sm and tonal·md); per-size
+paddings use \`--spacing-050\`…\`--spacing-400\`.
 
 **Icon sizes** (Figma "Icon Size Guidance"): the icon slot is 18px
-(\`--space-350\`) for \`xs\` and \`sm\`, 24px (\`--space-500\`) for \`md\` and \`lg\`.
+(\`--spacing-350\`) for \`xs\` and \`sm\`, 24px (\`--spacing-500\`) for \`md\` and \`lg\`.
 Pass glyphs without a size — the slot sizes them.
+
+In win hct every button at rest, destructive included, uses ButtonFace with a
+ButtonText border and label (the native Windows look). Windows has no error
+system color, so the label says what is destructive. Hover, press and focus use
+Highlight with HighlightText.
 
 ## Accessibility
 
@@ -253,9 +258,9 @@ export const Destructive: Story = {
       description: {
         story:
           'Figma `hellopc.button.destructive`: the error family across all four ' +
-          'containers. Fill is `--color-error-error` with inverse text; outline, ' +
-          'tonal and ghost use `--color-text-icon-error-on-surface-text-destructive-btn` ' +
-          'with `--color-error-error-overlay*` washes. Reserve it for deletes and ' +
+          'containers. Fill is `--color-error-fill` with inverse text; outline, ' +
+          'tonal and ghost use `--color-content-error-text` ' +
+          'with `--color-error-overlay*` washes. Reserve it for deletes and ' +
           'irreversible actions, and pair it with a way out.',
       },
     },
@@ -288,7 +293,7 @@ const InverseSurface = ({ children }: { children: React.ReactNode }) => (
       alignItems: 'center',
       padding: 16,
       borderRadius: 24,
-      background: 'var(--color-inverse-surfaces-container-blur)',
+      background: 'var(--color-inverse-surface-container-blur)',
     }}
   >
     {children}
@@ -351,10 +356,10 @@ export const Disabled: Story = {
       description: {
         story:
           'Disabled treatment per variant: fill/tonal flatten to ' +
-          '`--color-disabled-disabled` with `--color-disabled-disabled-inverse` ' +
+          '`--color-disabled-fill` with `--color-disabled-fill-inverse` ' +
           'text; outline keeps its surface with a disabled border; ghost just ' +
           'dims its text. Outline and ghost labels sit on the page, so they use ' +
-          '`--color-text-icon-disabled`. Disabled buttons set `pointer-events: none`. Prefer ' +
+          '`--color-content-disabled`. Disabled buttons set `pointer-events: none`. Prefer ' +
           'disabling with nearby context that explains why.',
       },
     },

@@ -26,7 +26,7 @@ const Root = styled.tr`
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
 `;
 
 /** Header cells carry a single bottom rule at the stronger `border` weight. */
@@ -34,7 +34,7 @@ const cellBase = css`
   box-sizing: border-box;
   text-align: start;
   min-height: ${ROW_HEIGHT}px;
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
 `;
 
 /**
@@ -54,12 +54,12 @@ const CellRoot = styled.th`
   display: flex;
   flex: 1 0 0;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
   overflow: hidden;
   font-weight: inherit;
   /* p-8 from Figma 171:9838 */
-  padding: var(--space-100);
+  padding: var(--spacing-100);
 `;
 
 const CellLabel = styled.span<{ $active: boolean }>`
@@ -72,7 +72,7 @@ const CellLabel = styled.span<{ $active: boolean }>`
   letter-spacing: 0.1px;
   line-height: 1.35;
   color: ${(p) =>
-    p.$active ? 'var(--color-primary-primary)' : 'var(--color-text-icon-primary)'};
+    p.$active ? 'var(--color-primary-fill)' : 'var(--color-content-primary)'};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -82,7 +82,7 @@ const CellLabel = styled.span<{ $active: boolean }>`
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   flex-shrink: 0;
 `;
 

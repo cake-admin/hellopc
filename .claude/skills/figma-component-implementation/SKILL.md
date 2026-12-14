@@ -122,15 +122,15 @@ update. Conventions:
 ## Phase D — implementation rules (the devkit rules)
 
 1. **Figma variables map to CSS custom properties.** Style with
-   `var(--color-<group>-<token>)`, `var(--space-025…-1000)`,
-   `var(--radius-50…-1000)`, `var(--stroke-100…-600)`, `var(--type-*)`,
+   `var(--color-<group>-<token>)`, `var(--spacing-025…-1000)`,
+   `var(--radius-050…-1000)`, `var(--border-width-100…-600)`, `var(--type-*)`,
    `var(--elevation-*)` — consumed inside styled-components. The variables are
    generated from `tokens.json` by `npm run build:hellopc-vars` →
    `src/hellopc/tokens/hellopc-vars.css` (imported by `CakeThemeProvider`; modes
    scoped by `[data-theme]`). Var names mirror Figma 1:1:
-   `color/primary/primaryHover` ⇄ `--color-primary-primary-hover`,
-   `Spacing/Small/space-100` ⇄ `--space-100`, `Border/Radius/radius-1000` ⇄
-   `--radius-1000` (999px pill), `Border/Stroke/stroke-300` ⇄ `--stroke-300`.
+   `color/primary/primaryHover` ⇄ `--color-primary-fill-hover`,
+   `Spacing/Small/space-100` ⇄ `--spacing-100`, `Border/Radius/radius-1000` ⇄
+   `--radius-1000` (999px pill), `Border/Stroke/stroke-300` ⇄ `--border-width-300`.
    Sources: colors from `& theme.a/*.tokens.json`, spacing/radius/stroke from
    `& spacing/Value.tokens.json`. After token changes run
    `npm run build:hellopc-tokens` then `npm run build:hellopc-vars`.

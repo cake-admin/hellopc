@@ -73,7 +73,7 @@ import { Toast } from '@cake-admin/cakeand';
 
 ## Design tokens used
 
-`--radius-400`, `--color-inverse-surfaces-container-blur`, `--elevation-3`, `--stroke-100`, `--color-inverse-stroke-border-zero-win-hct`, `--color-inverse-info-info`, `--color-inverse-success-success`, `--color-inverse-warning-warn`, `--color-inverse-error-error`, `--color-inverse-text-icon-primary`, `--type-size-subject`, `--font-weight-medium`, `--type-size-body`, `--font-weight-regular`, `--color-inverse-text-icon-secondary`, `--type-size-caption`, `--space-500`, `--space-300`, `--space-100`, `--space-600`, `--space-075`, `--space-700`
+`--radius-400`, `--color-inverse-surface-container-blur`, `--elevation-3`, `--border-width-100`, `--color-inverse-stroke-border-hidden`, `--color-inverse-info-fill`, `--color-inverse-success-fill`, `--color-inverse-warning-fill`, `--color-inverse-error-fill`, `--color-inverse-content-primary`, `--type-size-subject`, `--font-weight-medium`, `--type-size-body`, `--font-weight-regular`, `--color-inverse-content-secondary`, `--type-size-caption`, `--spacing-500`, `--spacing-300`, `--spacing-100`, `--spacing-600`, `--spacing-075`, `--spacing-700`
 
 ## Accessibility
 

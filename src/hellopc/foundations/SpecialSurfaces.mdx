@@ -15,7 +15,7 @@ Each specimen below is shown in both modes at once, over the Windows wallpaper
 the Figma spec uses — a translucent surface can only be judged against the
 content it is letting through.
 
-export const MUTED = 'var(--color-text-icon-secondary)';
+export const MUTED = 'var(--color-content-secondary)';
 export const BORDER = 'var(--color-stroke-border)';
 export const FONT = 'var(--font-family)';
 
@@ -53,8 +53,8 @@ export const Surface = ({ high }) => (
       height: 116,
       borderRadius: 'var(--radius-300)',
       background: high
-        ? 'var(--color-surfaces-container-blur-high)'
-        : 'var(--color-surfaces-container-blur)',
+        ? 'var(--color-surface-container-blur-high)'
+        : 'var(--color-surface-container-blur)',
       border: high ? '8px solid var(--color-stroke-border-container-os)' : undefined,
       backgroundClip: high ? 'padding-box' : undefined,
       backdropFilter: 'blur(45px)',
@@ -101,7 +101,7 @@ that appears over whatever the user was already looking at, then goes away.
 <Table head={['Part', 'Value']}>
   <tr>
     <td style={td}>fill</td>
-    <td style={td}><code>--color-surfaces-container-blur</code></td>
+    <td style={td}><code>--color-surface-container-blur</code></td>
   </tr>
   <tr>
     <td style={td}>backdrop blur</td>
@@ -114,7 +114,7 @@ that appears over whatever the user was already looking at, then goes away.
 </Table>
 
 ```css
-background: var(--color-surfaces-container-blur);
+background: var(--color-surface-container-blur);
 backdrop-filter: blur(45px);
 -webkit-backdrop-filter: blur(45px);
 box-shadow: var(--elevation-3);
@@ -133,7 +133,7 @@ nothing inside the app should reach for it.
 <Table head={['Part', 'Value']}>
   <tr>
     <td style={td}>fill</td>
-    <td style={td}><code>--color-surfaces-container-blur-high</code></td>
+    <td style={td}><code>--color-surface-container-blur-high</code></td>
   </tr>
   <tr>
     <td style={td}>stroke</td>
@@ -153,7 +153,7 @@ nothing inside the app should reach for it.
 </Table>
 
 ```css
-background: var(--color-surfaces-container-blur-high);
+background: var(--color-surface-container-blur-high);
 background-clip: padding-box;
 border: 8px solid var(--color-stroke-border-container-os);
 backdrop-filter: blur(45px);
@@ -221,7 +221,7 @@ export const FallbackSurface = () => (
   <tr>
     <td style={td}>border radius</td>
     <td style={td} colSpan={2}>4px</td>
-    <td style={td}><code>--surface-fallback-radius</code> (= <code>--radius-50</code>)</td>
+    <td style={td}><code>--surface-fallback-radius</code> (= <code>--radius-050</code>)</td>
   </tr>
   <tr>
     <td style={td}>stroke</td>
@@ -247,7 +247,7 @@ The fills are hero palette primitives (no semantic variable exists for them),
 so the generator reads them from the Figma hero export into
 `--surface-fallback-fill`, scoped per theme like every color variable. Figma
 gives no win hct value; there it resolves to the system-backed
-`--color-surfaces-container-blur-high` (`#202020`).
+`--color-surface-container-blur-high` (`#202020`).
 
 ## Rules
 
@@ -293,7 +293,7 @@ edge visible.
   shell. Either the tooltip should drop to `container blur`, or the spec's
   "reserved" wording needs widening.
 - **Password Menu applies `blur(45px)` over an opaque fill**
-  (`--color-surfaces-container`). A backdrop filter behind a fully opaque
+  (`--color-surface-container`). A backdrop filter behind a fully opaque
   background renders nothing, so this is either a missing
-  `--color-surfaces-container-blur` fill or a stray blur that should be
+  `--color-surface-container-blur` fill or a stray blur that should be
   removed.

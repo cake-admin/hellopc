@@ -50,7 +50,7 @@ const Root = styled.div<{ $variant: WindowTitleBarVariant; $drag: boolean }>`
   align-items: center;
   width: 100%;
   font-family: var(--font-family);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   user-select: none;
   ${(p) => (p.$drag ? dragStyles : '')}
 
@@ -59,15 +59,15 @@ const Root = styled.div<{ $variant: WindowTitleBarVariant; $drag: boolean }>`
       ? css`
           /* Figma style=windows: 32px, transparent over the Mica backdrop. */
           height: 32px;
-          padding-left: var(--space-300);
+          padding-left: var(--spacing-300);
           background: transparent;
         `
       : css`
           /* Figma style=in-app: 48px on the container surface. */
           height: 48px;
-          padding: var(--space-100) var(--space-100) var(--space-100) var(--space-300);
-          background: var(--color-surfaces-container);
-          border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+          padding: var(--spacing-100) var(--spacing-100) var(--spacing-100) var(--spacing-300);
+          background: var(--color-surface-container);
+          border-bottom: var(--border-width-100) solid var(--color-stroke-border);
         `}
 `;
 
@@ -75,7 +75,7 @@ const Identity = styled.div<{ $variant: WindowTitleBarVariant }>`
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -117,7 +117,7 @@ const Controls = styled.div<{ $variant: WindowTitleBarVariant }>`
   flex: none;
   align-items: center;
   align-self: stretch;
-  gap: ${(p) => (p.$variant === 'in-app' ? 'var(--space-050)' : '0')};
+  gap: ${(p) => (p.$variant === 'in-app' ? 'var(--spacing-050)' : '0')};
   ${noDragStyles}
 `;
 
@@ -134,28 +134,28 @@ const CaptionButton = styled.button<{ $close?: boolean }>`
   padding: 0;
   border: none;
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: default;
 
   &:hover {
-    background: ${(p) => (p.$close ? 'var(--color-error-error)' : 'var(--color-secondary-secondary-overlay)')};
+    background: ${(p) => (p.$close ? 'var(--color-error-fill)' : 'var(--color-secondary-overlay)')};
     color: ${(p) => (p.$close ? 'var(--color-control-on-destructive-hover)' : 'var(--color-control-on-hover)')};
   }
   &:active {
-    background: ${(p) => (p.$close ? 'var(--color-error-error-hover)' : 'var(--color-secondary-secondary-overlay-hover)')};
+    background: ${(p) => (p.$close ? 'var(--color-error-fill-hover)' : 'var(--color-secondary-overlay-hover)')};
     color: ${(p) => (p.$close ? 'var(--color-control-on-destructive-hover)' : 'var(--color-control-on-hover)')};
   }
   &:focus {
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-300) solid var(--color-control-focus-ring);
-    outline-offset: calc(-1 * var(--stroke-300));
+    outline: var(--border-width-300) solid var(--color-control-focus-ring);
+    outline-offset: calc(-1 * var(--border-width-300));
   }
 
   & > svg {
-    width: var(--space-300);
-    height: var(--space-300);
+    width: var(--spacing-300);
+    height: var(--spacing-300);
   }
 `;
 
@@ -169,12 +169,12 @@ const Glyph = styled.span<{ $kind: 'minimize' | 'maximize' | 'restore' }>`
   ${(p) =>
     p.$kind === 'minimize'
       ? css`
-          height: var(--stroke-100);
+          height: var(--border-width-100);
           background: currentColor;
         `
       : p.$kind === 'maximize'
         ? css`
-            border: var(--stroke-100) solid currentColor;
+            border: var(--border-width-100) solid currentColor;
             border-radius: 1px;
             box-sizing: border-box;
           `
@@ -186,7 +186,7 @@ const Glyph = styled.span<{ $kind: 'minimize' | 'maximize' | 'restore' }>`
               box-sizing: border-box;
               width: 8px;
               height: 8px;
-              border: var(--stroke-100) solid currentColor;
+              border: var(--border-width-100) solid currentColor;
               border-radius: 1px;
             }
             &::before {

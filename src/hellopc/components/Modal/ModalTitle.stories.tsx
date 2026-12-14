@@ -69,12 +69,12 @@ When \`onClose\` is omitted, no close button is rendered.
 
 | Part | Tokens |
 | --- | --- |
-| header surface | \`--color-surfaces-container\` |
-| header padding | \`--space-300\` (16px vertical), \`--space-500\` (24px horizontal) |
-| content gap · close separation | \`--space-100\` (8px) |
-| title | \`--color-text-icon-primary\`, \`--font-weight-medium\`, \`--type-size-subtitle\` |
-| subtitle | \`--color-text-icon-secondary\`, \`--font-weight-regular\`, \`--type-size-body\` |
-| leading icon | ModalIcon semantic color tokens plus \`--space-050\` |
+| header surface | \`--color-surface-container\` |
+| header padding | \`--spacing-300\` (16px vertical), \`--spacing-500\` (24px horizontal) |
+| content gap · close separation | \`--spacing-100\` (8px) |
+| title | \`--color-content-primary\`, \`--font-weight-medium\`, \`--type-size-subtitle\` |
+| subtitle | \`--color-content-secondary\`, \`--font-weight-regular\`, \`--type-size-body\` |
+| leading icon | ModalIcon semantic color tokens plus \`--spacing-050\` |
 | close action | IconButton \`ghost · secondary · md\` tokens |
 
 Figma node 97:5727 specifies 40px leading and close controls, with a 24px

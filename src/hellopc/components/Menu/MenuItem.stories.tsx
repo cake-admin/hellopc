@@ -44,14 +44,14 @@ avoid nesting interactive elements.
 
 | Part · state | Tokens |
 | --- | --- |
-| row layout | \`--space-100\`, \`--radius-200\`, \`--type-size-body\` |
-| sub-item indent | \`--space-500\` |
-| idle text | \`--color-secondary-secondary\` |
-| idle hover / press | \`--color-tonal-tonal-secondary-overlay-hover\` / \`--color-tonal-tonal-secondary-overlay-press\`, text \`--color-text-icon-on-tonal-secondary\` |
-| selected | \`--color-tonal-tonal-overlay\`, \`--color-text-icon-on-tonal\` |
-| selected hover / press | \`--color-tonal-tonal-overlay-hover\` / \`--color-tonal-tonal-overlay-press\` |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
-| focus | \`--stroke-200\`, \`--color-primary-primary\`, \`--radius-100\` |
+| row layout | \`--spacing-100\`, \`--radius-200\`, \`--type-size-body\` |
+| sub-item indent | \`--spacing-500\` |
+| idle text | \`--color-secondary-fill\` |
+| idle hover / press | \`--color-tonal-secondary-overlay-hover\` / \`--color-tonal-secondary-overlay-press\`, text \`--color-content-on-tonal-secondary\` |
+| selected | \`--color-tonal-overlay\`, \`--color-content-on-tonal\` |
+| selected hover / press | \`--color-tonal-overlay-hover\` / \`--color-tonal-overlay-press\` |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
+| focus | \`--border-width-200\`, \`--color-primary-fill\`, \`--radius-100\` |
 | checkbox | reused Checkbox token recipe |
 
 Figma intrinsic geometry is a 36px row with 16px slot icons. Both variations

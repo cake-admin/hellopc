@@ -38,10 +38,10 @@ named "Feedback: thumbs up" (or "thumbs down", "no rating").
 
 | Part | Tokens |
 | --- | --- |
-| Selected thumb | fill + stroke \`--color-primary-primary\` |
+| Selected thumb | fill + stroke \`--color-primary-fill\` |
 | Unselected thumb | outline \`--color-rating-empty\` |
-| Size | 28px (\`sm\`) / 32px (\`lg\`), \`--space-050\` apart |
-| Label | \`--color-text-icon-primary\`; \`sm\` \`--type-size-caption\` regular, \`lg\` \`--type-size-subject\` medium; \`--space-100\` from the thumbs |
+| Size | 28px (\`sm\`) / 32px (\`lg\`), \`--spacing-050\` apart |
+| Label | \`--color-content-primary\`; \`sm\` \`--type-size-caption\` regular, \`lg\` \`--type-size-subject\` medium; \`--spacing-100\` from the thumbs |
 
 ## Accessibility
 

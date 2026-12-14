@@ -81,12 +81,12 @@ const [view, setView] = useState('grid');
 
 | Part | Tokens |
 | --- | --- |
-| track (primary) | \`--color-primary-primary-overlay\`, \`--radius-1000\` |
-| track (secondary) | \`--color-secondary-secondary-overlay\`, \`--radius-1000\` |
-| track inset | \`--space-025\` (2px) at \`md\`; flush at \`sm\` (per Figma) |
-| segment gap | \`--space-025\` (2px) |
-| selected (primary) | **Button** \`fill\`/\`primary\` → \`--color-primary-primary\` + \`--color-text-icon-on-primary\` |
-| selected (secondary) | **Button** \`fill\`/\`secondary\` → \`--color-secondary-secondary\` + \`--color-text-icon-inverse\` |
+| track (primary) | \`--color-primary-overlay\`, \`--radius-1000\` |
+| track (secondary) | \`--color-secondary-overlay\`, \`--radius-1000\` |
+| track inset | \`--spacing-025\` (2px) at \`md\`; flush at \`sm\` (per Figma) |
+| segment gap | \`--spacing-025\` (2px) |
+| selected (primary) | **Button** \`fill\`/\`primary\` → \`--color-primary-fill\` + \`--color-content-on-primary\` |
+| selected (secondary) | **Button** \`fill\`/\`secondary\` → \`--color-secondary-fill\` + \`--color-content-inverse\` |
 | unselected | **Button** \`ghost\` — transparent, label in the intent's color |
 | selected elevation | \`--elevation-0\` (Figma \`elevation/0\`) |
 | segment sizing | Button/IconButton \`sm\` (32px) and \`md\` (40px) |
@@ -94,9 +94,9 @@ const [view, setView] = useState('grid');
 On dark (\`data-theme="dark.a"\`) and Windows HCT (\`data-theme="win hct"\`),
 overlay washes collapse or sit too close to the canvas. The track keeps a
 \`--color-stroke-border\` inset edge; HCT swaps the track fill to
-\`--color-surfaces-container\` so ghost labels stay readable. Unselected hover
-uses \`--color-surfaces-inverse-container\` + \`--color-text-icon-inverse\` with a
-\`--color-primary-primary\` edge (same spirit as Dropdown), and selected segments
+\`--color-surface-container\` so ghost labels stay readable. Unselected hover
+uses \`--color-surface-inverse-container\` + \`--color-content-inverse\` with a
+\`--color-primary-fill\` edge (same spirit as Dropdown), and selected segments
 keep a primary edge when elevation shadows flatten.
 
 Two notes on the reuse:
@@ -105,8 +105,8 @@ Two notes on the reuse:
   button *without* the link underline, so \`underline\` is now a documented
   **Button** prop rather than another private fork. The switcher passes
   \`underline={false}\` — the track already makes it obvious these are controls.
-- Figma colors the unselected secondary label \`--color-surfaces-inverse-container\`
-  (#121318) while hello pc's ghost/secondary Button uses \`--color-secondary-secondary\`
+- Figma colors the unselected secondary label \`--color-surface-inverse-container\`
+  (#121318) while hello pc's ghost/secondary Button uses \`--color-secondary-fill\`
   (#282626). Both read as near-black; the Button token is kept so the switcher
   stays consistent with every other ghost button. Worth reconciling in Figma.
 
@@ -275,9 +275,9 @@ export const Controlled: Story = {
         />
         <div
           style={{
-            padding: 'var(--space-300)',
+            padding: 'var(--spacing-300)',
             borderRadius: 'var(--radius-300)',
-            background: 'var(--color-surfaces-on-container-high)',
+            background: 'var(--color-surface-on-container-high)',
             fontFamily: 'var(--font-family)',
             fontSize: 'var(--type-size-body)',
           }}

@@ -40,20 +40,20 @@ echarts.use([
 const ChartGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  margin-top: var(--space-400);
+  margin-top: var(--spacing-400);
 `;
 
 const ChartCard = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-150);
+  gap: var(--spacing-150);
   min-width: 0;
-  padding: var(--space-200);
+  padding: var(--spacing-200);
   border-radius: var(--radius-200);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  background: var(--color-surfaces-on-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container);
   box-sizing: border-box;
 `;
 
@@ -63,7 +63,7 @@ const ChartTitle = styled.span`
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const ChartHost = styled.div`

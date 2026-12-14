@@ -20,9 +20,9 @@ export type HeroCardAlign = 'start' | 'center';
 const Root = styled.div<{ $align: HeroCardAlign }>`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   /* p-32 from Figma 183:11829 */
-  padding: var(--space-600);
+  padding: var(--spacing-600);
   align-items: ${(p) => (p.$align === 'center' ? 'center' : 'flex-start')};
   text-align: ${(p) => (p.$align === 'center' ? 'center' : 'left')};
   font-family: var(--font-family);
@@ -31,7 +31,7 @@ const Root = styled.div<{ $align: HeroCardAlign }>`
 const Header = styled.div<{ $align: HeroCardAlign }>`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   align-items: ${(p) => (p.$align === 'center' ? 'center' : 'flex-start')};
 `;
@@ -39,8 +39,8 @@ const Header = styled.div<{ $align: HeroCardAlign }>`
 const LeadingRow = styled.div<{ $align: HeroCardAlign }>`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
-  color: var(--color-text-icon-primary);
+  gap: var(--spacing-100);
+  color: var(--color-content-primary);
   ${(p) => (p.$align === 'center' ? 'justify-content: center;' : 'width: 100%;')}
 `;
 
@@ -60,7 +60,7 @@ const Leading = styled.span`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Title = styled.h2`
@@ -71,13 +71,13 @@ const Title = styled.h2`
   /* Figma bold.42 tracking; no token carries letter-spacing. */
   letter-spacing: -0.6px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Body = styled.div<{ $align: HeroCardAlign }>`
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
   width: 100%;
   align-items: ${(p) => (p.$align === 'center' ? 'center' : 'flex-start')};
 `;
@@ -87,7 +87,7 @@ const bodyText = css`
   width: 100%;
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 /** Primary body — 20px (Figma regular.20.title). */
@@ -107,7 +107,7 @@ const Sub = styled.p`
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 /* `title` is redeclared as a ReactNode, so the DOM's `title?: string` (the

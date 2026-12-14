@@ -81,10 +81,10 @@ export const SoundPlayerProvider = ({ children }) => {
 const Preview = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   min-width: 0;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
 `;
 
 /* The wave sits on the card's own surface token, so it re-themes with the card
@@ -96,11 +96,11 @@ const WaveformSurface = styled.div`
   height: 56px;
   min-width: 0;
   overflow: hidden;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
 `;
 
 const ErrorWrap = styled.div`
-  margin-top: var(--space-100);
+  margin-top: var(--spacing-100);
 `;
 
 /**

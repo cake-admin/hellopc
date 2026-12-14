@@ -57,15 +57,15 @@ const Root = styled.div<{ $error: boolean }>`
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   width: ${WIDTH}px;
   max-width: 100%;
-  padding: var(--space-200);
+  padding: var(--spacing-200);
   border-radius: var(--radius-300);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   box-shadow: var(--elevation-0);
-  border: var(--stroke-100) solid
-    ${(p) => (p.$error ? 'var(--color-error-error)' : 'var(--color-stroke-border)')};
+  border: var(--border-width-100) solid
+    ${(p) => (p.$error ? 'var(--color-error-fill)' : 'var(--color-stroke-border)')};
   font-family: var(--font-family);
 `;
 
@@ -78,9 +78,9 @@ const TypeTile = styled.span<{ $error: boolean; $segment: AiSegment }>`
   height: ${TYPE_TILE}px;
   border-radius: var(--radius-200);
   /* Ready/Uploading: segment surface gradient + flat glyph; Error: neutral tile, error glyph. */
-  background: ${(p) => (p.$error ? 'var(--color-surfaces-on-container)' : aiGradient(p.$segment, 'surface'))};
+  background: ${(p) => (p.$error ? 'var(--color-surface-on-container)' : aiGradient(p.$segment, 'surface'))};
   color: ${(p) =>
-    p.$error ? 'var(--color-text-icon-error-on-surface-icon)' : aiVar(p.$segment, 'flat')};
+    p.$error ? 'var(--color-content-error-icon)' : aiVar(p.$segment, 'flat')};
 
   & > svg {
     width: ${TYPE_GLYPH}px;
@@ -102,7 +102,7 @@ const Name = styled.span`
   white-space: nowrap;
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Details = styled.span<{ $error: boolean }>`
@@ -113,8 +113,8 @@ const Details = styled.span<{ $error: boolean }>`
   font-weight: var(--font-weight-regular);
   color: ${(p) =>
     p.$error
-      ? 'var(--color-text-icon-error-on-surface-text-destructive-btn)'
-      : 'var(--color-text-icon-secondary)'};
+      ? 'var(--color-content-error-text)'
+      : 'var(--color-content-secondary)'};
 `;
 
 /**

@@ -26,7 +26,7 @@ const STATUS_ICON: Record<ToastStatus, ModalIconType> = {
 };
 
 const slideIn = keyframes`
-  from { opacity: 0; transform: translateY(var(--space-100)); }
+  from { opacity: 0; transform: translateY(var(--spacing-100)); }
   to { opacity: 1; transform: translateY(0); }
 `;
 
@@ -53,12 +53,12 @@ const Root = styled(RadixToast.Root)<{ $variant: ToastVariant; $layout: ToastLay
      dark.a), and every part uses its color/inverse/* twin.
 
      Figma "win.htc.border": a REAL border in
-     --color-inverse-stroke-border-zero-win-hct (fully transparent in
+     --color-inverse-stroke-border-hidden (fully transparent in
      light/dark, white in win hct). Under Windows High Contrast /
      forced-colors the system repaints borders (and strips box-shadows
      entirely), so this is what gives the surface an edge in that mode. */
-  border: var(--stroke-100) solid var(--color-inverse-stroke-border-zero-win-hct);
-  background: var(--color-inverse-surfaces-container-blur);
+  border: var(--border-width-100) solid var(--color-inverse-stroke-border-hidden);
+  background: var(--color-inverse-surface-container-blur);
 
   /* Pop-out floats: background blur + elevation. Inline is the same inverse
      surface, flush — no blur, no shadow. */
@@ -96,33 +96,33 @@ const Row = styled.div`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
-  padding: var(--space-300) var(--space-300) var(--space-300) var(--space-500);
+  padding: var(--spacing-300) var(--spacing-300) var(--spacing-300) var(--spacing-500);
 `;
 
 const Content = styled.div`
   display: flex;
   flex: 1 1 0%;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
 /** Status glyph colors on the inverse surface (Figma color/inverse/*). */
 const INVERSE_ICON_COLOR: Record<ToastStatus, string> = {
-  info: 'var(--color-inverse-info-info)',
-  success: 'var(--color-inverse-success-success)',
-  warning: 'var(--color-inverse-warning-warn)',
-  error: 'var(--color-inverse-error-error)',
-  neutral: 'var(--color-inverse-text-icon-primary)',
+  info: 'var(--color-inverse-info-fill)',
+  success: 'var(--color-inverse-success-fill)',
+  warning: 'var(--color-inverse-warning-fill)',
+  error: 'var(--color-inverse-error-fill)',
+  neutral: 'var(--color-inverse-content-primary)',
 };
 
 /* Cancel ModalIcon's 4px state-layer inset — Toast's icon slot is a tight
    24×24 (Figma 108:5974 / 109:6541), unlike Modal's 32×32 leading control.
    The color override swaps ModalIcon's status color for its inverse twin. */
 const StatusIcon = styled(ModalIcon)<{ $status: ToastStatus }>`
-  margin: calc(-1 * var(--space-050));
+  margin: calc(-1 * var(--spacing-050));
   color: ${(p) => INVERSE_ICON_COLOR[p.$status]};
 `;
 
@@ -142,16 +142,16 @@ const Layout = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
 `;
 
 const ContentRow = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
   width: 100%;
 `;
 
@@ -159,7 +159,7 @@ const IconAndText = styled.div`
   display: flex;
   flex: 1 1 0%;
   align-items: flex-start;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-width: 0;
 `;
 
@@ -168,7 +168,7 @@ const ComplexMeta = styled.div`
   flex: 1 1 0%;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-075);
+  gap: var(--spacing-075);
   min-width: 0;
 `;
 
@@ -176,16 +176,16 @@ const Footer = styled.div`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   /* Indent past the 24px icon + 16px gap so actions/metadata align under the
      text column, not the icon. */
-  padding-left: var(--space-700);
+  padding-left: var(--spacing-700);
 `;
 
 const Metadata = styled.span`
   flex: 1 1 0%;
-  color: var(--color-inverse-text-icon-secondary);
+  color: var(--color-inverse-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
@@ -197,13 +197,13 @@ const Actions = styled.div`
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const Title = styled(RadixToast.Title)`
   width: 100%;
   margin: 0;
-  color: var(--color-inverse-text-icon-primary);
+  color: var(--color-inverse-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
@@ -216,7 +216,7 @@ const Description = styled(RadixToast.Description)<{ $layout: ToastLayout }>`
   width: 100%;
   margin: 0;
   color: ${(p) =>
-    p.$layout === 'complex' ? 'var(--color-inverse-text-icon-secondary)' : 'var(--color-inverse-text-icon-primary)'};
+    p.$layout === 'complex' ? 'var(--color-inverse-content-secondary)' : 'var(--color-inverse-content-primary)'};
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -229,7 +229,7 @@ const TopBtns = styled.div`
   flex: none;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 /* `onPause`/`onResume` are omitted with `title`: the DOM declares them as media

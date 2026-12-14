@@ -65,16 +65,16 @@ control is **IconButton**.
 
 | Part | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-on-container-high\`, \`--radius-400\` (24px) |
+| surface | \`--color-surface-on-container-high\`, \`--radius-400\` (24px) |
 | drop shadow | \`--elevation-0\` (Figma \`elevation/0\`) |
-| status icon | \`--color-info-info\`, \`--color-success-success\`, \`--color-warning-warn\`, \`--color-error-error\`, \`--color-text-icon-primary\` (neutral) |
-| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| description | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-secondary\` |
-| unread "New" | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-error-error\` |
-| timestamp | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-secondary\` |
-| structure padding / gap | \`--space-300\` (16px) padding, \`--space-300\` between the content row and footer |
-| content gaps | \`--space-300\` (16px) icon↔text, \`--space-600\` (32px) text↔close, \`--space-075\` (6px) title↔description |
-| footer | \`--space-700\` (40px) indent (icon width + gap), \`--space-050\` (4px) within the meta line, \`--space-100\` (8px) between actions |
+| status icon | \`--color-info-fill\`, \`--color-success-fill\`, \`--color-warning-fill\`, \`--color-error-fill\`, \`--color-content-primary\` (neutral) |
+| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-content-primary\` |
+| description | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-secondary\` |
+| unread "New" | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-error-fill\` |
+| timestamp | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-secondary\` |
+| structure padding / gap | \`--spacing-300\` (16px) padding, \`--spacing-300\` between the content row and footer |
+| content gaps | \`--spacing-300\` (16px) icon↔text, \`--spacing-600\` (32px) text↔close, \`--spacing-075\` (6px) title↔description |
+| footer | \`--spacing-700\` (40px) indent (icon width + gap), \`--spacing-050\` (4px) within the meta line, \`--spacing-100\` (8px) between actions |
 
 Figma draws the card at 400px, but that truncates a normal message; the card
 maxes at **480px** (matching the Toast-complex sibling) and fills whatever

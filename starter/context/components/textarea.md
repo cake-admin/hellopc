@@ -34,7 +34,7 @@ Also accepts all `React.TextareaHTMLAttributes<HTMLTextAreaElement>` props.
 
 ## Design tokens used
 
-`--color-surfaces-on-container-high`, `--stroke-100`, `--color-stroke-border`, `--radius-200`, `--space-100`, `--space-200`, `--color-surfaces-on-container`, `--color-stroke-border-high`, `--color-surfaces-container`, `--stroke-150`, `--color-primary-primary`, `--color-success-success-overlay`, `--color-error-error-overlay`, `--color-success-success`, `--color-error-error`, `--color-disabled-disabled`, `--color-disabled-disabled-inverse`, `--type-size-body`, `--color-text-icon-primary`, `--color-text-icon-secondary`, `--space-050`
+`--color-surface-on-container-high`, `--border-width-100`, `--color-stroke-border`, `--radius-200`, `--spacing-100`, `--spacing-200`, `--color-surface-on-container`, `--color-stroke-border-high`, `--color-surface-container`, `--border-width-150`, `--color-primary-fill`, `--color-success-overlay`, `--color-error-overlay`, `--color-success-fill`, `--color-error-fill`, `--color-disabled-fill`, `--color-disabled-fill-inverse`, `--type-size-body`, `--color-content-primary`, `--color-content-secondary`, `--spacing-050`
 
 ## Accessibility
 

@@ -11,8 +11,8 @@ const Body = ({ children }: { children: React.ReactNode }) => (
     style={{
       display: 'flex',
       flexDirection: 'column',
-      gap: 'var(--space-200)',
-      padding: 'var(--space-500)',
+      gap: 'var(--spacing-200)',
+      padding: 'var(--spacing-500)',
       fontFamily: 'var(--font-family)',
     }}
   >
@@ -23,22 +23,22 @@ const Body = ({ children }: { children: React.ReactNode }) => (
 /** Representative card content used across the examples. */
 const SampleContent = (
   <Body>
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-200)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--spacing-200)' }}>
       <span
         style={{
           fontSize: 'var(--type-size-subject)',
           fontWeight: 'var(--font-weight-bold)',
-          color: 'var(--color-text-icon-primary)',
+          color: 'var(--color-content-primary)',
         }}
       >
         Project Atlas
       </span>
       <Badge color="green">Active</Badge>
     </div>
-    <p style={{ margin: 0, fontSize: 'var(--type-size-body)', color: 'var(--color-text-icon-secondary)', lineHeight: 1.4 }}>
+    <p style={{ margin: 0, fontSize: 'var(--type-size-body)', color: 'var(--color-content-secondary)', lineHeight: 1.4 }}>
       A shared workspace for the platform team. Twelve members, three open reviews.
     </p>
-    <div style={{ display: 'flex', gap: 'var(--space-100)' }}>
+    <div style={{ display: 'flex', gap: 'var(--spacing-100)' }}>
       <Button size="sm" variant="tonal" intent="secondary">Details</Button>
       <Button size="sm">Open</Button>
     </div>
@@ -55,7 +55,7 @@ const meta = {
         component: `
 An elevated surface that frames a slot of content (Figma \`&Card\`, node
 182:11794). Card is a container and nothing more: a 24px-rounded
-\`--color-surfaces-container\` surface that lifts off the page with a token drop
+\`--color-surface-container\` surface that lifts off the page with a token drop
 shadow and clips its content to the rounded corners. What goes inside is yours —
 plain content, or the card templates that slot in.
 
@@ -81,7 +81,7 @@ import { Card } from '@/hellopc/components/Card';
 
 // content brings its own padding
 <Card>
-  <div style={{ padding: 'var(--space-500)' }}>…</div>
+  <div style={{ padding: 'var(--spacing-500)' }}>…</div>
 </Card>
 
 // reserved for a future raised/floating treatment (currently == low)
@@ -90,7 +90,7 @@ import { Card } from '@/hellopc/components/Card';
 // edge-to-edge media (the flush slot + overflow:hidden clip it to the corners)
 <Card>
   <img src="cover.jpg" alt="" style={{ width: '100%', display: 'block' }} />
-  <div style={{ padding: 'var(--space-500)' }}>…</div>
+  <div style={{ padding: 'var(--spacing-500)' }}>…</div>
 </Card>
 \`\`\`
 
@@ -98,7 +98,7 @@ import { Card } from '@/hellopc/components/Card';
 
 | Part | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-container\` |
+| surface | \`--color-surface-container\` |
 | corner radius | \`--radius-400\` (24px) |
 | elevation · low, high | \`--elevation-0\` (Figma \`elevation/0\`, resting) |
 | clipping | \`overflow: hidden\` (media bleeds to the rounded corners) |
@@ -188,7 +188,7 @@ export const FlushMedia: Story = {
           style={{
             height: 140,
             background:
-              'linear-gradient(135deg, var(--color-primary-primary), var(--color-tonal-tonal))',
+              'linear-gradient(135deg, var(--color-primary-fill), var(--color-tonal-fill))',
           }}
         />
         {SampleContent}
@@ -207,7 +207,7 @@ export const AllVariants: Story = {
     <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
       <div style={{ width: 280 }}>
         <Card elevation="low">
-          <div style={{ height: 100, background: 'var(--color-surfaces-on-container)' }} />
+          <div style={{ height: 100, background: 'var(--color-surface-on-container)' }} />
           {SampleContent}
         </Card>
       </div>

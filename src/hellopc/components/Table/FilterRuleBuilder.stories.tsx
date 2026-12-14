@@ -74,10 +74,10 @@ dropped); Esc or an outside click cancels. The trigger follows the scope: an
 
 | Part | Tokens |
 | --- | --- |
-| panel | \`--color-surfaces-container\`, \`--stroke-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px), \`--elevation-3\` |
-| panel padding / section gap | \`--space-300\` (16px) |
-| rule rows / row gap | \`--space-100\` (8px) |
-| title | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
+| panel | \`--color-surface-container\`, \`--border-width-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px), \`--elevation-3\` |
+| panel padding / section gap | \`--spacing-300\` (16px) |
+| rule rows / row gap | \`--spacing-100\` (8px) |
+| title | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-content-primary\` |
 | "Show rows that match" | \`--type-size-body\`, \`--font-weight-regular\` |
 | selects | **Dropdown** \`size="sm"\` (32px) — match 128px, field 160px, operator 140px |
 | value | **TextInput** \`size="sm"\` |
