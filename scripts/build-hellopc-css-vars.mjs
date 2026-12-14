@@ -177,13 +177,12 @@ const winHctPalettes = allWinHct
     return `/* Windows contrast theme: ${hctLabel(key)} */\n${selector} {\n${paletteLines(palette)}\n}`;
   })
   .join('\n\n');
-const winHctSystemPalette = `/* Same specificity as the palettes above (and later in the file), so
-   live system colors win whichever data-win-hct the provider wrote. */
+const winHctSystemPalette = `/* !important so live system colors win over every palette rule, including
+   the default Aquatic selector and nested data-win-hct scopes. */
 @media (forced-colors: active) {
   [data-theme='win hct'],
-  [data-win-hct][data-theme='win hct'],
-  [data-win-hct] [data-theme='win hct'] {
-${paletteLines(CSS_SYSTEM_COLORS).replace(/^/gm, '  ')}
+  [data-win-hct] {
+${paletteLines(CSS_SYSTEM_COLORS).replace(/: (.*);$/gm, ': $1 !important;').replace(/^/gm, '  ')}
   }
 }`;
 

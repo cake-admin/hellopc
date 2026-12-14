@@ -94,6 +94,8 @@ export const themes: Record<ThemeMode, CakeTheme> = {
 
 export type CakeTheme = ReturnType<typeof makeTheme>;
 
-// win hct is a dark-canvas theme, so treat it as dark for any luminance-based
-// UI decisions (e.g. syntax-highlight themes, image treatments).
-export const isDarkMode = (mode: ThemeMode) => mode !== 'light.a';
+// For luminance-based UI decisions (e.g. syntax-highlight themes, image
+// treatments). Aquatic, Dusk and Night sky have dark windows; Desert is light.
+// 'system' can't be known from JS here and counts as dark, as before.
+export const isDarkMode = (mode: ThemeMode, winHct?: WinHctTheme) =>
+  mode === 'dark.a' || (mode === 'win hct' && winHct !== 'desert');

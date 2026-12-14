@@ -298,7 +298,9 @@ export interface CoachMarkSurfaceProps extends Omit<React.HTMLAttributes<HTMLDiv
   secondaryActionLabel?: string;
   /** Primary Button label. Omit for a single "Got it" action. */
   primaryActionLabel?: string;
+  /** Secondary action. On `CoachMark`, leaving it out makes the button dismiss. */
   onSecondaryAction?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Primary action. On `CoachMark`, leaving it out makes the button dismiss. */
   onPrimaryAction?: React.MouseEventHandler<HTMLButtonElement>;
   /**
    * Arrow position (Figma `arrow`): the edge the arrow sits on, pointing at
@@ -556,6 +558,12 @@ export const CoachMark = React.forwardRef<HTMLDivElement, CoachMarkProps>(
             <CoachMarkSurface
               ref={ref}
               {...surfaceProps}
+              /* Default actions without a handler simply dismiss ("Got it").
+                 With a handler, the app decides (e.g. move to the next step). */
+              onSecondaryAction={
+                surfaceProps.onSecondaryAction ?? (() => setOpen(false))
+              }
+              onPrimaryAction={surfaceProps.onPrimaryAction ?? (() => setOpen(false))}
               arrow={arrow}
               titleId={titleId}
               bodyId={bodyId}

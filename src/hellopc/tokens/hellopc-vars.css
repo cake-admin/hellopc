@@ -1104,20 +1104,19 @@
   --win-hct-button-text: ButtonText;
 }
 
-/* Same specificity as the palettes above (and later in the file), so
-   live system colors win whichever data-win-hct the provider wrote. */
+/* !important so live system colors win over every palette rule, including
+   the default Aquatic selector and nested data-win-hct scopes. */
 @media (forced-colors: active) {
   [data-theme='win hct'],
-  [data-win-hct][data-theme='win hct'],
-  [data-win-hct] [data-theme='win hct'] {
-    --win-hct-window: Canvas;
-    --win-hct-window-text: CanvasText;
-    --win-hct-hotlight: LinkText;
-    --win-hct-gray-text: GrayText;
-    --win-hct-highlight: Highlight;
-    --win-hct-highlight-text: HighlightText;
-    --win-hct-button-face: ButtonFace;
-    --win-hct-button-text: ButtonText;
+  [data-win-hct] {
+    --win-hct-window: Canvas !important;
+    --win-hct-window-text: CanvasText !important;
+    --win-hct-hotlight: LinkText !important;
+    --win-hct-gray-text: GrayText !important;
+    --win-hct-highlight: Highlight !important;
+    --win-hct-highlight-text: HighlightText !important;
+    --win-hct-button-face: ButtonFace !important;
+    --win-hct-button-text: ButtonText !important;
   }
 }
 
