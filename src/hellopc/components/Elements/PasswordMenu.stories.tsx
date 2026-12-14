@@ -47,19 +47,19 @@ to a static status panel.
 
 | Part · state | Tokens |
 | --- | --- |
-| card | \`--color-surfaces-container\`, \`--radius-200\`, \`--elevation-3\` |
-| header / list | \`--space-300\` padding, \`--space-100\` stack gap |
-| card title | \`--font-family\`, \`--font-weight-medium\`, \`--type-size-body\`, \`--color-text-icon-primary\` |
+| card | \`--color-surface-container\`, \`--radius-200\`, \`--elevation-3\` |
+| header / list | \`--spacing-300\` padding, \`--spacing-100\` stack gap |
+| card title | \`--font-family\`, \`--font-weight-medium\`, \`--type-size-body\`, \`--color-content-primary\` |
 | progress track | \`--color-stroke-border\`, \`--radius-1000\` |
-| weak progress | \`--color-error-error\` |
-| medium progress | \`--color-warning-warn\` |
-| strong progress | \`--color-success-success\` |
-| divider | \`--stroke-100\`, \`--color-stroke-border\` |
-| requirement row | reused \`HelperString\`; \`--color-text-icon-primary\` text with \`--color-success-success\` / \`--color-error-error\` icon |
+| weak progress | \`--color-error-fill\` |
+| medium progress | \`--color-warning-fill\` |
+| strong progress | \`--color-success-fill\` |
+| divider | \`--border-width-100\`, \`--color-stroke-border\` |
+| requirement row | reused \`HelperString\`; \`--color-content-primary\` text with \`--color-success-fill\` / \`--color-error-fill\` icon |
 | optional external label | reused \`InputLabel\` token recipe |
 
 Figma intrinsic geometry is a 320px card, 12px progress track, and
-\`--space-050\` outer gap. The card floats over the field it annotates, so it
+\`--spacing-050\` outer gap. The card floats over the field it annotates, so it
 takes \`--elevation-3\` — the same overlay level as Dropdown and Menu.
 
 ## Accessibility

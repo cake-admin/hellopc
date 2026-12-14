@@ -15,7 +15,7 @@ const meta = {
 A single-line text field, **composed from the reusable form elements**:
 [Input Label](?path=/docs/elements-input-label--docs) above, the input box,
 and [Helper String](?path=/docs/elements-helper-string--docs) below — stacked
-with a \`--space-100\` label gap and a \`--space-050\` helper gap per the
+with a \`--spacing-100\` label gap and a \`--spacing-050\` helper gap per the
 Figma auto-layout. Use Textarea (future) for multi-line text.
 
 Every color, spacing, radius, and stroke value resolves from the hello pc design
@@ -47,18 +47,18 @@ helper via \`aria-describedby\`.
 
 | State | Field | Helper tone |
 | --- | --- | --- |
-| resting | \`--color-surfaces-on-container-high\` fill, \`--stroke-100\` \`--color-stroke-border\` | greyscale |
+| resting | \`--color-surface-on-container-high\` fill, \`--border-width-100\` \`--color-stroke-border\` | greyscale |
 | hover | border \`--color-stroke-border-high\` | greyscale |
-| typing (focus) | \`--color-surfaces-container\` fill, \`--stroke-150\` \`--color-primary-primary\` | info |
-| finished (has value) | \`--color-surfaces-container\` fill, \`--stroke-100\` \`--color-stroke-border\` | greyscale |
-| success | \`--color-success-success-overlay\` fill, \`--stroke-150\` \`--color-success-success\`; input text \`--color-text-icon-on-surface\` | success |
-| error | \`--color-error-error-overlay\` fill, \`--stroke-150\` \`--color-error-error\`; input text \`--color-text-icon-on-surface\` | error |
-| disabled | \`--color-disabled-disabled\` fill, no border; text/icons \`--color-disabled-disabled-inverse\` | disabled |
+| typing (focus) | \`--color-surface-container\` fill, \`--border-width-150\` \`--color-primary-fill\` | info |
+| finished (has value) | \`--color-surface-container\` fill, \`--border-width-100\` \`--color-stroke-border\` | greyscale |
+| success | \`--color-success-overlay\` fill, \`--border-width-150\` \`--color-success-fill\`; input text \`--color-content-on-surface\` | success |
+| error | \`--color-error-overlay\` fill, \`--border-width-150\` \`--color-error-fill\`; input text \`--color-content-on-surface\` | error |
+| disabled | \`--color-disabled-fill\` fill, no border; text/icons \`--color-disabled-fill-inverse\` | disabled |
 
 Shape is \`--radius-200\` (12px); heights are 40px (\`md\`, 24px slot icons) /
-32px (\`sm\`, 18px icons); paddings are \`--space-200\` box + \`--space-100\`
-inner text inset; slot icons sit in \`--color-text-icon-secondary\`; text is
-\`--type-size-body\` with \`--color-text-icon-placeholder\` placeholders.
+32px (\`sm\`, 18px icons); paddings are \`--spacing-200\` box + \`--spacing-100\`
+inner text inset; slot icons sit in \`--color-content-secondary\`; text is
+\`--type-size-body\` with \`--color-content-placeholder\` placeholders.
 
 ## Accessibility
 
@@ -66,7 +66,7 @@ inner text inset; slot icons sit in \`--color-text-icon-secondary\`; text is
   labelless field must get \`aria-label\` (passed through to the input).
 - The helper is wired via \`aria-describedby\`, so guidance and errors are
   announced with the field; \`status="error"\` also sets \`aria-invalid\`.
-- Focus is conveyed by the typing border (\`--stroke-150\` primary) — restyled,
+- Focus is conveyed by the typing border (\`--border-width-150\` primary) — restyled,
   never removed.
 - \`required\` renders the visible "(required)" suffix *and* sets the native
   attribute.
@@ -178,7 +178,7 @@ export const WithSlots: Story = {
       description: {
         story:
           'Leading and trailing slots inside the box — icons inherit ' +
-          '`--color-text-icon-secondary` and size to the field (24px / 18px).',
+          '`--color-content-secondary` and size to the field (24px / 18px).',
       },
     },
   },

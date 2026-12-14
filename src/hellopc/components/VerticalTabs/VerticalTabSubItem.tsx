@@ -10,10 +10,10 @@ import { Tabs as RadixTabs } from 'radix-ui';
  * the same roving-focus rail — with four deliberate differences taken from
  * Figma:
  *
- * 1. It indents to `--space-600` (32px) instead of `--space-300`.
+ * 1. It indents to `--spacing-600` (32px) instead of `--spacing-300`.
  * 2. It has **no** leading indicator; the indent conveys the nesting.
  * 3. Selected-at-rest carries no fill — just the bold accent label.
- * 4. Disabled paints a solid `--color-disabled-disabled` fill (the parent row
+ * 4. Disabled paints a solid `--color-disabled-fill` fill (the parent row
  *    stays transparent when disabled).
  *
  * Must be rendered inside `VerticalTabsList` within `VerticalTabs`.
@@ -27,16 +27,16 @@ const Trigger = styled(RadixTabs.Trigger)`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   height: ${ROW_HEIGHT}px;
   /* The 32px leading inset is what marks this row as nested. */
-  padding: var(--space-050) var(--space-100) var(--space-050) var(--space-600);
+  padding: var(--spacing-050) var(--spacing-100) var(--spacing-050) var(--spacing-600);
   border: none;
   appearance: none;
   border-radius: var(--radius-150);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -49,39 +49,39 @@ const Trigger = styled(RadixTabs.Trigger)`
 
   /* Not selected. */
   &:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
+    background: var(--color-tonal-secondary-overlay-press);
   }
   /* win hct paints the hover/press overlay solid white, so the unselected
      label switches to its on-overlay pair (same value as text-icon-primary
      in light and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-text-icon-on-tonal-secondary);
+    color: var(--color-content-on-tonal-secondary);
   }
 
   /* Selected: bold label; on-tonal when a tonal fill appears (HCT-safe). */
   &[data-state='active'] {
-    color: var(--color-primary-primary);
+    color: var(--color-primary-fill);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-hover);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-overlay-hover);
+    color: var(--color-content-on-tonal);
   }
   &[data-state='active']:active:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-press);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-overlay-press);
+    color: var(--color-content-on-tonal);
   }
 
   /* Figma gives the sub-item a solid disabled fill, where the parent row stays
      transparent. Kept faithful rather than normalised — see the docs page. */
   &:disabled {
     cursor: not-allowed;
-    background: var(--color-disabled-disabled);
-    color: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    color: var(--color-disabled-fill-inverse);
     font-weight: var(--font-weight-medium);
   }
 
@@ -89,8 +89,8 @@ const Trigger = styled(RadixTabs.Trigger)`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -33,7 +33,7 @@ const List = styled.ol`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-075);
+  gap: var(--spacing-075);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -50,7 +50,7 @@ const Separator = styled.li`
   flex: none;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   svg {
     width: 24px;
@@ -60,13 +60,13 @@ const Separator = styled.li`
 
 /** Shared crumb typography (Figma `&breadcrumb.link`). */
 const crumbType = `
-  padding: var(--space-050) 0;
+  padding: var(--spacing-050) 0;
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
   white-space: nowrap;
-  border-radius: var(--radius-50);
+  border-radius: var(--radius-050);
 `;
 
 /** Navigable crumbs are the hello pc `Link` at 16px (Figma 1.2
@@ -74,19 +74,19 @@ const crumbType = `
  *  crumb's vertical inset so every crumb shares one 30px row. */
 const CrumbLink = styled.span`
   display: inline-flex;
-  padding: var(--space-050) 0;
+  padding: var(--spacing-050) 0;
 `;
 
 /** A crumb with no destination — same type, no affordance. */
 const CrumbText = styled.span`
   ${crumbType}
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 /** The final crumb: the current page, plain primary text per Figma 1.2. */
 const CurrentCrumb = styled.span`
   ${crumbType}
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 export interface BreadcrumbItem {

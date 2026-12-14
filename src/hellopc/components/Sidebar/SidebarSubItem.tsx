@@ -12,14 +12,14 @@ import { Tabs as RadixTabs } from 'radix-ui';
  *
  * Differences from the parent row, all from Figma: it indents past the parent's
  * icon column, drops the leading icon, the indicator and the chevron, carries no
- * fill when selected at rest, and paints a solid `--color-disabled-disabled`
+ * fill when selected at rest, and paints a solid `--color-disabled-fill`
  * fill when disabled.
  *
  * Must be rendered inside `SidebarList` within `Sidebar`.
  */
 
 /* The leading inset aligns this label with the parent row's label:
-   --space-300 (row padding) + 24px icon + --space-300 (gap) = 56px.
+   --spacing-300 (row padding) + 24px icon + --spacing-300 (gap) = 56px.
 
    Figma states 54px, which would leave the two labels 2px out of alignment;
    that reads as a drafting artifact rather than intent, so the alignment is
@@ -32,15 +32,15 @@ const Trigger = styled(RadixTabs.Trigger)`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  padding: var(--space-200) var(--space-300) var(--space-200)
-    calc(var(--space-300) * 2 + ${PARENT_ICON_SIZE}px);
+  padding: var(--spacing-200) var(--spacing-300) var(--spacing-200)
+    calc(var(--spacing-300) * 2 + ${PARENT_ICON_SIZE}px);
   border: none;
   appearance: none;
   border-radius: var(--radius-150);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -53,37 +53,37 @@ const Trigger = styled(RadixTabs.Trigger)`
 
   /* Not selected. */
   &:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
+    background: var(--color-tonal-secondary-overlay-press);
   }
   /* win hct paints the hover/press overlay solid white, so the unselected
      label switches to its on-overlay pair (same value as text-icon-primary
      in light and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-text-icon-on-tonal-secondary);
+    color: var(--color-content-on-tonal-secondary);
   }
 
   /* Selected: the on-tonal bold label carries it — no fill at rest. */
   &[data-state='active'] {
-    color: var(--color-text-icon-on-tonal);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-hover);
+    background: var(--color-tonal-overlay-hover);
   }
   &[data-state='active']:active:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-press);
+    background: var(--color-tonal-overlay-press);
   }
 
   /* Figma gives the sub-item a solid disabled fill where the parent row stays
      transparent. Kept faithful rather than normalised — see the docs page. */
   &:disabled {
     cursor: not-allowed;
-    background: var(--color-disabled-disabled);
-    color: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    color: var(--color-disabled-fill-inverse);
     font-weight: var(--font-weight-medium);
   }
 
@@ -91,8 +91,8 @@ const Trigger = styled(RadixTabs.Trigger)`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 
   @media (prefers-reduced-motion: reduce) {

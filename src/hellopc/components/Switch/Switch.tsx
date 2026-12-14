@@ -21,7 +21,7 @@ const Thumb = styled(RadixSwitch.Thumb)`
   left: 3px;
   width: 18px;
   height: 18px;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   border-radius: var(--radius-1000);
   transition: left 150ms ease, width 150ms ease, background 150ms ease;
   will-change: left, width;
@@ -30,7 +30,7 @@ const Thumb = styled(RadixSwitch.Thumb)`
     left: 17px;
   }
   &[data-disabled] {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
   }
 `;
 
@@ -42,25 +42,25 @@ const Track = styled(RadixSwitch.Root)`
   height: 24px;
   flex-shrink: 0;
   border-radius: var(--radius-1000);
-  background: var(--color-secondary-secondary);
+  background: var(--color-secondary-fill);
   cursor: pointer;
   transition: background 150ms ease;
 
   &:hover {
-    background: var(--color-secondary-secondary-hover);
+    background: var(--color-secondary-fill-hover);
   }
   /* Pressed (off): track holds its default color — feedback is the thumb stretch. */
   &:active:not([data-disabled]) {
-    background: var(--color-secondary-secondary);
+    background: var(--color-secondary-fill);
   }
   &[data-state='checked'] {
-    background: var(--color-primary-primary);
+    background: var(--color-primary-fill);
   }
   &[data-state='checked']:hover {
-    background: var(--color-primary-primary-hover);
+    background: var(--color-primary-fill-hover);
   }
   &[data-state='checked']:active:not([data-disabled]) {
-    background: var(--color-primary-primary-press);
+    background: var(--color-primary-fill-press);
   }
 
   /* Pressed thumb stretch: 18 → 27px, anchored to the side it sits on
@@ -77,13 +77,13 @@ const Track = styled(RadixSwitch.Root)`
     content: '';
     position: absolute;
     inset: -4px;
-    border: var(--stroke-200) solid var(--color-primary-primary);
+    border: var(--border-width-200) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }
 
   &[data-disabled] {
-    background: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -91,14 +91,14 @@ const Track = styled(RadixSwitch.Root)`
 const Label = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: pointer;
 
   &:has([data-disabled]) {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     cursor: not-allowed;
   }
 `;

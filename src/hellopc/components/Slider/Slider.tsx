@@ -21,15 +21,15 @@ const Frame = styled.div`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   height: ${FRAME_HEIGHT}px;
-  padding: var(--space-100);
+  padding: var(--spacing-100);
   font-family: var(--font-family);
 `;
 
 const Endpoint = styled.span`
   flex-shrink: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   line-height: 1.35;
   letter-spacing: 0.2px;
@@ -37,8 +37,8 @@ const Endpoint = styled.span`
 `;
 
 const InputSlot = styled.div`
-  flex: 0 0 var(--space-900);
-  width: var(--space-900);
+  flex: 0 0 var(--spacing-900);
+  width: var(--spacing-900);
 `;
 
 const Control = styled(RadixSlider.Root)`
@@ -61,11 +61,11 @@ const Track = styled(RadixSlider.Track)<{ $discrete: boolean }>`
   flex: 1;
   height: ${TRACK_HEIGHT}px;
   overflow: hidden;
-  border-radius: var(--radius-50);
+  border-radius: var(--radius-050);
   background: var(--color-stroke-border);
 
   ${Control}[data-disabled] & {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
   }
 `;
 
@@ -73,16 +73,16 @@ const ActiveRange = styled(RadixSlider.Range)`
   position: absolute;
   height: 100%;
   border-radius: var(--radius-1000);
-  background: var(--color-primary-primary);
+  background: var(--color-primary-fill);
 
   ${Control}[data-disabled] & {
-    background: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill-inverse);
   }
 `;
 
 const Ticks = styled.span`
   position: absolute;
-  inset: 0 var(--stroke-100);
+  inset: 0 var(--border-width-100);
   z-index: 1;
   display: flex;
   align-items: center;
@@ -91,23 +91,23 @@ const Ticks = styled.span`
 `;
 
 const Tick = styled.span`
-  width: var(--space-025);
-  height: var(--space-025);
+  width: var(--spacing-025);
+  height: var(--spacing-025);
   border-radius: var(--radius-1000);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
 `;
 
 const Marker = styled.span`
   position: absolute;
-  top: calc(100% + var(--space-050));
+  top: calc(100% + var(--spacing-050));
   left: 50%;
   z-index: 2;
   display: none;
   transform: translateX(-50%);
-  padding: var(--space-050) var(--space-100);
+  padding: var(--spacing-050) var(--spacing-100);
   border-radius: var(--radius-1000);
-  background: var(--color-primary-primary);
-  color: var(--color-text-icon-on-primary);
+  background: var(--color-primary-fill);
+  color: var(--color-content-on-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-bold);
@@ -126,7 +126,7 @@ const Thumb = styled(RadixSlider.Thumb)`
   width: ${THUMB_SIZE}px;
   height: ${THUMB_SIZE}px;
   border-radius: var(--radius-1000);
-  background: var(--color-primary-primary);
+  background: var(--color-primary-fill);
   box-shadow: var(--elevation-0);
   cursor: grab;
 
@@ -145,7 +145,7 @@ const Thumb = styled(RadixSlider.Thumb)`
 
   &:hover::before,
   &:focus-visible::before {
-    background: var(--color-primary-primary-overlay-hover);
+    background: var(--color-primary-overlay-hover);
   }
 
   &:active {
@@ -153,7 +153,7 @@ const Thumb = styled(RadixSlider.Thumb)`
   }
 
   &:active::before {
-    background: var(--color-primary-primary-overlay-press);
+    background: var(--color-primary-overlay-press);
   }
 
   &:hover ${Marker},
@@ -163,7 +163,7 @@ const Thumb = styled(RadixSlider.Thumb)`
   }
 
   &[data-disabled] {
-    background: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill-inverse);
     box-shadow: none;
     cursor: not-allowed;
   }

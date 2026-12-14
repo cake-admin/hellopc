@@ -4,7 +4,7 @@ import styled from 'styled-components';
 const PrincipleGrid = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
 
   @media (max-width: 768px) {
@@ -15,9 +15,9 @@ const PrincipleGrid = styled.div`
 const PrincipleGrid3 = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  margin-top: var(--space-300);
+  margin-top: var(--spacing-300);
 
   @media (max-width: 1024px) {
     grid-template-columns: 1fr 1fr;
@@ -29,10 +29,10 @@ const PrincipleGrid3 = styled.div`
 `;
 
 const PrincipleCard = styled.div`
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  padding: var(--space-500) var(--space-600) var(--space-600);
+  padding: var(--spacing-500) var(--spacing-600) var(--spacing-600);
   display: flex;
   flex-direction: column;
   box-shadow: var(--elevation-0);
@@ -43,8 +43,8 @@ const PrincipleTitle = styled.span`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
-  color: var(--color-text-icon-primary);
-  margin-bottom: var(--space-050);
+  color: var(--color-content-primary);
+  margin-bottom: var(--spacing-050);
   font-family: var(--font-family);
 `;
 
@@ -53,17 +53,17 @@ const PrincipleText = styled.span`
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-regular);
   line-height: 1.4;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
 `;
 
 const Subhead = styled.h3`
-  margin: 0 0 var(--space-300);
+  margin: 0 0 var(--spacing-300);
   font-family: var(--font-family);
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const principles = [

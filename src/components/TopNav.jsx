@@ -35,12 +35,12 @@ const Bar = styled.header`
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: var(--space-300);
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  gap: var(--spacing-300);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
-  background: var(--color-surfaces-container);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
   font-family: var(--font-family);
 
   /* When Center is display:none it drops out of the grid — use 2 columns so
@@ -62,13 +62,13 @@ const Brand = styled(Link)`
   font-family: 'Rookery New', Rookery, var(--font-family);
   font-size: 2rem;
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   justify-self: start;
   line-height: 1;
 
   &:hover {
     text-decoration: none;
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 `;
 
@@ -81,7 +81,7 @@ const Center = styled.nav`
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
 
   @media (max-width: 960px) {
     display: none;
@@ -92,7 +92,7 @@ const Right = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   justify-self: end;
 `;
 
@@ -148,9 +148,9 @@ const navPillBase = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   height: 32px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border: none;
   border-radius: var(--radius-1000);
   font-family: var(--font-family);
@@ -170,26 +170,26 @@ const navPillBase = `
 const navPillHctHover = `
   :root[data-theme='win hct'] &:hover:not(.active),
   [data-theme='win hct'] &:hover:not(.active) {
-    background: var(--color-surfaces-inverse-container);
-    color: var(--color-text-icon-inverse);
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-primary-primary);
+    background: var(--color-surface-inverse-container);
+    color: var(--color-content-inverse);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
   }
 `;
 
 const NavLinkButton = styled(NavLink)`
   ${navPillBase}
   background: transparent;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
 
   &:hover {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
     text-decoration: none;
-    color: var(--color-primary-primary);
+    color: var(--color-primary-fill);
   }
 
   &.active {
-    background: var(--color-primary-primary);
-    color: var(--color-text-icon-on-primary);
+    background: var(--color-primary-fill);
+    color: var(--color-content-on-primary);
   }
 
   ${navPillHctHover}
@@ -199,12 +199,12 @@ const NavLinkButton = styled(NavLink)`
 const NavAnchorButton = styled.a`
   ${navPillBase}
   background: transparent;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
 
   &:hover {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
     text-decoration: none;
-    color: var(--color-primary-primary);
+    color: var(--color-primary-fill);
   }
 
   ${navPillHctHover}
@@ -219,7 +219,7 @@ const MobileToggle = styled.button`
   border: none;
   border-radius: var(--radius-200);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   cursor: pointer;
 
   @media (max-width: 960px) {
@@ -244,9 +244,9 @@ const MobileDrawer = styled.div`
     bottom: 0;
     z-index: 999;
     flex-direction: column;
-    gap: var(--space-100);
-    padding: var(--space-300);
-    background: var(--color-surfaces-canvas);
+    gap: var(--spacing-100);
+    padding: var(--spacing-300);
+    background: var(--color-surface-canvas);
     overflow-y: auto;
   }
 `;
@@ -254,9 +254,9 @@ const MobileDrawer = styled.div`
 const MobileSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
-  padding-bottom: var(--space-200);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  gap: var(--spacing-050);
+  padding-bottom: var(--spacing-200);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
 
   &:last-child {
     border-bottom: none;
@@ -264,24 +264,24 @@ const MobileSection = styled.div`
 `;
 
 const MobileLink = styled(NavLink)`
-  padding: var(--space-150) var(--space-200);
+  padding: var(--spacing-150) var(--spacing-200);
   border-radius: var(--radius-200);
   text-decoration: none;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
 
   &.active {
-    background: var(--color-tonal-tonal-lightest);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-fill-lightest);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-medium);
   }
 `;
 
 const MobileAnchor = styled.a`
-  padding: var(--space-150) var(--space-200);
+  padding: var(--spacing-150) var(--spacing-200);
   border-radius: var(--radius-200);
   text-decoration: none;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
 `;
 

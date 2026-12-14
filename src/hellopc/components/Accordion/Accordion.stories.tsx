@@ -9,7 +9,7 @@ import { Accordion, AccordionItem } from './Accordion';
  *  copy, matching the Figma content region. */
 const Subtitle = styled.p`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-medium);
@@ -85,16 +85,16 @@ import { Accordion, AccordionItem } from '@/hellopc/components/Accordion';
 
 | Part | Tokens |
 | --- | --- |
-| container | \`--color-surfaces-container\` surface, \`--stroke-100\` \`--color-stroke-border\` edge, \`--radius-400\` (24px) |
-| header row | \`--color-surfaces-container\` surface, \`--stroke-100\` \`--color-stroke-border\` bottom divider |
-| header inset / gap | \`--space-300\` (16px) block, \`--space-600\` (32px) inline; \`--space-300\` (16px) gap |
-| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| leading icon | 24px, \`--color-primary-primary\` |
-| chevron | 24px, \`--color-text-icon-primary\` |
-| content surface | \`--color-surfaces-on-container-high\`, \`--stroke-100\` \`--color-stroke-border\` bottom divider |
-| content inset / gap | \`--space-500\` (24px) top, \`--space-600\` (32px) bottom + sides; \`--space-100\` (8px) gap |
-| content text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-secondary\`, 0.2px tracking |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset on the trigger |
+| container | \`--color-surface-container\` surface, \`--border-width-100\` \`--color-stroke-border\` edge, \`--radius-400\` (24px) |
+| header row | \`--color-surface-container\` surface, \`--border-width-100\` \`--color-stroke-border\` bottom divider |
+| header inset / gap | \`--spacing-300\` (16px) block, \`--spacing-600\` (32px) inline; \`--spacing-300\` (16px) gap |
+| title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-content-primary\` |
+| leading icon | 24px, \`--color-primary-fill\` |
+| chevron | 24px, \`--color-content-primary\` |
+| content surface | \`--color-surface-on-container-high\`, \`--border-width-100\` \`--color-stroke-border\` bottom divider |
+| content inset / gap | \`--spacing-500\` (24px) top, \`--spacing-600\` (32px) bottom + sides; \`--spacing-100\` (8px) gap |
+| content text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-secondary\`, 0.2px tracking |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset on the trigger |
 
 The container maxes at 640px and fills narrower parents.
 
@@ -106,7 +106,7 @@ The container maxes at 640px and fills narrower parents.
 - Full keyboard support from the primitive: **Tab** to a header, **Enter** /
   **Space** to toggle, **Arrow** keys to move between headers, **Home** / **End**
   to the first / last.
-- The trigger keeps a visible \`:focus-visible\` ring (\`--color-primary-primary\`);
+- The trigger keeps a visible \`:focus-visible\` ring (\`--color-primary-fill\`);
   the chevron is \`aria-hidden\` since open state is already conveyed to AT.
 - The open/close animation is disabled under \`prefers-reduced-motion\`.
 - Disabled items reuse the native \`<button>\` \`disabled\` state, so they're

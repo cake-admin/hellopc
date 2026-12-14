@@ -70,10 +70,10 @@ const Tile = styled.span`
   box-sizing: border-box;
   width: 48px;
   height: 40px;
-  padding: var(--space-100);
+  padding: var(--spacing-100);
   border-radius: var(--radius-200);
   background: var(--color-control-fill);
-  box-shadow: inset 0 0 0 var(--stroke-100) var(--color-control-border);
+  box-shadow: inset 0 0 0 var(--border-width-100) var(--color-control-border);
   color: var(--color-control-on-fill);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-bold);
@@ -83,7 +83,7 @@ const Tile = styled.span`
 
 const Caption = styled.span`
   width: 100%;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
   /* Figma regular.12: 0.2px tracking (no tracking token). */
@@ -100,7 +100,7 @@ const Item = styled(RadixRadioGroup.Item)`
   flex: none;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 86px;
   margin: 0;
   padding: 0;
@@ -112,11 +112,11 @@ const Item = styled(RadixRadioGroup.Item)`
 
   &:hover:not([data-disabled]) ${Tile} {
     background: var(--color-control-fill-hover);
-    box-shadow: inset 0 0 0 var(--stroke-200) var(--color-control-border-hover);
+    box-shadow: inset 0 0 0 var(--border-width-200) var(--color-control-border-hover);
   }
   &:active:not([data-disabled]) ${Tile} {
     background: var(--color-control-fill-press);
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-control-border);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-control-border);
   }
 
   &[data-state='checked'] ${Tile} {
@@ -137,25 +137,25 @@ const Item = styled(RadixRadioGroup.Item)`
   }
   &[data-disabled] ${Tile} {
     background: var(--color-control-disabled-fill);
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-control-disabled-border);
-    color: var(--color-text-icon-disabled);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-control-disabled-border);
+    color: var(--color-content-disabled);
   }
   /* Selected + disabled (a locked answer) keeps a 2px ring so it still reads
      as the chosen value. */
   &[data-disabled][data-state='checked'] ${Tile} {
-    box-shadow: inset 0 0 0 var(--stroke-200) var(--color-text-icon-disabled);
+    box-shadow: inset 0 0 0 var(--border-width-200) var(--color-content-disabled);
   }
   &[data-disabled] ${Caption} {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
   }
 
   /* Focus keeps the current fill and adds a 3px ring hugging the tile. */
   &:focus-visible ${Tile}::after {
     content: '';
     position: absolute;
-    inset: calc(-1 * var(--stroke-300));
-    border: var(--stroke-300) solid var(--color-control-focus-ring);
-    border-radius: calc(var(--radius-200) + var(--stroke-300));
+    inset: calc(-1 * var(--border-width-300));
+    border: var(--border-width-300) solid var(--color-control-focus-ring);
+    border-radius: calc(var(--radius-200) + var(--border-width-300));
     pointer-events: none;
   }
 `;
@@ -165,7 +165,7 @@ const Item = styled(RadixRadioGroup.Item)`
 const Root = styled(RadixRadioGroup.Root)`
   display: inline-flex;
   align-items: flex-start;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   font-family: var(--font-family);
 `;
 
@@ -173,14 +173,14 @@ const Root = styled(RadixRadioGroup.Root)`
 const Scale = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
 `;
 
 /** 64px-tall vertical rule between N/A and the scale (Figma 16734:210). */
 const DividerSlot = styled.div`
   display: flex;
   align-self: center;
-  height: var(--space-900);
+  height: var(--spacing-900);
 `;
 
 const Option = ({ option, showCaption }: { option: RatingOption; showCaption: boolean }) => (

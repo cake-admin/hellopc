@@ -33,8 +33,8 @@ const Root = styled.tr`
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  background: var(--color-surfaces-on-container-low);
-  color: var(--color-text-icon-primary);
+  background: var(--color-surface-on-container-low);
+  color: var(--color-content-primary);
 `;
 
 const Cell = styled.td`
@@ -42,12 +42,12 @@ const Cell = styled.td`
   display: flex;
   flex: 1 0 0;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   min-width: 0;
   min-height: ${ROW_HEIGHT}px;
   /* py-8 pl-8 pr-16 from Figma 18237:182 */
-  padding: var(--space-100) var(--space-300) var(--space-100) var(--space-100);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-100) var(--spacing-300) var(--spacing-100) var(--spacing-100);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
   text-align: start;
 `;
 
@@ -55,7 +55,7 @@ const Cell = styled.td`
 const TitleGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   min-width: 0;
   font-family: var(--font-family);
   line-height: 1.35;
@@ -66,7 +66,7 @@ const Title = styled.span`
   font-weight: var(--font-weight-medium);
   /* Figma medium.14.body tracking; no token carries letter-spacing. */
   letter-spacing: 0.1px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -77,7 +77,7 @@ const Meta = styled.span`
   font-weight: var(--font-weight-regular);
   /* Figma regular.12 tracking; no token carries letter-spacing. */
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -97,7 +97,7 @@ const Spacer = styled.span`
 const Trailing = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   flex-shrink: 0;
 `;
 

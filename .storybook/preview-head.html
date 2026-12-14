@@ -50,8 +50,8 @@
    */
   html,
   body {
-    background: var(--color-surfaces-canvas) !important;
-    color: var(--color-text-icon-primary);
+    background: var(--color-surface-canvas) !important;
+    color: var(--color-content-primary);
   }
 
   .sbdocs-wrapper,
@@ -59,8 +59,8 @@
   .sbdocs-preview,
   .docs-story,
   .innerZoomElementWrapper {
-    background: var(--color-surfaces-canvas) !important;
-    color: var(--color-text-icon-primary);
+    background: var(--color-surface-canvas) !important;
+    color: var(--color-content-primary);
   }
 
   .sbdocs-content h1,
@@ -71,11 +71,11 @@
   .sbdocs-content li,
   .sbdocs-content td,
   .sbdocs-content th {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 
   .sbdocs-content a {
-    color: var(--color-primary-primary);
+    color: var(--color-primary-fill);
   }
 
   .sbdocs-content hr {
@@ -86,8 +86,8 @@
   .docblock-argstable-body,
   .docblock-argstable th,
   .docblock-argstable td {
-    background: var(--color-surfaces-container) !important;
-    color: var(--color-text-icon-primary) !important;
+    background: var(--color-surface-container) !important;
+    color: var(--color-content-primary) !important;
     border-color: var(--color-stroke-border) !important;
   }
 
@@ -96,15 +96,15 @@
   body,
   #storybook-root,
   #storybook-docs {
-    background: var(--color-surfaces-canvas) !important;
-    color: var(--color-text-icon-primary);
+    background: var(--color-surface-canvas) !important;
+    color: var(--color-content-primary);
   }
 
   .sbdocs .sbdocs-title,
   .sbdocs .sbdocs-preview,
   .docs-story {
-    background: var(--color-surfaces-canvas) !important;
-    color: var(--color-text-icon-primary);
+    background: var(--color-surface-canvas) !important;
+    color: var(--color-content-primary);
   }
 
   .sbdocs-preview {
@@ -122,12 +122,12 @@
     position: relative;
     display: block !important;
     overflow: hidden;
-    background: var(--color-surfaces-container) !important;
-    background-color: var(--color-surfaces-container) !important;
+    background: var(--color-surface-container) !important;
+    background-color: var(--color-surface-container) !important;
     border: 1px solid var(--color-stroke-border) !important;
     border-radius: 8px !important;
     box-shadow: none !important;
-    color: var(--color-text-icon-primary) !important;
+    color: var(--color-content-primary) !important;
   }
 
   /* Inner scroll/highlighter surfaces — never a second card. */
@@ -168,24 +168,24 @@
 
   /* Markdown <pre> that is not a Source wrapper: same surface, no extra border. */
   .sbdocs-content pre {
-    background: var(--color-surfaces-container) !important;
-    background-color: var(--color-surfaces-container) !important;
+    background: var(--color-surface-container) !important;
+    background-color: var(--color-surface-container) !important;
     border: none !important;
     box-shadow: none !important;
-    color: var(--color-text-icon-primary) !important;
+    color: var(--color-content-primary) !important;
   }
 
   .sbdocs-content pre code,
   .sbdocs-content pre.prismjs code,
   .sbdocs-content code:not([class*='language-']) {
     background: transparent !important;
-    color: var(--color-text-icon-primary) !important;
+    color: var(--color-content-primary) !important;
   }
 
   /* Inline code chips in prose / table cells. */
   .sbdocs-content :not(pre) > code {
-    background: var(--color-surfaces-on-container) !important;
-    color: var(--color-text-icon-primary) !important;
+    background: var(--color-surface-on-container) !important;
+    color: var(--color-content-primary) !important;
     border: 1px solid var(--color-stroke-border);
     border-radius: 4px;
     padding: 0.1em 0.35em;
@@ -195,30 +195,30 @@
   .sbdocs-content pre.prismjs .token.comment,
   .sbdocs-content pre.prismjs .token.prolog,
   .sbdocs-content pre.prismjs .token.doctype {
-    color: var(--color-text-icon-secondary) !important;
+    color: var(--color-content-secondary) !important;
   }
   .sbdocs-content pre.prismjs .token.punctuation,
   .sbdocs-content pre.prismjs .token.operator {
-    color: var(--color-text-icon-primary) !important;
+    color: var(--color-content-primary) !important;
   }
   .sbdocs-content pre.prismjs .token.tag,
   .sbdocs-content pre.prismjs .token.keyword,
   .sbdocs-content pre.prismjs .token.boolean,
   .sbdocs-content pre.prismjs .token.number {
-    color: var(--color-primary-primary) !important;
+    color: var(--color-primary-fill) !important;
   }
   .sbdocs-content pre.prismjs .token.attr-name,
   .sbdocs-content pre.prismjs .token.property,
   .sbdocs-content pre.prismjs .token.class-name {
-    color: var(--color-info-info) !important;
+    color: var(--color-info-fill) !important;
   }
   .sbdocs-content pre.prismjs .token.string,
   .sbdocs-content pre.prismjs .token.attr-value,
   .sbdocs-content pre.prismjs .token.char {
-    color: var(--color-success-success) !important;
+    color: var(--color-success-fill) !important;
   }
   .sbdocs-content pre.prismjs .token.function {
-    color: var(--color-warning-warn) !important;
+    color: var(--color-warning-fill) !important;
   }
 
   /* Markdown + props tables: kill zebra white rows. */
@@ -238,24 +238,24 @@
   .docblock-argstable td,
   .docblock-argstable tr:nth-of-type(2n),
   .docblock-argstable tr:nth-of-type(2n-1) {
-    background: var(--color-surfaces-container) !important;
-    background-color: var(--color-surfaces-container) !important;
-    color: var(--color-text-icon-primary) !important;
+    background: var(--color-surface-container) !important;
+    background-color: var(--color-surface-container) !important;
+    color: var(--color-content-primary) !important;
     border-color: var(--color-stroke-border) !important;
   }
 
   .sbdocs-content table th,
   .docblock-argstable th {
-    background: var(--color-surfaces-on-container) !important;
-    color: var(--color-text-icon-primary) !important;
+    background: var(--color-surface-on-container) !important;
+    color: var(--color-content-primary) !important;
   }
 
   /* Copy button on source panels — recolor only; ActionBar already owns
      the top+left seam. A full 1px box made it look like a second card. */
   .docblock-source button,
   .sbdocs-content pre button {
-    background: var(--color-surfaces-on-container) !important;
-    color: var(--color-text-icon-primary) !important;
+    background: var(--color-surface-on-container) !important;
+    color: var(--color-content-primary) !important;
     border-color: var(--color-stroke-border) !important;
   }
 
@@ -266,7 +266,7 @@
    */
   .sbdocs-toc--custom,
   .sbdocs-toc--custom .toc-wrapper {
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
   }
 
   .sbdocs-toc--custom > .toc-wrapper > .toc-list,
@@ -276,21 +276,21 @@
 
   .sbdocs-toc--custom .toc-list-item > a.toc-link,
   .sbdocs-toc--custom .toc-list-item > a {
-    color: var(--color-text-icon-secondary) !important;
+    color: var(--color-content-secondary) !important;
   }
 
   .sbdocs-toc--custom .toc-list-item.is-active-li > a.toc-link,
   .sbdocs-toc--custom .toc-list-item.is-active-li > a {
-    color: var(--color-primary-primary) !important;
+    color: var(--color-primary-fill) !important;
   }
 
   .sbdocs-toc--custom .toc-list-item::before {
-    border-left-color: var(--color-primary-primary) !important;
+    border-left-color: var(--color-primary-fill) !important;
   }
 
   .sbdocs-toc--custom p,
   .sbdocs-toc--custom [class*='Heading'] {
-    color: var(--color-text-icon-secondary) !important;
+    color: var(--color-content-secondary) !important;
   }
 </style>
 

@@ -10,18 +10,18 @@ const Trigger = styled(RadixTooltip.Trigger)`
   cursor: help;
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
 const Content = styled(RadixTooltip.Content)`
   z-index: 1100;
   box-sizing: border-box;
-  padding: var(--space-100) var(--space-200);
+  padding: var(--spacing-100) var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-inverse-container);
-  color: var(--color-text-icon-inverse);
+  background: var(--color-surface-inverse-container);
+  color: var(--color-content-inverse);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
@@ -40,7 +40,7 @@ const Content = styled(RadixTooltip.Content)`
   @keyframes tooltip-in {
     from {
       opacity: 0;
-      transform: translateY(var(--space-025));
+      transform: translateY(var(--spacing-025));
     }
     to {
       opacity: 1;

@@ -70,11 +70,11 @@ import { Avatar } from '@/hellopc/components/Avatar';
 
 | Part | Tokens |
 | --- | --- |
-| circle | \`--radius-1000\` (full), \`--color-primary-primary-overlay\` surface |
-| initials / glyph | \`--color-text-icon-primary-on-surface\`, \`--type-size-subject\` (16px), \`--font-weight-medium\` |
-| selected | \`--color-primary-primary\` fill, \`--color-text-icon-on-primary\` check |
-| presence dot | 8px, \`--color-success-success\`, \`--stroke-100\` ring in \`--color-surfaces-container\` |
-| focus ring | \`--stroke-300\` (3px) \`--color-primary-primary\`, \`--space-025\` offset |
+| circle | \`--radius-1000\` (full), \`--color-primary-overlay\` surface |
+| initials / glyph | \`--color-content-accent-primary\`, \`--type-size-subject\` (16px), \`--font-weight-medium\` |
+| selected | \`--color-primary-fill\` fill, \`--color-content-on-primary\` check |
+| presence dot | 8px, \`--color-success-fill\`, \`--border-width-100\` ring in \`--color-surface-container\` |
+| focus ring | \`--border-width-300\` (3px) \`--color-primary-fill\`, \`--spacing-025\` offset |
 
 Diameters (32 / 40 / 48px) and the glyph sizes inside them are intrinsic
 geometry from Figma 142:8305, cited in the source.

@@ -38,7 +38,7 @@ const InfoAction = (
       display: 'inline-flex',
       width: 24,
       height: 24,
-      color: 'var(--color-text-icon-secondary)',
+      color: 'var(--color-content-secondary)',
     }}
   >
     <Info width="100%" height="100%" strokeWidth={2} />
@@ -125,14 +125,14 @@ import { DataRow, DataCell } from '@/hellopc/components/Table';
 
 | Part | Tokens |
 | --- | --- |
-| row · default stripe | \`--color-surfaces-container\` |
-| row · inverse stripe | \`--color-surfaces-on-container-high\` |
-| row · hover | \`--color-surfaces-on-container\` + \`--elevation-0\` |
-| row · selected | \`--color-tonal-tonal-lightest\`, text \`--color-text-icon-on-surface\` |
-| row · disabled | \`--color-disabled-disabled\` bg, \`--color-disabled-disabled-inverse\` text |
-| cell rule | \`--stroke-100\` top/bottom, \`--color-stroke-border-low\` |
-| cell padding | \`--space-150\` (10px) × \`--space-100\` (8px) |
-| cell text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-primary\` (inherited from the row) |
+| row · default stripe | \`--color-surface-container\` |
+| row · inverse stripe | \`--color-surface-on-container-high\` |
+| row · hover | \`--color-surface-on-container\` + \`--elevation-0\` |
+| row · selected | \`--color-tonal-fill-lightest\`, text \`--color-content-on-surface\` |
+| row · disabled | \`--color-disabled-fill\` bg, \`--color-disabled-fill-inverse\` text |
+| cell rule | \`--border-width-100\` top/bottom, \`--color-stroke-border-low\` |
+| cell padding | \`--spacing-150\` (10px) × \`--spacing-100\` (8px) |
+| cell text | \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-primary\` (inherited from the row) |
 | selection control | **Checkbox** (Radix, own tokens) |
 | rail width / row height | 48px (intrinsic geometry, Figma 171:9843) |
 
@@ -227,7 +227,7 @@ export const Stripes: Story = {
 /**
  * The stateful treatments: a `selected` row (tonal highlight + checked box), a
  * default row (hover it for the Figma lift), and a `disabled` row. Selected uses
- * `--color-tonal-tonal-lightest`; disabled uses `--color-disabled-disabled`.
+ * `--color-tonal-fill-lightest`; disabled uses `--color-disabled-fill`.
  */
 export const States: Story = {
   parameters: { controls: { disable: true } },

@@ -64,7 +64,7 @@ const CARD_WIDTH = 320;
 const Root = styled.div`
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: ${CARD_WIDTH}px;
   max-width: 100%;
   font-family: var(--font-family);
@@ -73,7 +73,7 @@ const Root = styled.div`
 const Card = styled.section`
   overflow: hidden;
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   box-shadow: var(--elevation-3);
   /*
    * Figma's "surfaces/container blur" effect has a 90-radius blur. CSS's
@@ -86,8 +86,8 @@ const Card = styled.section`
 const Header = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
-  padding: var(--space-300);
+  gap: var(--spacing-100);
+  padding: var(--spacing-300);
 `;
 
 const Title = styled.h2`
@@ -97,7 +97,7 @@ const Title = styled.h2`
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Status = styled.p`
@@ -107,20 +107,20 @@ const Status = styled.p`
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Divider = styled.div`
-  height: var(--stroke-100);
+  height: var(--border-width-100);
   background: var(--color-stroke-border);
 `;
 
 const Requirements = styled.ul`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   margin: 0;
-  padding: var(--space-300);
+  padding: var(--spacing-300);
   list-style: none;
 `;
 
@@ -130,10 +130,10 @@ const Requirements = styled.ul`
  * success/error meaning.
  */
 const Requirement = styled(HelperString)<{ $met: boolean }>`
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   svg {
-    color: ${(p) => (p.$met ? 'var(--color-success-success)' : 'var(--color-error-error)')};
+    color: ${(p) => (p.$met ? 'var(--color-success-fill)' : 'var(--color-error-fill)')};
   }
 `;
 

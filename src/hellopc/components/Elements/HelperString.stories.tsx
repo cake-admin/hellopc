@@ -42,15 +42,15 @@ wires this automatically.
 
 | Tone | Text + icon |
 | --- | --- |
-| greyscale | \`--color-text-icon-secondary\` |
-| info | \`--color-info-info\` |
-| success | \`--color-success-success\` |
-| warning | \`--color-warning-warn\` |
-| error | \`--color-error-error\` |
-| disabled | \`--color-text-icon-disabled\` |
+| greyscale | \`--color-content-secondary\` |
+| info | \`--color-info-fill\` |
+| success | \`--color-success-fill\` |
+| warning | \`--color-warning-fill\` |
+| error | \`--color-error-fill\` |
+| disabled | \`--color-content-disabled\` |
 
 Text is \`--type-size-helper\` regular; icon is 16px and inherits the tone via
-\`currentColor\`; icon↔text and text↔counter gaps are \`--space-100\`. The
+\`currentColor\`; icon↔text and text↔counter gaps are \`--spacing-100\`. The
 counter uses the same tone color and the hello pc type (the Figma layer still
 carried a legacy non-hello pc counter style — corrected here, flagged to design).
 

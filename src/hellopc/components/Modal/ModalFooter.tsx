@@ -10,17 +10,17 @@ const Root = styled.div<{ $density: ModalFooterDensity; $divider: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   padding: ${(p) =>
     p.$density === 'compact'
-      ? 'var(--space-200) var(--space-300)'
-      : 'var(--space-300) var(--space-500)'};
-  background: var(--color-surfaces-container);
+      ? 'var(--spacing-200) var(--spacing-300)'
+      : 'var(--spacing-300) var(--spacing-500)'};
+  background: var(--color-surface-container);
   ${(p) =>
     p.$divider &&
     css`
-      border-top: var(--stroke-100) solid var(--color-stroke-border);
+      border-top: var(--border-width-100) solid var(--color-stroke-border);
     `}
 `;
 
@@ -33,8 +33,8 @@ const CheckboxSlot = styled.div`
 const CheckboxLabel = styled.label`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
-  color: var(--color-text-icon-secondary);
+  gap: var(--spacing-100);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -45,7 +45,7 @@ const CheckboxLabel = styled.label`
   cursor: pointer;
 
   &:has([data-disabled]) {
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     cursor: not-allowed;
   }
 `;
@@ -57,7 +57,7 @@ const Actions = styled.div`
   margin-left: auto;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 export interface ModalFooterProps extends React.HTMLAttributes<HTMLDivElement> {

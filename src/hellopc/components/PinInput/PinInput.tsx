@@ -19,14 +19,14 @@ import { InputLabel } from '../Elements/InputLabel';
  * 4px cell gaps, a 16px eye-action gap, and a 32px eye button.
  *
  * State model (matching the Figma variants):
- * - default: `--color-surfaces-on-container-high`, `--color-stroke-border`.
+ * - default: `--color-surface-on-container-high`, `--color-stroke-border`.
  * - hover: the cell borders raise to `--color-stroke-border-high`.
- * - typing: entered/current cells use a `--stroke-150`
- *   `--color-primary-primary` border.
+ * - typing: entered/current cells use a `--border-width-150`
+ *   `--color-primary-fill` border.
  * - selected (all digits entered): every cell uses the white container fill
  *   and primary border.
- * - disabled: `--color-disabled-disabled`, no border; label/helper/icon dim.
- * - error: `--stroke-150` `--color-error-error`; helper turns error.
+ * - disabled: `--color-disabled-fill`, no border; label/helper/icon dim.
+ * - error: `--border-width-150` `--color-error-fill`; helper turns error.
  *
  * The Figma `CircleFilled` glyph is represented by the browser's password
  * masking supplied through Radix's `type="password"` rather than a remote
@@ -42,7 +42,7 @@ type PinStatus = 'default' | 'error';
 const Root = styled.div`
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   font-family: var(--font-family);
 `;
 
@@ -50,38 +50,38 @@ const Root = styled.div`
 const FieldGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 const CodeRow = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const OtpRoot = styled(RadixOtp.Root)`
   display: flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 const cellStyles = ($status: PinStatus, $filled: boolean, $completed: boolean) => {
   if ($status === 'error') {
     return css`
-      border: var(--stroke-150) solid var(--color-error-error);
+      border: var(--border-width-150) solid var(--color-error-fill);
     `;
   }
 
   if ($completed) {
     return css`
-      background: var(--color-surfaces-container);
-      border: var(--stroke-150) solid var(--color-primary-primary);
+      background: var(--color-surface-container);
+      border: var(--border-width-150) solid var(--color-primary-fill);
     `;
   }
 
   if ($filled) {
     return css`
-      border: var(--stroke-150) solid var(--color-primary-primary);
+      border: var(--border-width-150) solid var(--color-primary-fill);
     `;
   }
 
@@ -96,11 +96,11 @@ const OtpInput = styled(RadixOtp.Input)<{
   box-sizing: border-box;
   width: ${CELL_WIDTH}px;
   height: ${CELL_HEIGHT}px;
-  padding: var(--space-100) var(--space-050);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-100) var(--spacing-050);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  color: var(--color-text-icon-primary);
+  background: var(--color-surface-on-container-high);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
@@ -120,14 +120,14 @@ const OtpInput = styled(RadixOtp.Input)<{
   ${(p) => cellStyles(p.$status, p.$filled, p.$completed)}
 
   &:focus-visible {
-    border: var(--stroke-150) solid
-      ${(p) => (p.$status === 'error' ? 'var(--color-error-error)' : 'var(--color-primary-primary)')};
+    border: var(--border-width-150) solid
+      ${(p) => (p.$status === 'error' ? 'var(--color-error-fill)' : 'var(--color-primary-fill)')};
   }
 
   &:disabled {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;

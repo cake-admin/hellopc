@@ -8,8 +8,8 @@ const TriggerLabel = ({ children }: { children: React.ReactNode }) => (
     style={{
       padding: '8px 12px',
       borderRadius: 8,
-      background: 'var(--color-surfaces-on-container)',
-      color: 'var(--color-text-icon-primary)',
+      background: 'var(--color-surface-on-container)',
+      color: 'var(--color-content-primary)',
       fontFamily: 'var(--font-family)',
     }}
   >
@@ -53,11 +53,11 @@ content; do not nest another button inside it.
 
 | Part | Tokens |
 | --- | --- |
-| inverse surface | \`--color-surfaces-inverse-container\` |
-| text | \`--color-text-icon-inverse\`, \`--font-family\`, \`--type-size-caption\`, \`--font-weight-regular\` |
-| padding / shape | \`--space-100\` vertical, \`--space-200\` horizontal, \`--radius-200\` |
+| inverse surface | \`--color-surface-inverse-container\` |
+| text | \`--color-content-inverse\`, \`--font-family\`, \`--type-size-caption\`, \`--font-weight-regular\` |
+| padding / shape | \`--spacing-100\` vertical, \`--spacing-200\` horizontal, \`--radius-200\` |
 | elevation | \`--elevation-2\` (Figma \`elevation/2\`) |
-| trigger focus ring | \`--stroke-200\`, \`--color-primary-primary\`, \`--space-025\` offset |
+| trigger focus ring | \`--border-width-200\`, \`--color-primary-fill\`, \`--spacing-025\` offset |
 
 ## Accessibility
 

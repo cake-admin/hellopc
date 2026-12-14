@@ -32,12 +32,12 @@ const Panel = styled.div`
   display: flex;
   flex-direction: column;
   /* py-8 from Figma 18259:1703 */
-  padding: var(--space-100) 0;
+  padding: var(--spacing-100) 0;
 `;
 
 /** Figma `search` — px-12 py-8. */
 const Search = styled.div`
-  padding: var(--space-100) var(--space-200);
+  padding: var(--spacing-100) var(--spacing-200);
 `;
 
 const Options = styled.div<{ $maxHeight?: number | string }>`
@@ -59,23 +59,23 @@ const Count = styled.span`
   /* Figma regular.12 tracking; no token carries letter-spacing. */
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   white-space: nowrap;
 `;
 
 const Empty = styled.p`
   margin: 0;
-  padding: var(--space-100) var(--space-200);
+  padding: var(--spacing-100) var(--spacing-200);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 /** Figma `footer` — px-12 py-8, gap-8. */
 const Footer = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
-  padding: var(--space-100) var(--space-200);
+  gap: var(--spacing-100);
+  padding: var(--spacing-100) var(--spacing-200);
 `;
 
 const Summary = styled.span`
@@ -85,7 +85,7 @@ const Summary = styled.span`
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   white-space: nowrap;
 `;
 

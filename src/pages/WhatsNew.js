@@ -15,7 +15,7 @@ const ROOKERY = "'Rookery New', Rookery, var(--font-family)";
 
 /**
  * Hero title on the wallpaper. Same ink mapping as Home/Resources:
- * white in light/dark, black in HCT (--color-text-icon-inverse flips wrong in dark.a).
+ * white in light/dark, black in HCT (--color-content-inverse flips wrong in dark.a).
  */
 const Page = styled.div`
   --page-on-media: #ffffff;
@@ -45,8 +45,8 @@ const Hero = styled.section`
   display: flex;
   align-items: flex-end;
   min-height: 200px;
-  padding-top: var(--space-200);
-  padding-bottom: var(--space-200);
+  padding-top: var(--spacing-200);
+  padding-bottom: var(--spacing-200);
   ${pageGutterX}
   box-sizing: border-box;
 `;
@@ -64,22 +64,22 @@ const HeroTitle = styled.h1`
 const Content = styled.section`
   flex: 1;
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   display: flex;
   flex-direction: column;
-  gap: var(--space-600);
+  gap: var(--spacing-600);
 `;
 
 const Intro = styled.div`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   max-width: 40rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const IntroText = styled.p`
@@ -88,13 +88,13 @@ const IntroText = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Feed = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   max-width: 48rem;
 `;
@@ -106,8 +106,8 @@ const Feed = styled.div`
 const CardInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
-  padding: var(--space-600);
+  gap: var(--spacing-300);
+  padding: var(--spacing-600);
   box-sizing: border-box;
   font-family: ${ROOKERY};
 `;
@@ -115,7 +115,7 @@ const CardInner = styled.div`
 const TitleBlock = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   align-items: flex-start;
 `;
 
@@ -125,25 +125,25 @@ const CardTitle = styled.h2`
   font-size: var(--type-size-title);
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const BadgeRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-150);
+  gap: var(--spacing-150);
 `;
 
 const CardBody = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   p {
     margin: 0;
@@ -152,15 +152,15 @@ const CardBody = styled.div`
 
 const ChangeList = styled.ul`
   margin: 0;
-  padding-left: var(--space-400);
+  padding-left: var(--spacing-400);
   font-size: var(--type-size-subject);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   li {
-    margin-bottom: var(--space-100);
+    margin-bottom: var(--spacing-100);
 
     &:last-child {
       margin-bottom: 0;
@@ -171,22 +171,22 @@ const ChangeList = styled.ul`
 const LinkRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-200);
-  margin-top: var(--space-100);
+  gap: var(--spacing-200);
+  margin-top: var(--spacing-100);
 `;
 
 const LegacyDivider = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-400);
+  gap: var(--spacing-400);
   width: 100%;
-  padding-top: var(--space-200);
+  padding-top: var(--spacing-200);
 `;
 
 const LegacyGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-400);
+  gap: var(--spacing-400);
   width: 100%;
 
   @media (max-width: 960px) {
@@ -212,7 +212,7 @@ const LegacyHeading = styled.h2`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 /** Posts at or after the AI guidelines announcement (and the 1.0.0 release). */

@@ -15,19 +15,19 @@ export type ProgressBarWidth = 'hairline' | 'thin' | 'thick';
 const TRACK_HEIGHT: Record<ProgressBarWidth, number> = { hairline: 4, thin: 12, thick: 18 };
 
 const COLOR: Record<ProgressBarColor, string> = {
-  info: 'var(--color-info-info)',
-  primary: 'var(--color-primary-primary)',
-  secondary: 'var(--color-secondary-secondary)',
-  success: 'var(--color-success-success)',
-  warn: 'var(--color-warning-warn)',
-  error: 'var(--color-error-error)',
+  info: 'var(--color-info-fill)',
+  primary: 'var(--color-primary-fill)',
+  secondary: 'var(--color-secondary-fill)',
+  success: 'var(--color-success-fill)',
+  warn: 'var(--color-warning-fill)',
+  error: 'var(--color-error-fill)',
 };
 
 const Root = styled.div<{ $width: ProgressBarWidth }>`
   display: flex;
   flex-direction: column;
   /* hairline: 6px track-to-helper gap (Figma 18911:2666). */
-  gap: ${(p) => (p.$width === 'hairline' ? 'var(--space-075)' : 'var(--space-050)')};
+  gap: ${(p) => (p.$width === 'hairline' ? 'var(--spacing-075)' : 'var(--spacing-050)')};
   width: 100%;
   min-width: 0;
 `;
@@ -40,13 +40,13 @@ const LabelRow = styled.div`
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const LabelGroup = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
   font-weight: var(--font-weight-medium);
 `;
@@ -65,7 +65,7 @@ const InfoSlot = styled.span`
 
 const LabelValue = styled.span`
   flex-shrink: 0;
-  margin-left: var(--space-100);
+  margin-left: var(--spacing-100);
   font-weight: var(--font-weight-regular);
 `;
 
@@ -89,7 +89,7 @@ const Indicator = styled(RadixProgress.Indicator)<{ $color: ProgressBarColor }>`
 const HelperRow = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -112,7 +112,7 @@ const Percentage = styled.span`
   font-size: var(--type-size-helper);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), max);

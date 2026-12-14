@@ -71,13 +71,13 @@ import { Breadcrumb } from '@/hellopc/components/Breadcrumb';
 
 | Part | Tokens |
 | --- | --- |
-| crumb links | **Link** \`size="lg"\`: \`--color-text-icon-link\` (hover \`-link-hover\`, press \`-link-press\`), always underlined, \`--type-size-subject\` (16px), \`--font-weight-medium\` |
-| crumb without a destination | \`--color-text-icon-secondary\` |
-| current page | \`--color-text-icon-primary\`, \`aria-current="page"\` |
-| crumb padding | \`--space-050\` (4px) block |
-| trail gap | \`--space-075\` (6px) |
-| separator | 24px chevron, \`--color-text-icon-primary\` |
-| focus ring | Link's: \`--stroke-300\` in the link color, \`--radius-50\` |
+| crumb links | **Link** \`size="lg"\`: \`--color-content-link\` (hover \`-link-hover\`, press \`-link-press\`), always underlined, \`--type-size-subject\` (16px), \`--font-weight-medium\` |
+| crumb without a destination | \`--color-content-secondary\` |
+| current page | \`--color-content-primary\`, \`aria-current="page"\` |
+| crumb padding | \`--spacing-050\` (4px) block |
+| trail gap | \`--spacing-075\` (6px) |
+| separator | 24px chevron, \`--color-content-primary\` |
+| focus ring | Link's: \`--border-width-300\` in the link color, \`--radius-050\` |
 | overflow control | **IconButton** \`size="xs"\` \`intent="secondary"\` \`variant="ghost"\` |
 | overflow menu | **Menu Container** surface + **Menu Item** rows |
 

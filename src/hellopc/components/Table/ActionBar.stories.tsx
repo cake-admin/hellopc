@@ -129,16 +129,16 @@ import { TextInput } from '@/hellopc/components/TextInput';
 
 | Part | Tokens |
 | --- | --- |
-| bar background | \`--color-surfaces-container\` |
-| bar padding | \`--space-100\` (8px) × \`--space-200\` (12px) |
-| leading gap / action gap | \`--space-300\` (16px) |
-| min cluster separation | \`--space-800\` (48px) |
-| selection count | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
+| bar background | \`--color-surface-container\` |
+| bar padding | \`--spacing-100\` (8px) × \`--spacing-200\` (12px) |
+| leading gap / action gap | \`--spacing-300\` (16px) |
+| min cluster separation | \`--spacing-800\` (48px) |
+| selection count | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-content-primary\` |
 | select-all control | **Checkbox** (Radix, own tokens; \`'indeterminate'\` supported) |
 | idle controls | **IconButton** \`size="sm"\` \`variant="ghost"\` |
-| bulk · primary ("Action") | **Button** \`variant="tonal"\` \`intent="primary"\` → \`--color-tonal-tonal\` / \`--color-text-icon-on-tonal-inverse\` |
-| bulk · secondary (Label/Group/Delete) | **Button** \`variant="tonal"\` \`intent="secondary"\` → \`--color-tonal-tonal-secondary-overlay\` / \`--color-text-icon-on-tonal-secondary\` |
-| search field | **TextInput** \`size="md"\` (\`--radius-200\`, \`--color-surfaces-on-container-high\`) |
+| bulk · primary ("Action") | **Button** \`variant="tonal"\` \`intent="primary"\` → \`--color-tonal-fill\` / \`--color-content-on-tonal-inverse\` |
+| bulk · secondary (Label/Group/Delete) | **Button** \`variant="tonal"\` \`intent="secondary"\` → \`--color-tonal-secondary-overlay\` / \`--color-content-on-tonal-secondary\` |
+| search field | **TextInput** \`size="md"\` (\`--radius-200\`, \`--color-surface-on-container-high\`) |
 | bar height | 48px (intrinsic geometry, Figma 5794:5776) |
 
 ## Accessibility

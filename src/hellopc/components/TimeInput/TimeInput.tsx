@@ -16,8 +16,8 @@ import { HelperString, InputLabel, type HelperTone } from '../Elements';
  * mutually-exclusive AM/PM selector and its keyboard/radio-like behavior.
  *
  * Figma states:
- * - default: `--color-surfaces-on-container-high` and a hairline border.
- * - editing: white container surface and `--stroke-150` primary border.
+ * - default: `--color-surface-on-container-high` and a hairline border.
+ * - editing: white container surface and `--border-width-150` primary border.
  * - range: two controls, 48px apart, with one shared helper line.
  * - validation/disabled are composed from the established hello pc form-field
  *   semantics because Figma exports only default and editing.
@@ -48,7 +48,7 @@ const EMPTY_TIME: TimeValue = { hours: '', minutes: '', period: 'AM' };
 const Root = styled.div`
   display: inline-flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   max-width: 100%;
   font-family: var(--font-family);
 `;
@@ -56,14 +56,14 @@ const Root = styled.div`
 const Field = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
 `;
 
 const RangeFields = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-800);
+  gap: var(--spacing-800);
   align-items: flex-start;
 `;
 
@@ -72,9 +72,9 @@ const TimeBox = styled.div<{ $status: TimeStatus }>`
   display: inline-flex;
   align-items: center;
   height: ${CONTROL_HEIGHT}px;
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
+  background: var(--color-surface-on-container-high);
   transition: background 120ms ease, border-color 120ms ease;
 
   &:hover:not(:focus-within) {
@@ -82,38 +82,38 @@ const TimeBox = styled.div<{ $status: TimeStatus }>`
   }
 
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   ${(p) =>
     p.$status === 'success' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-success-success-overlay);
-        border: var(--stroke-150) solid var(--color-success-success);
+        background: var(--color-success-overlay);
+        border: var(--border-width-150) solid var(--color-success-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
     `}
 
   ${(p) =>
     p.$status === 'error' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-error-error-overlay);
-        border: var(--stroke-150) solid var(--color-error-error);
+        background: var(--color-error-overlay);
+        border: var(--border-width-150) solid var(--color-error-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
     `}
 
   &:has(input:disabled) {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -124,23 +124,23 @@ const Segment = styled.input<{ $edge: 'start' | 'end' }>`
   width: auto;
   max-width: 4ch;
   height: 100%;
-  padding: 0 ${(p) => (p.$edge === 'start' ? 'var(--space-100)' : 'var(--space-200)')}
-    0 ${(p) => (p.$edge === 'start' ? 'var(--space-200)' : 'var(--space-100)')};
+  padding: 0 ${(p) => (p.$edge === 'start' ? 'var(--spacing-100)' : 'var(--spacing-200)')}
+    0 ${(p) => (p.$edge === 'start' ? 'var(--spacing-200)' : 'var(--spacing-100)')};
   border: none;
   outline: none;
   background: transparent;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &::placeholder {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
     opacity: 1;
   }
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -149,12 +149,12 @@ const Separator = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-icon-placeholder);
+  color: var(--color-content-placeholder);
   font-family: var(--font-family);
   font-size: var(--type-size-subject);
 
   ${TimeBox}:has(input:disabled) & {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
   }
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
@@ -170,10 +170,10 @@ const PeriodButton = styled(RadixToggleGroup.Item)`
   align-items: center;
   justify-content: center;
   min-width: 47px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border: none;
-  background: var(--color-tonal-tonal-secondary-overlay);
-  color: var(--color-text-icon-on-tonal-secondary);
+  background: var(--color-tonal-secondary-overlay);
+  color: var(--color-content-on-tonal-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);
@@ -182,12 +182,12 @@ const PeriodButton = styled(RadixToggleGroup.Item)`
   transition: background 120ms ease, color 120ms ease;
 
   &[data-state='on'] {
-    background: var(--color-primary-primary);
-    color: var(--color-text-icon-on-primary);
+    background: var(--color-primary-fill);
+    color: var(--color-content-on-primary);
   }
 
   &:hover:not(:disabled):not([data-state='on']) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
 
   &:focus {
@@ -198,16 +198,16 @@ const PeriodButton = styled(RadixToggleGroup.Item)`
 
   &:focus-visible::after {
     position: absolute;
-    inset: calc(var(--space-025) * -1);
-    border: var(--stroke-200) solid var(--color-primary-primary);
+    inset: calc(var(--spacing-025) * -1);
+    border: var(--border-width-200) solid var(--color-primary-fill);
     border-radius: var(--radius-100);
     content: '';
     pointer-events: none;
   }
 
   &:disabled {
-    background: var(--color-disabled-disabled);
-    color: var(--color-disabled-disabled-inverse);
+    background: var(--color-disabled-fill);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;

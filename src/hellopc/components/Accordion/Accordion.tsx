@@ -36,9 +36,9 @@ const Root = styled(RadixAccordion.Root)`
   width: 100%;
   max-width: 640px;
   border-radius: var(--radius-400);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   overflow: hidden;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
 `;
 
 const Header = styled(RadixAccordion.Header)`
@@ -52,14 +52,14 @@ const Trigger = styled(RadixAccordion.Trigger)`
   flex: 1;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  padding: var(--space-300) var(--space-600);
+  padding: var(--spacing-300) var(--spacing-600);
   border: none;
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
   appearance: none;
-  background: var(--color-surfaces-container);
-  color: var(--color-text-icon-primary);
+  background: var(--color-surface-container);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   text-align: left;
   cursor: pointer;
@@ -71,8 +71,8 @@ const Trigger = styled(RadixAccordion.Trigger)`
 
   /* Radix drives focus with :focus-visible on the trigger button. */
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 `;
 
@@ -83,7 +83,7 @@ const IconSlot = styled.span`
   flex: none;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
 
   svg {
     width: 24px;
@@ -105,7 +105,7 @@ const Chevron = styled.span`
   flex: none;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   transition: transform 200ms ease;
 
   svg {
@@ -120,9 +120,9 @@ const Chevron = styled.span`
 
 const Content = styled(RadixAccordion.Content)`
   overflow: hidden;
-  background: var(--color-surfaces-on-container-high);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
-  color: var(--color-text-icon-secondary);
+  background: var(--color-surface-on-container-high);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -144,8 +144,8 @@ const Content = styled(RadixAccordion.Content)`
 const ContentInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
-  padding: var(--space-500) var(--space-600) var(--space-600);
+  gap: var(--spacing-100);
+  padding: var(--spacing-500) var(--spacing-600) var(--spacing-600);
 `;
 
 /** An accordion section. `value` is required by Radix to track open state.

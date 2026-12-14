@@ -25,10 +25,10 @@ import { useSidebarCollapsed } from './SidebarContext';
 const Header = styled.div`
   display: flex;
   align-items: flex-end;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
-  padding: var(--space-300) var(--space-300) var(--space-050);
-  color: var(--color-text-icon-secondary);
+  padding: var(--spacing-300) var(--spacing-300) var(--spacing-050);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-medium);
@@ -42,7 +42,7 @@ const DividerRow = styled.div`
   display: flex;
   align-items: flex-end;
   width: 100%;
-  padding: var(--space-300) var(--space-100);
+  padding: var(--spacing-300) var(--spacing-100);
 `;
 
 const Rule = styled(Divider)`

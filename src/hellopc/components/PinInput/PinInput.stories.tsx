@@ -45,18 +45,18 @@ advance only after all slots have been filled.
 
 | Part · state | Background | Border / text |
 | --- | --- | --- |
-| cell · default | \`--color-surfaces-on-container-high\` | \`--stroke-100\` \`--color-stroke-border\` |
-| cell · hover | \`--color-surfaces-on-container-high\` | \`--color-stroke-border-high\` |
-| cell · typing | \`--color-surfaces-on-container-high\` | \`--stroke-150\` \`--color-primary-primary\` |
-| cell · complete | \`--color-surfaces-container\` | \`--stroke-150\` \`--color-primary-primary\` |
-| cell · error | \`--color-surfaces-on-container-high\` | \`--stroke-150\` \`--color-error-error\` |
-| cell · disabled | \`--color-disabled-disabled\` | no border; \`--color-disabled-disabled-inverse\` |
+| cell · default | \`--color-surface-on-container-high\` | \`--border-width-100\` \`--color-stroke-border\` |
+| cell · hover | \`--color-surface-on-container-high\` | \`--color-stroke-border-high\` |
+| cell · typing | \`--color-surface-on-container-high\` | \`--border-width-150\` \`--color-primary-fill\` |
+| cell · complete | \`--color-surface-container\` | \`--border-width-150\` \`--color-primary-fill\` |
+| cell · error | \`--color-surface-on-container-high\` | \`--border-width-150\` \`--color-error-fill\` |
+| cell · disabled | \`--color-disabled-fill\` | no border; \`--color-disabled-fill-inverse\` |
 | label / helper | – | reused \`InputLabel\` / \`HelperString\` token recipes |
 | visibility action | IconButton ghost · secondary | its documented token recipe |
 
-The Figma cell geometry is 30×40px, with \`--space-050\` between cells,
-\`--space-300\` before the 32px eye action, \`--radius-200\` cell corners, and
-\`--space-050\` between the label, code row, and helper.
+The Figma cell geometry is 30×40px, with \`--spacing-050\` between cells,
+\`--spacing-300\` before the 32px eye action, \`--radius-200\` cell corners, and
+\`--spacing-050\` between the label, code row, and helper.
 
 ## Accessibility
 
@@ -67,7 +67,7 @@ The Figma cell geometry is 30×40px, with \`--space-050\` between cells,
 - Each digit slot has an explicit accessible position name. The visibility
   action is an existing \`IconButton\` with a stateful accessible name.
 - Focus is never removed: the current/entered slots receive the primary
-  \`--stroke-150\` border; disabled blocks all slots and the visibility action.
+  \`--border-width-150\` border; disabled blocks all slots and the visibility action.
 
 ## Do / Don't
 

@@ -43,10 +43,10 @@ stars, value and label aren't read one by one.
 | --- | --- |
 | Filled star | fill \`--color-rating-filled\`, edge \`--color-rating-outline\` |
 | Empty star | outline \`--color-rating-empty\` |
-| Size | 28px (\`sm\`) / 32px (\`lg\`) stars, \`--space-050\` apart |
-| Value | \`--color-text-icon-primary\`; \`sm\` \`--type-size-caption\` bold, \`lg\` \`--type-size-title\` bold |
-| Label | \`--color-text-icon-primary\`; \`sm\` \`--type-size-caption\` regular, \`lg\` \`--type-size-subject\` medium |
-| Gaps | value/stars/label \`--space-050\` (\`sm\`) / \`--space-100\` (\`lg\`) |
+| Size | 28px (\`sm\`) / 32px (\`lg\`) stars, \`--spacing-050\` apart |
+| Value | \`--color-content-primary\`; \`sm\` \`--type-size-caption\` bold, \`lg\` \`--type-size-title\` bold |
+| Label | \`--color-content-primary\`; \`sm\` \`--type-size-caption\` regular, \`lg\` \`--type-size-subject\` medium |
+| Gaps | value/stars/label \`--spacing-050\` (\`sm\`) / \`--spacing-100\` (\`lg\`) |
 
 ## Accessibility
 

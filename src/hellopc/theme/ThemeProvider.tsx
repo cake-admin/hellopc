@@ -16,8 +16,8 @@ export const CakeGlobalStyle = createGlobalStyle`
   body {
     margin: 0;
     font-family: ${(p) => p.theme.font.family};
-    color: ${(p) => p.theme.color.textIcon.primary};
-    background: ${(p) => p.theme.color.surfaces.canvas};
+    color: ${(p) => p.theme.color.content.primary};
+    background: ${(p) => p.theme.color.surface.canvas};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

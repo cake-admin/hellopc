@@ -17,12 +17,12 @@ export type HelperTone = 'greyscale' | 'info' | 'success' | 'warning' | 'error' 
 
 /** tone → text/icon color token (Figma "type" variants, 1:1). */
 const TONE_COLOR: Record<HelperTone, string> = {
-  greyscale: 'var(--color-text-icon-secondary)',
-  info: 'var(--color-info-info)',
-  success: 'var(--color-success-success)',
-  warning: 'var(--color-warning-warn)',
-  error: 'var(--color-error-error)',
-  disabled: 'var(--color-text-icon-disabled)',
+  greyscale: 'var(--color-content-secondary)',
+  info: 'var(--color-info-fill)',
+  success: 'var(--color-success-fill)',
+  warning: 'var(--color-warning-fill)',
+  error: 'var(--color-error-fill)',
+  disabled: 'var(--color-content-disabled)',
 };
 
 /** tone → 16px lucide glyph (Figma: info / check_circle / warning / ErrorFilled). */
@@ -38,7 +38,7 @@ const TONE_ICON: Record<HelperTone, React.ComponentType> = {
 const Root = styled.div<{ $tone: HelperTone }>`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   font-family: var(--font-family);
   font-size: var(--type-size-helper);
@@ -49,7 +49,7 @@ const Root = styled.div<{ $tone: HelperTone }>`
 const TextGroup = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 

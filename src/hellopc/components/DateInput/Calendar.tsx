@@ -13,7 +13,7 @@ import { addMonths, isSameDay, startOfMonth } from './dateParse';
  * The panel is a 252×330 popover surface: header (prev/next + Month/Year
  * `xs` buttons), a 7-column 32×24 day grid or a 3-column month/year picker,
  * and a footer (Today, Cancel, OK). Range mode paints a contiguous
- * `--color-tonal-tonal-lightest` ribbon that wraps row to row, with start/end
+ * `--color-tonal-fill-lightest` ribbon that wraps row to row, with start/end
  * as tonal chips on top.
  *
  * Reuses hello pc Button and IconButton. No Radix primitive covers a date
@@ -89,28 +89,28 @@ const Panel = styled.div`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: calc((7 * var(--space-600)) + (6 * var(--space-025)) + (2 * var(--space-100)));
+  width: calc((7 * var(--spacing-600)) + (6 * var(--spacing-025)) + (2 * var(--spacing-100)));
   max-width: 100%;
   overflow: hidden;
   border-radius: var(--radius-400);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   box-shadow: var(--elevation-3);
   font-family: var(--font-family);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const Header = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-300) var(--space-100);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-300) var(--spacing-100);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
 `;
 
 const HeaderCluster = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 const Body = styled.div`
@@ -119,17 +119,17 @@ const Body = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-height: calc(
-    var(--space-500) + var(--space-100) + (6 * var(--space-500)) + (5 * var(--space-025))
+    var(--spacing-500) + var(--spacing-100) + (6 * var(--spacing-500)) + (5 * var(--spacing-025))
   );
-  padding: var(--space-100);
+  padding: var(--spacing-100);
 `;
 
 const WeekdayRow = styled.div`
   display: grid;
-  grid-template-columns: repeat(7, var(--space-600));
-  column-gap: var(--space-025);
+  grid-template-columns: repeat(7, var(--spacing-600));
+  column-gap: var(--spacing-025);
   justify-content: center;
 `;
 
@@ -137,9 +137,9 @@ const Weekday = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: var(--space-600);
-  height: var(--space-500);
-  color: var(--color-text-icon-primary);
+  width: var(--spacing-600);
+  height: var(--spacing-500);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.1px;
@@ -148,9 +148,9 @@ const Weekday = styled.div`
 
 const DayGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(7, var(--space-600));
-  column-gap: var(--space-025);
-  row-gap: var(--space-025);
+  grid-template-columns: repeat(7, var(--spacing-600));
+  column-gap: var(--spacing-025);
+  row-gap: var(--spacing-025);
   justify-content: center;
   overflow: visible;
 `;
@@ -162,8 +162,8 @@ const DayCell = styled.div<{
   $extendRight: boolean;
 }>`
   position: relative;
-  width: var(--space-600);
-  height: var(--space-500);
+  width: var(--spacing-600);
+  height: var(--spacing-500);
 
   ${(p) =>
     p.$ribbon &&
@@ -174,8 +174,8 @@ const DayCell = styled.div<{
         top: 0;
         bottom: 0;
         left: 0;
-        right: ${p.$extendRight ? 'calc(var(--space-025) * -1)' : '0'};
-        background: var(--color-tonal-tonal-lightest);
+        right: ${p.$extendRight ? 'calc(var(--spacing-025) * -1)' : '0'};
+        background: var(--color-tonal-fill-lightest);
         border-radius: ${p.$roundLeft && p.$roundRight
           ? 'var(--radius-1000)'
           : p.$roundLeft
@@ -201,7 +201,7 @@ const DayButton = styled.button<{ $tone: DayTone }>`
   border: none;
   border-radius: var(--radius-1000);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-bold);
@@ -212,28 +212,28 @@ const DayButton = styled.button<{ $tone: DayTone }>`
   ${(p) =>
     p.$tone === 'outside' &&
     css`
-      color: var(--color-text-icon-placeholder);
+      color: var(--color-content-placeholder);
     `}
 
   ${(p) =>
     (p.$tone === 'start' || p.$tone === 'end' || p.$tone === 'selected') &&
     css`
-      background: var(--color-tonal-tonal);
-      color: var(--color-text-icon-on-tonal-inverse);
+      background: var(--color-tonal-fill);
+      color: var(--color-content-on-tonal-inverse);
     `}
 
   &:hover:not(:disabled) {
     ${(p) =>
       p.$tone === 'empty'
         ? css`
-            background: var(--color-secondary-secondary-overlay);
+            background: var(--color-secondary-overlay);
             /* Equal to text-icon-primary in light and dark; dark on the solid
                highlight win hct paints for the overlay. */
-            color: var(--color-text-icon-on-surface);
+            color: var(--color-content-on-surface);
           `
         : p.$tone === 'outside'
           ? css`
-              background: var(--color-secondary-secondary-overlay);
+              background: var(--color-secondary-overlay);
             `
           : ''}
   }
@@ -243,15 +243,15 @@ const DayButton = styled.button<{ $tone: DayTone }>`
   }
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
 const PickerGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -259,14 +259,14 @@ const Footer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-300) var(--space-200);
-  border-top: var(--stroke-100) solid var(--color-stroke-border);
+  padding: var(--spacing-300) var(--spacing-200);
+  border-top: var(--border-width-100) solid var(--color-stroke-border);
 `;
 
 const FooterEnd = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const EMPTY_RANGE: CalendarRangeValue = { start: null, end: null };

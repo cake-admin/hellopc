@@ -118,14 +118,14 @@ const [collapsed, setCollapsed] = useState(false);
 
 | Part | Tokens |
 | --- | --- |
-| rail padding | \`--space-500\` top, \`--space-200\` sides + bottom |
-| row gap | \`--space-050\` (4px) |
-| brand↔rail gap | \`--space-500\` (24px) |
-| brand row | 40px tall, 32px logo, \`--space-300\` gap (\`--space-150\` collapsed) |
-| brand text | \`--type-size-subtitle\` (18px), −0.4px tracking, \`--color-text-icon-primary\`; product name regular over a bold app name |
-| solid surface | \`--color-surfaces-container\` + \`--stroke-100\` \`--color-stroke-border\` right edge |
-| footer rows | \`--space-200\` block / \`--space-300\` inline |
-| user name | \`--type-size-caption\` (12px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
+| rail padding | \`--spacing-500\` top, \`--spacing-200\` sides + bottom |
+| row gap | \`--spacing-050\` (4px) |
+| brand↔rail gap | \`--spacing-500\` (24px) |
+| brand row | 40px tall, 32px logo, \`--spacing-300\` gap (\`--spacing-150\` collapsed) |
+| brand text | \`--type-size-subtitle\` (18px), −0.4px tracking, \`--color-content-primary\`; product name regular over a bold app name |
+| solid surface | \`--color-surface-container\` + \`--border-width-100\` \`--color-stroke-border\` right edge |
+| footer rows | \`--spacing-200\` block / \`--spacing-300\` inline |
+| user name | \`--type-size-caption\` (12px), \`--font-weight-medium\`, \`--color-content-primary\` |
 | collapse toggle / user action | **IconButton** \`size="sm"\` \`intent="secondary"\` \`variant="ghost"\` |
 | user avatar | **Avatar** \`size="sm"\` (32px) |
 
@@ -168,7 +168,7 @@ scroll root takes a definite height from the flex layout, which the viewport's
 
 Radix positions ScrollArea scrollbars **absolutely over** the viewport, so
 nothing reserves space for them by default and rows would run underneath. The
-row list carries a \`--space-200\` right inset — the bar's full track (4px thumb
+row list carries a \`--spacing-200\` right inset — the bar's full track (4px thumb
 plus a 4px inset each side) — so the two never overlap.
 
 ## Accessibility
@@ -226,7 +226,7 @@ plus a 4px inset each side) — so the two never overlap.
     React.useEffect(() => setCollapsed(Boolean(args.collapsed)), [args.collapsed]);
 
     return (
-      <div style={{ display: 'flex', height: 620, background: 'var(--color-surfaces-on-container-high)' }}>
+      <div style={{ display: 'flex', height: 620, background: 'var(--color-surface-on-container-high)' }}>
         <Sidebar defaultValue="home">
           <SidebarNav
             {...args}
@@ -343,7 +343,7 @@ export const Surfaces: Story = {
               background:
                 surface === 'translucent'
                   ? 'linear-gradient(135deg, #dbe4ff, #f5f0ff)'
-                  : 'var(--color-surfaces-on-container-high)',
+                  : 'var(--color-surface-on-container-high)',
             }}
           >
             <Sidebar defaultValue="home">

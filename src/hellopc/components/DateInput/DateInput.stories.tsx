@@ -49,15 +49,15 @@ room). Cancel discards the draft; OK writes the field.
 
 | Part · state | Tokens |
 | --- | --- |
-| resting field | \`--color-surfaces-on-container-high\`, \`--stroke-100\`, \`--color-stroke-border\` |
+| resting field | \`--color-surface-on-container-high\`, \`--border-width-100\`, \`--color-stroke-border\` |
 | hover | \`--color-stroke-border-high\` |
-| typing / focus | \`--color-surfaces-container\`, \`--stroke-150\`, \`--color-primary-primary\` |
-| validation | \`--color-success-success-overlay\` / \`--color-success-success\`; \`--color-error-error-overlay\` / \`--color-error-error\`; input text \`--color-text-icon-on-surface\`, calendar button \`--color-text-icon-secondary-on-surface\` |
+| typing / focus | \`--color-surface-container\`, \`--border-width-150\`, \`--color-primary-fill\` |
+| validation | \`--color-success-overlay\` / \`--color-success-fill\`; \`--color-error-overlay\` / \`--color-error-fill\`; input text \`--color-content-on-surface\`, calendar button \`--color-content-accent-secondary\` |
 | calendar action | **IconButton** \`xs\` \`ghost\` \`secondary\` |
-| range dash | \`--font-weight-bold\`, \`--color-text-icon-primary\`, \`--space-050\` (4px) on both sides |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
+| range dash | \`--font-weight-bold\`, \`--color-content-primary\`, \`--spacing-050\` (4px) on both sides |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
 | labels / helper | reused InputLabel and HelperString token recipes |
-| layout / shape | \`--space-050\`, \`--space-200\`, \`--radius-200\` |
+| layout / shape | \`--spacing-050\`, \`--spacing-200\`, \`--radius-200\` |
 
 The field is \`inline-flex\` and hugs \`MM/DD/YY\`, like Time Input. Range is
 one control: two segments, an em dash, and the IconButton.

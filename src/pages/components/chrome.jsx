@@ -22,13 +22,13 @@ export const openExternal = (href) => {
 export const RailSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
 
   & + & {
-    margin-top: var(--space-400);
-    padding-top: var(--space-300);
-    border-top: var(--stroke-100) solid var(--color-stroke-border);
+    margin-top: var(--spacing-400);
+    padding-top: var(--spacing-300);
+    border-top: var(--border-width-100) solid var(--color-stroke-border);
   }
 `;
 
@@ -42,9 +42,9 @@ export const RailSectionTitle = styled(VerticalTabsSectionHeader)`
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-icon-secondary);
-  padding-top: var(--space-100);
-  padding-bottom: var(--space-150);
+  color: var(--color-content-secondary);
+  padding-top: var(--spacing-100);
+  padding-bottom: var(--spacing-150);
   white-space: normal;
 `;
 
@@ -55,13 +55,13 @@ export const SectionTitle = styled.h2`
   font-weight: var(--font-weight-bold);
   line-height: 1.35;
   letter-spacing: -0.4px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 export const SectionCopy = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   max-width: 40rem;
 `;
 
@@ -72,46 +72,46 @@ export const Para = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 export const PreviewPanel = styled.div`
   width: 100%;
   border-radius: var(--radius-300);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  background: var(--color-surfaces-container);
-  padding: var(--space-400);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  padding: var(--spacing-400);
   box-sizing: border-box;
   font-family: ${ROOKERY};
 `;
 
 export const GroupBlock = styled.div`
   & + & {
-    margin-top: var(--space-500);
+    margin-top: var(--spacing-500);
   }
 `;
 
 export const GroupLabel = styled.h3`
-  margin: 0 0 var(--space-200);
+  margin: 0 0 var(--spacing-200);
   font-family: ${ROOKERY};
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 export const PreviewRow = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 export const PreviewStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   max-width: ${(p) => p.$maxWidth || '24rem'};
 `;
 
@@ -121,13 +121,13 @@ export const PreviewNote = styled.p`
   font-size: var(--type-size-body);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 export const CtaRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
 `;
 
 export const SectionIntro = ({ title, paragraphs, storybook, ctas }) => (

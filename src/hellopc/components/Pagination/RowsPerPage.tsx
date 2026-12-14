@@ -16,18 +16,18 @@ import { NumberDropdown } from '../NumberDropdown/NumberDropdown';
 const Group = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   font-family: var(--font-family);
 `;
 
 const Field = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 const Text = styled.span`
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);

@@ -50,8 +50,8 @@ and \`AiFeedback\`; sources and feedback are off unless you pass them.
 
 | Part | Tokens |
 | --- | --- |
-| Paragraphs | \`--color-text-icon-primary\`, \`--type-size-body\` regular, 1.35, 0.2px; \`--space-200\` apart |
-| Block | stack gap \`--space-200\`; padding \`--space-300\` top/bottom, \`--space-600\` right |
+| Paragraphs | \`--color-content-primary\`, \`--type-size-body\` regular, 1.35, 0.2px; \`--spacing-200\` apart |
+| Block | stack gap \`--spacing-200\`; padding \`--spacing-300\` top/bottom, \`--spacing-600\` right |
 | Sources | **AiSources** |
 | Action | **AiButton** — \`--color-ai-<segment>-fill-start/-end\`, \`--color-ai-<segment>-on-fill\` |
 | Feedback | **AiFeedback** |

@@ -29,15 +29,15 @@ const Trigger = styled(RadixTabs.Trigger)`
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   height: ${ROW_HEIGHT}px;
-  padding: var(--space-050) var(--space-100) var(--space-050) var(--space-300);
+  padding: var(--spacing-050) var(--spacing-100) var(--spacing-050) var(--spacing-300);
   border: none;
   appearance: none;
   border-radius: var(--radius-150);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -50,31 +50,31 @@ const Trigger = styled(RadixTabs.Trigger)`
 
   /* Not selected (Figma status="not selected 2"). */
   &:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
+    background: var(--color-tonal-secondary-overlay-press);
   }
   /* win hct paints the hover/press overlay solid white, so the unselected
      label switches to its on-overlay pair (same value as text-icon-primary
      in light and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-text-icon-on-tonal-secondary);
+    color: var(--color-content-on-tonal-secondary);
   }
 
   /* Selected — Radix drives data-state, so selection is never tracked here.
      Text uses on-tonal so HCT stays readable (primary === tonal fill there). */
   &[data-state='active'] {
-    background: var(--color-tonal-tonal-overlay);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-overlay);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-hover);
+    background: var(--color-tonal-overlay-hover);
   }
   &[data-state='active']:active:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-press);
+    background: var(--color-tonal-overlay-press);
   }
 
   /* The leading indicator. Figma drops it on the disabled+selected variant, so
@@ -88,7 +88,7 @@ const Trigger = styled(RadixTabs.Trigger)`
     width: ${INDICATOR_WIDTH}px;
     height: ${INDICATOR_HEIGHT}px;
     border-radius: var(--radius-1000);
-    background: var(--color-text-icon-on-tonal);
+    background: var(--color-content-on-tonal);
   }
 
   /* Disabled wins over the selected treatment (matching Figma: no fill, no
@@ -96,7 +96,7 @@ const Trigger = styled(RadixTabs.Trigger)`
   &:disabled {
     cursor: not-allowed;
     background: transparent;
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     font-weight: var(--font-weight-medium);
   }
 
@@ -104,8 +104,8 @@ const Trigger = styled(RadixTabs.Trigger)`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@ const WaveformSvg = styled.svg`
   display: block;
   width: 100%;
   height: 56px;
-  color: var(--color-primary-primary);
+  color: var(--color-primary-fill);
 `;
 
 /**

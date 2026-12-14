@@ -55,12 +55,12 @@ const GLYPH: Record<ModalIconType, React.ReactNode> = {
 };
 
 const COLOR: Record<ModalIconType, string> = {
-  icon: 'var(--color-text-icon-primary)',
-  info: 'var(--color-info-info)',
-  success: 'var(--color-success-success)',
-  warning: 'var(--color-warning-warn)',
-  error: 'var(--color-error-error)',
-  neutral: 'var(--color-text-icon-primary)',
+  icon: 'var(--color-content-primary)',
+  info: 'var(--color-info-fill)',
+  success: 'var(--color-success-fill)',
+  warning: 'var(--color-warning-fill)',
+  error: 'var(--color-error-fill)',
+  neutral: 'var(--color-content-primary)',
 };
 
 const DEFAULT_LABEL: Record<ModalIconType, string> = {
@@ -77,9 +77,9 @@ const Root = styled.span<{ $type: ModalIconType }>`
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: calc(${GLYPH_SIZE}px + var(--space-100));
-  height: calc(${GLYPH_SIZE}px + var(--space-100));
-  padding: var(--space-050);
+  width: calc(${GLYPH_SIZE}px + var(--spacing-100));
+  height: calc(${GLYPH_SIZE}px + var(--spacing-100));
+  padding: var(--spacing-050);
   color: ${(p) => COLOR[p.$type]};
 
   & > svg {

@@ -8,7 +8,7 @@ import messageExamplePng from '../../../assets/ai/ai_message_example.png';
 const ContentStack = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-800);
+  gap: var(--spacing-800);
 `;
 
 // ─── Type definition rows ─────────────────────────────────────────────────────
@@ -16,7 +16,7 @@ const ContentStack = styled.div`
 const TypeSection = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
 `;
 
 const TypeRow = styled.div`
@@ -56,7 +56,7 @@ const AnnotationLine = styled.div`
   flex: 1;
   min-width: 16px;
   height: 0;
-  border-top: var(--stroke-100) dashed var(--color-stroke-border);
+  border-top: var(--border-width-100) dashed var(--color-stroke-border);
   align-self: center;
 
   @media (max-width: 1060px) {
@@ -66,12 +66,12 @@ const AnnotationLine = styled.div`
 
 const TypeDescription = styled.div`
   font-size: 14px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-family: var(--font-family);
   min-width: 0;
 
   @media (max-width: 1060px) {
-    border-top: var(--stroke-100) dashed var(--color-stroke-border);
+    border-top: var(--border-width-100) dashed var(--color-stroke-border);
     padding-top: 16px;
   }
 `;
@@ -80,7 +80,7 @@ const TypeDescTitle = styled.p`
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   margin: 0 0 4px 0;
   font-family: var(--font-family);
 `;
@@ -89,7 +89,7 @@ const TypeDescText = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   margin: 0;
   font-family: var(--font-family);
 `;
@@ -106,7 +106,7 @@ const UsageSectionTitle = styled.h2`
   font-size: 28px;
   font-weight: 600;
   line-height: 36px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   margin: 0;
   font-family: var(--font-family);
 
@@ -120,7 +120,7 @@ const UsageSectionSubtitle = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   margin: 0;
   font-family: var(--font-family);
 `;
@@ -135,7 +135,7 @@ const ExampleSubtitle = styled.h3`
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   margin: 0 0 8px 0;
   font-family: var(--font-family);
 `;
@@ -144,7 +144,7 @@ const ExampleDesc = styled.p`
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   max-width: 680px;
   margin: 0;
   font-family: var(--font-family);

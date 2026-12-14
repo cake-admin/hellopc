@@ -16,7 +16,7 @@ import winCanvasDark from '../assets/home/win-canvas-dark.png';
 
 /**
  * Ink on the hero wallpaper + quicklinks tint.
- * `--color-text-icon-inverse` flips the wrong way in dark.a (becomes dark),
+ * `--color-content-inverse` flips the wrong way in dark.a (becomes dark),
  * so home owns this mapping: white in light/dark, black in HCT.
  */
 const Page = styled.div`
@@ -223,10 +223,10 @@ const HeroTypewriter = () => {
 
 const Why = styled.section`
   backdrop-filter: blur(45px);
-  background: var(--color-surfaces-container-blur-high);
+  background: var(--color-surface-container-blur-high);
   box-shadow: var(--elevation-5);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
 `;
 
@@ -234,9 +234,9 @@ const Why = styled.section`
 const Showcase = styled.section`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-500);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  gap: var(--spacing-500);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   box-sizing: border-box;
 
@@ -259,20 +259,20 @@ const ShowcaseFrame = styled.div`
 `;
 
 const SectionTitle = styled.h2`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   font-family: 'Rookery New', Rookery, var(--font-family);
   font-size: var(--type-size-page);
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.4px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const CardGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-500);
-  margin-top: var(--space-500);
+  gap: var(--spacing-500);
+  margin-top: var(--spacing-500);
 
   @media (max-width: 1100px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -286,8 +286,8 @@ const CardGrid = styled.div`
 const FeatureInner = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
-  padding: var(--space-600);
+  gap: var(--spacing-300);
+  padding: var(--spacing-600);
   height: 100%;
   box-sizing: border-box;
 `;
@@ -299,7 +299,7 @@ const FeatureTitle = styled.h3`
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.4px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const FeatureSubtitle = styled.p`
@@ -308,7 +308,7 @@ const FeatureSubtitle = styled.p`
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 `;
 
 const FeatureBody = styled.p`
@@ -317,12 +317,12 @@ const FeatureBody = styled.p`
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   letter-spacing: 0.2px;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const Quicklinks = styled.section`
   backdrop-filter: blur(45px);
-  background: var(--color-tonal-tonal-lightest);
+  background: var(--color-tonal-fill-lightest);
   box-shadow: var(--elevation-5);
   display: flex;
   align-items: stretch;
@@ -338,15 +338,15 @@ const QuickLeft = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-500);
-  padding-top: var(--space-600);
-  padding-bottom: var(--space-600);
+  gap: var(--spacing-500);
+  padding-top: var(--spacing-600);
+  padding-bottom: var(--spacing-600);
   ${pageGutterX}
   min-width: 0;
 `;
 
 const QuickTitle = styled.h2`
-  margin: var(--space-200) 0 0;
+  margin: var(--spacing-200) 0 0;
   font-family: 'Rookery New', Rookery, var(--font-family);
   font-size: var(--type-size-page);
   font-weight: var(--font-weight-bold);
@@ -358,13 +358,13 @@ const QuickTitle = styled.h2`
 const ToastBar = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   flex-wrap: wrap;
   max-width: 40rem;
-  padding: var(--space-300) var(--space-300) var(--space-300) var(--space-500);
+  padding: var(--spacing-300) var(--spacing-300) var(--spacing-300) var(--spacing-500);
   border-radius: var(--radius-400);
-  background: var(--color-surfaces-container-blur);
-  border-left: var(--stroke-100) solid var(--color-stroke-border-low);
+  background: var(--color-surface-container-blur);
+  border-left: var(--border-width-100) solid var(--color-stroke-border-low);
 `;
 
 const ToastIcon = styled.img`
@@ -380,7 +380,7 @@ const ToastCopy = styled.div`
   .meta {
     margin: 0;
     font-size: var(--type-size-body);
-    color: var(--color-text-icon-primary);
+    color: var(--color-content-primary);
     line-height: 1.35;
   }
 
@@ -388,7 +388,7 @@ const ToastCopy = styled.div`
     margin: 0;
     font-size: var(--type-size-subject);
     font-weight: var(--font-weight-medium);
-    color: var(--color-secondary-secondary);
+    color: var(--color-secondary-fill);
     line-height: 1.35;
   }
 `;
@@ -396,14 +396,14 @@ const ToastCopy = styled.div`
 const ToastActions = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   flex-shrink: 0;
 `;
 
 const LinkRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-200) var(--space-300);
+  gap: var(--spacing-200) var(--spacing-300);
 `;
 
 const ExtIcon = styled.span`
@@ -419,11 +419,11 @@ const ExtIcon = styled.span`
 const outlineLinkStyles = `
   display: inline-flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   height: 40px;
-  padding: 0 var(--space-300);
+  padding: 0 var(--spacing-300);
   border-radius: var(--radius-1000);
-  border: var(--stroke-200) solid var(--home-on-media);
+  border: var(--border-width-200) solid var(--home-on-media);
   color: var(--home-on-media);
   text-decoration: none;
   font-family: var(--font-family);

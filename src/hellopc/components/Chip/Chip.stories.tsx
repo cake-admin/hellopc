@@ -50,17 +50,17 @@ rather than discrete variants.
 
 | Part · type | Tokens |
 | --- | --- |
-| primary background | \`--color-primary-primary-overlay\` / \`--color-primary-primary-overlay-hover\` |
-| secondary background | \`--color-secondary-secondary-overlay\` / \`--color-secondary-secondary-overlay-hover\` |
-| success background | \`--color-success-success-overlay\` / \`--color-success-success-overlay-hover\` |
-| warn background | \`--color-warning-warn-overlay\` / \`--color-warning-warn-overlay-hover\` |
-| error background | \`--color-error-error-overlay\` / \`--color-error-error-overlay-hover\` |
-| info background | \`--color-info-info-overlay\` / \`--color-info-info-overlay-hover\` |
-| label | \`--color-text-icon-on-surface\`, \`--font-weight-bold\`, \`--type-size-body\` (lg) / \`--type-size-caption\` (sm) |
-| remove hover | \`--color-secondary-secondary-overlay\` |
-| shape · padding · gap | \`--radius-1000\`, \`--space-100\` (8px padding), \`--space-050\` (4px gap) |
-| focus ring | \`--stroke-300\`, \`--color-primary-primary\` |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
+| primary background | \`--color-primary-overlay\` / \`--color-primary-overlay-hover\` |
+| secondary background | \`--color-secondary-overlay\` / \`--color-secondary-overlay-hover\` |
+| success background | \`--color-success-overlay\` / \`--color-success-overlay-hover\` |
+| warn background | \`--color-warning-overlay\` / \`--color-warning-overlay-hover\` |
+| error background | \`--color-error-overlay\` / \`--color-error-overlay-hover\` |
+| info background | \`--color-info-overlay\` / \`--color-info-overlay-hover\` |
+| label | \`--color-content-on-surface\`, \`--font-weight-bold\`, \`--type-size-body\` (lg) / \`--type-size-caption\` (sm) |
+| remove hover | \`--color-secondary-overlay\` |
+| shape · padding · gap | \`--radius-1000\`, \`--spacing-100\` (8px padding), \`--spacing-050\` (4px gap) |
+| focus ring | \`--border-width-300\`, \`--color-primary-fill\` |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
 
 Figma intrinsic heights are 32px (\`lg\`) and 24px (\`sm\`).
 

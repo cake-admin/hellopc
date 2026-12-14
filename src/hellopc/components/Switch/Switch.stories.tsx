@@ -41,17 +41,17 @@ on) and springs back on release — try holding a click on any example.
 ## Design tokens used
 
 Custom-property names mirror the Figma variables
-(\`color/secondary/secondaryHover\` ⇄ \`--color-secondary-secondary-hover\`).
+(\`color/secondary/secondaryHover\` ⇄ \`--color-secondary-fill-hover\`).
 
 | Part | Tokens |
 | --- | --- |
-| Track (off) | \`--color-secondary-secondary\`, hover \`--color-secondary-secondary-hover\`, pressed \`--color-secondary-secondary\` |
-| Track (on) | \`--color-primary-primary\`, hover \`--color-primary-primary-hover\`, pressed \`--color-primary-primary-press\` |
-| Track (disabled) | \`--color-disabled-disabled-inverse\` |
-| Thumb | \`--color-surfaces-container\`; disabled \`--color-disabled-disabled\`; stretches 18→27px while pressed |
-| Focus ring | \`--stroke-200\` \`--color-primary-primary\` stroke, 2px outside the track |
-| Label | \`--font-family\` + \`--type-size-body\`, \`--color-text-icon-primary\`; disabled \`--color-text-icon-disabled\` |
-| Shape / gap | \`--radius-1000\` track + thumb, \`--space-100\` label gap |
+| Track (off) | \`--color-secondary-fill\`, hover \`--color-secondary-fill-hover\`, pressed \`--color-secondary-fill\` |
+| Track (on) | \`--color-primary-fill\`, hover \`--color-primary-fill-hover\`, pressed \`--color-primary-fill-press\` |
+| Track (disabled) | \`--color-disabled-fill-inverse\` |
+| Thumb | \`--color-surface-container\`; disabled \`--color-disabled-fill\`; stretches 18→27px while pressed |
+| Focus ring | \`--border-width-200\` \`--color-primary-fill\` stroke, 2px outside the track |
+| Label | \`--font-family\` + \`--type-size-body\`, \`--color-content-primary\`; disabled \`--color-content-disabled\` |
+| Shape / gap | \`--radius-1000\` track + thumb, \`--spacing-100\` label gap |
 
 ## Accessibility
 
@@ -105,7 +105,7 @@ export const On: Story = {
       description: {
         story:
           'Checked via `defaultChecked` (uncontrolled). The track switches to ' +
-          '`--color-primary-primary` and the thumb slides right.',
+          '`--color-primary-fill` and the thumb slides right.',
       },
     },
   },
@@ -118,8 +118,8 @@ export const Disabled: Story = {
       description: {
         story:
           'Both disabled states: the track flattens to ' +
-          '`--color-disabled-disabled-inverse` with a `--color-disabled-disabled` ' +
-          'thumb, the label dims to `--color-text-icon-disabled`, and the ' +
+          '`--color-disabled-fill-inverse` with a `--color-disabled-fill` ' +
+          'thumb, the label dims to `--color-content-disabled`, and the ' +
           'cursor signals not-allowed.',
       },
     },

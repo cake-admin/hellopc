@@ -14,8 +14,8 @@ const Trigger = styled(RadixPopover.Trigger)`
   cursor: pointer;
 
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
@@ -24,11 +24,11 @@ const Content = styled(RadixPopover.Content)`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-300);
-  padding: var(--space-500);
+  gap: var(--spacing-300);
+  padding: var(--spacing-500);
   border-radius: var(--radius-400);
-  background: var(--color-surfaces-container-blur-high);
-  color: var(--color-text-icon-primary);
+  background: var(--color-surface-container-blur-high);
+  color: var(--color-content-primary);
   backdrop-filter: blur(45px);
 
   /* Figma node 128:8611 — deliberately stronger than Simple Tooltip's
@@ -42,7 +42,7 @@ const Content = styled(RadixPopover.Content)`
   @keyframes rich-tooltip-in {
     from {
       opacity: 0;
-      transform: translateY(var(--space-050)) scale(0.98);
+      transform: translateY(var(--spacing-050)) scale(0.98);
     }
     to {
       opacity: 1;
@@ -58,14 +58,14 @@ const Content = styled(RadixPopover.Content)`
 const Main = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
 const Header = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -73,7 +73,7 @@ const Title = styled.h2`
   flex: 1;
   min-width: 0;
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-subtitle);
   font-weight: var(--font-weight-medium);
@@ -82,7 +82,7 @@ const Title = styled.h2`
 
 const Body = styled.div`
   width: 100%;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -100,16 +100,16 @@ const Body = styled.div`
 const Footer = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   width: 100%;
   min-height: 48px;
-  padding-top: var(--space-100);
+  padding-top: var(--spacing-100);
 `;
 
 const Stepper = styled.span`
   flex: 1;
   min-width: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -122,7 +122,7 @@ const Actions = styled.div`
   flex-shrink: 0;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 export interface RichTooltipProps {
@@ -247,7 +247,7 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
             sideOffset={sideOffset}
             aria-labelledby={showHeader && showTitle ? titleId : undefined}
             aria-describedby={bodyId}
-            style={{ width, maxWidth: 'calc(100vw - var(--space-500) * 2)' }}
+            style={{ width, maxWidth: 'calc(100vw - var(--spacing-500) * 2)' }}
           >
             <Main>
               {showHeader && (showTitle || showClose) ? (

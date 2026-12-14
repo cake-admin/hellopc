@@ -42,7 +42,7 @@ different skin** — worth knowing if you're comparing the two:
 | --- | --- | --- |
 | height / radius | 32px, \`--radius-150\` | 48px, \`--radius-300\` |
 | selected indicator | 4×16px leading bar | 4px **bottom underline** |
-| selected label | \`--color-primary-primary\` | \`--color-text-icon-on-tonal\` |
+| selected label | \`--color-primary-fill\` | \`--color-content-on-tonal\` |
 
 > **Requires context.** Must be rendered inside \`HorizontalTabsList\` within
 > \`HorizontalTabs\`.
@@ -70,14 +70,14 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| tab | 48px tall, \`--radius-300\` (16px); outer inset \`--space-100\` |
-| label row | \`--space-150\` (10px) top / \`--space-100\` (8px) bottom / \`--space-200\` (12px) sides |
+| tab | 48px tall, \`--radius-300\` (16px); outer inset \`--spacing-100\` |
+| label row | \`--spacing-150\` (10px) top / \`--spacing-100\` (8px) bottom / \`--spacing-200\` (12px) sides |
 | label | \`--type-size-body\` (14px), 0.1px tracking; \`--font-weight-medium\`, \`--font-weight-bold\` when selected |
-| label color | \`--color-text-icon-primary\`; selected \`--color-text-icon-on-tonal\`; disabled \`--color-text-icon-disabled\`; unselected hover/press \`--color-text-icon-on-tonal-secondary\` |
-| selected fill | \`--color-tonal-tonal-overlay\` → hover \`--color-tonal-tonal-overlay-hover\` → press \`--color-tonal-tonal-overlay-press\` |
-| unselected fill | transparent → hover \`--color-tonal-tonal-secondary-overlay-hover\` → press \`--color-tonal-tonal-secondary-overlay-press\` |
-| underline | 4px, \`--color-primary-primary\`, \`--radius-1000\`, inset \`--space-300\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset |
+| label color | \`--color-content-primary\`; selected \`--color-content-on-tonal\`; disabled \`--color-content-disabled\`; unselected hover/press \`--color-content-on-tonal-secondary\` |
+| selected fill | \`--color-tonal-overlay\` → hover \`--color-tonal-overlay-hover\` → press \`--color-tonal-overlay-press\` |
+| unselected fill | transparent → hover \`--color-tonal-secondary-overlay-hover\` → press \`--color-tonal-secondary-overlay-press\` |
+| underline | 4px, \`--color-primary-fill\`, \`--radius-1000\`, inset \`--spacing-300\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset |
 
 The 48px tab and 4px underline are intrinsic geometry from Figma 149:8843. The
 underline slot is **always rendered** (transparent when unselected) so selecting

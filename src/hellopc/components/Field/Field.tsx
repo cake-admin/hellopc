@@ -47,13 +47,13 @@ const layoutStyles = {
   inline: css`
     display: grid;
     grid-template-columns: ${LABEL_COLUMN} minmax(0, 1fr);
-    column-gap: var(--space-300);
+    column-gap: var(--spacing-300);
     align-items: baseline;
   `,
   stacked: css`
     display: flex;
     flex-direction: column;
-    gap: var(--space-050);
+    gap: var(--spacing-050);
   `,
 };
 
@@ -66,9 +66,9 @@ const Row = styled.div<{ $layout: FieldLayout }>`
 const Label = styled.dt`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
@@ -78,10 +78,10 @@ const Label = styled.dt`
 const Value = styled.dd`
   display: flex;
   flex-direction: column;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   min-width: 0;
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
@@ -92,7 +92,7 @@ const Value = styled.dd`
 /** Figma meta is regular 10px; there is no 10px type token, so it uses the
  *  caption size until one exists. */
 const Meta = styled.span`
-  color: var(--color-text-icon-placeholder);
+  color: var(--color-content-placeholder);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
   letter-spacing: 0.2px;
@@ -102,15 +102,15 @@ const Meta = styled.span`
 const InfoGlyph = styled.span`
   display: inline-flex;
   & > svg {
-    width: var(--space-300);
-    height: var(--space-300);
+    width: var(--spacing-300);
+    height: var(--spacing-300);
   }
 `;
 
 const Group = styled.dl`
   display: flex;
   flex-direction: column;
-  gap: var(--space-200);
+  gap: var(--spacing-200);
   margin: 0;
 `;
 

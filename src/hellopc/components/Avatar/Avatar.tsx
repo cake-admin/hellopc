@@ -34,10 +34,10 @@ export type AvatarColor = 'primary' | 'teal' | 'amber' | 'violet';
  *  primary keeps primary-on-surface for the initials so they stay dark on the
  *  solid highlight win hct paints for the overlay. */
 const COLOR: Record<AvatarColor, { bg: string; fg: string }> = {
-  primary: { bg: 'var(--color-primary-primary-overlay)', fg: 'var(--color-text-icon-primary-on-surface)' },
-  teal: { bg: 'var(--color-badge-teal-light)', fg: 'var(--color-badge-text-icon-on-teal-light)' },
-  amber: { bg: 'var(--color-badge-amber-light)', fg: 'var(--color-badge-text-icon-on-amber-light)' },
-  violet: { bg: 'var(--color-badge-violet-light)', fg: 'var(--color-badge-text-icon-on-violet-light)' },
+  primary: { bg: 'var(--color-primary-overlay)', fg: 'var(--color-content-accent-primary)' },
+  teal: { bg: 'var(--color-accent-teal-light)', fg: 'var(--color-accent-on-teal-light)' },
+  amber: { bg: 'var(--color-accent-amber-light)', fg: 'var(--color-accent-on-amber-light)' },
+  violet: { bg: 'var(--color-accent-violet-light)', fg: 'var(--color-accent-on-violet-light)' },
 };
 
 const frameCss = css<{ $size: AvatarSize }>`
@@ -67,8 +67,8 @@ const TriggerFrame = styled.button<{ $size: AvatarSize }>`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-300) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-300) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
@@ -80,7 +80,7 @@ const Root = styled(RadixAvatar.Root)<{ $size: AvatarSize; $selected: boolean; $
   height: 100%;
   overflow: hidden;
   border-radius: var(--radius-1000);
-  background: ${(p) => (p.$selected ? 'var(--color-primary-primary)' : COLOR[p.$color].bg)};
+  background: ${(p) => (p.$selected ? 'var(--color-primary-fill)' : COLOR[p.$color].bg)};
   color: ${(p) => COLOR[p.$color].fg};
   user-select: none;
 `;
@@ -116,7 +116,7 @@ const SelectedMark = styled.span<{ $size: AvatarSize }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-icon-on-primary);
+  color: var(--color-content-on-primary);
 
   svg {
     width: ${(p) => CHECK_SIZE[p.$size]}px;
@@ -136,8 +136,8 @@ const Badge = styled.span`
   width: ${BADGE_SIZE}px;
   height: ${BADGE_SIZE}px;
   border-radius: var(--radius-1000);
-  background: var(--color-success-success);
-  box-shadow: 0 0 0 var(--stroke-100) var(--color-surfaces-container);
+  background: var(--color-success-fill);
+  box-shadow: 0 0 0 var(--border-width-100) var(--color-surface-container);
 `;
 
 /** Visually hidden but announced — the presence dot must not be color-only. */

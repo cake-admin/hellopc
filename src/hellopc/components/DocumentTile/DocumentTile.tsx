@@ -63,8 +63,8 @@ const Root = styled.div<{
   width: 100%;
   min-width: 0;
   overflow: clip;
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   box-shadow: var(--elevation-0);
   font-family: var(--font-family);
   transition: box-shadow 120ms ease, border-color 120ms ease;
@@ -78,9 +78,9 @@ const Root = styled.div<{
       : css`
           flex-direction: row;
           align-items: center;
-          gap: var(--space-200);
+          gap: var(--spacing-200);
           /* Figma 18908:488: 12px start/vertical, 8px end (icon buttons carry their own inset). */
-          padding: var(--space-200) var(--space-100) var(--space-200) var(--space-200);
+          padding: var(--spacing-200) var(--spacing-100) var(--spacing-200) var(--spacing-200);
           border-radius: var(--radius-200);
         `}
 
@@ -103,17 +103,17 @@ const Root = styled.div<{
       ? css`
           &,
           &:hover {
-            border-color: var(--color-primary-primary);
+            border-color: var(--color-primary-fill);
             box-shadow: none;
-            outline: var(--stroke-100) solid var(--color-primary-primary);
-            outline-offset: calc(-1 * var(--stroke-200));
+            outline: var(--border-width-100) solid var(--color-primary-fill);
+            outline-offset: calc(-1 * var(--border-width-200));
           }
         `
       : null}
 
   /* Focus = 3px control focus ring drawn outside the tile (Figma 18922:41). */
   &:has([data-document-tile-primary]:focus-visible) {
-    outline: var(--stroke-300) solid var(--color-control-focus-ring);
+    outline: var(--border-width-300) solid var(--color-control-focus-ring);
     outline-offset: 0;
   }
 `;
@@ -129,8 +129,8 @@ const TileThumb = styled.div<{ $preview: DocumentTilePreview }>`
   width: 100%;
   height: ${TILE_THUMB_HEIGHT}px;
   overflow: hidden;
-  background: ${(p) => (p.$preview === 'icon' ? 'var(--color-surfaces-on-container)' : 'transparent')};
-  color: var(--color-text-icon-secondary);
+  background: ${(p) => (p.$preview === 'icon' ? 'var(--color-surface-on-container)' : 'transparent')};
+  color: var(--color-content-secondary);
 `;
 
 const CompactThumb = styled.div<{ $preview: DocumentTilePreview; $error: boolean }>`
@@ -146,20 +146,20 @@ const CompactThumb = styled.div<{ $preview: DocumentTilePreview; $error: boolean
   ${(p) =>
     p.$error
       ? css`
-          background: var(--color-error-error-overlay);
-          color: var(--color-error-error);
+          background: var(--color-error-overlay);
+          color: var(--color-error-fill);
 
           /* Windows HCT resolves the error overlay and the error glyph to the
              same color; use the tonal ink so the file icon stays visible. */
           :root[data-theme='win hct'] &,
           [data-theme='win hct'] & {
-            color: var(--color-text-icon-on-tonal);
+            color: var(--color-content-on-tonal);
           }
         `
       : p.$preview === 'icon'
         ? css`
-            background: var(--color-tonal-tonal);
-            color: var(--color-text-icon-on-tonal);
+            background: var(--color-tonal-fill);
+            color: var(--color-content-on-tonal);
           `
         : null}
 `;
@@ -179,14 +179,14 @@ const TypeBadge = styled.span<{ $layout: DocumentTileLayout }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-surfaces-container);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  color: var(--color-text-icon-secondary);
+  background: var(--color-surface-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  color: var(--color-content-secondary);
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          left: var(--space-200);
-          bottom: var(--space-200);
+          left: var(--spacing-200);
+          bottom: var(--spacing-200);
           width: ${TILE_BADGE}px;
           height: ${TILE_BADGE}px;
           border-radius: var(--radius-150);
@@ -196,7 +196,7 @@ const TypeBadge = styled.span<{ $layout: DocumentTileLayout }>`
           bottom: 0;
           width: ${COMPACT_BADGE}px;
           height: ${COMPACT_BADGE}px;
-          border-radius: var(--radius-50);
+          border-radius: var(--radius-050);
         `}
 `;
 
@@ -208,8 +208,8 @@ const SelectSlot = styled.span<{ $layout: DocumentTileLayout }>`
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          top: var(--space-200);
-          left: var(--space-200);
+          top: var(--spacing-200);
+          left: var(--spacing-200);
         `
       : null}
 `;
@@ -223,12 +223,12 @@ const Body = styled.div<{ $layout: DocumentTileLayout }>`
   ${(p) =>
     p.$layout === 'tile'
       ? css`
-          gap: var(--space-100);
-          padding: var(--space-300);
+          gap: var(--spacing-100);
+          padding: var(--spacing-300);
         `
       : css`
           flex: 1;
-          gap: var(--space-025);
+          gap: var(--spacing-025);
         `}
 `;
 
@@ -236,7 +236,7 @@ const Name = styled.span<{ $layout: DocumentTileLayout }>`
   display: block;
   max-width: 100%;
   overflow: hidden;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
   line-height: 1.35;
@@ -290,7 +290,7 @@ const PrimaryButton = styled.button`
 const Footer = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   min-width: 0;
 `;
 
@@ -298,7 +298,7 @@ const Meta = styled.span`
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;

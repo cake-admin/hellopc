@@ -10,8 +10,8 @@ const AppIcon = () => (
   <svg viewBox="0 0 20 20" aria-hidden>
     <defs>
       <linearGradient id="wtb-app" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="var(--color-primary-primary)" />
-        <stop offset="1" stopColor="var(--color-info-info)" />
+        <stop offset="0" stopColor="var(--color-primary-fill)" />
+        <stop offset="1" stopColor="var(--color-info-fill)" />
       </linearGradient>
     </defs>
     <rect width="20" height="20" rx="5" fill="url(#wtb-app)" />
@@ -56,14 +56,14 @@ the window.
 
 | Part | Tokens |
 | --- | --- |
-| \`windows\` bar | 32px, transparent (over Mica), left padding \`--space-300\` |
-| \`in-app\` bar | 48px, \`--color-surfaces-container\`, \`--stroke-100\` \`--color-stroke-border\` bottom edge, padding \`--space-100\` (\`--space-300\` left) |
-| Title | \`--color-text-icon-primary\`; \`windows\` \`--type-size-caption\` regular, \`in-app\` \`--type-size-body\` medium |
-| App icon | 16px (\`windows\`) / 20px (\`in-app\`); icon ↔ title \`--space-100\` |
-| Caption button (\`windows\`) | 46×32; hover \`--color-secondary-secondary-overlay\`, press \`-overlay-hover\`; glyph on hover \`--color-control-on-hover\` |
-| Close (\`windows\`) | hover \`--color-error-error\`, press \`--color-error-error-hover\`; glyph \`--color-control-on-destructive-hover\` |
-| Controls (\`in-app\`) | **IconButton** sm · ghost · secondary, \`--space-050\` apart |
-| Focus ring | \`--stroke-300\` \`--color-control-focus-ring\` |
+| \`windows\` bar | 32px, transparent (over Mica), left padding \`--spacing-300\` |
+| \`in-app\` bar | 48px, \`--color-surface-container\`, \`--border-width-100\` \`--color-stroke-border\` bottom edge, padding \`--spacing-100\` (\`--spacing-300\` left) |
+| Title | \`--color-content-primary\`; \`windows\` \`--type-size-caption\` regular, \`in-app\` \`--type-size-body\` medium |
+| App icon | 16px (\`windows\`) / 20px (\`in-app\`); icon ↔ title \`--spacing-100\` |
+| Caption button (\`windows\`) | 46×32; hover \`--color-secondary-overlay\`, press \`-overlay-hover\`; glyph on hover \`--color-control-on-hover\` |
+| Close (\`windows\`) | hover \`--color-error-fill\`, press \`--color-error-fill-hover\`; glyph \`--color-control-on-destructive-hover\` |
+| Controls (\`in-app\`) | **IconButton** sm · ghost · secondary, \`--spacing-050\` apart |
+| Focus ring | \`--border-width-300\` \`--color-control-focus-ring\` |
 
 ## Accessibility
 
@@ -112,7 +112,7 @@ type Story = StoryObj<typeof meta>;
 const Surface = ({ children }: { children: ReactNode }) => (
   <div
     style={{
-      background: 'var(--color-surfaces-container-blur-high)',
+      background: 'var(--color-surface-container-blur-high)',
       border: '1px solid var(--color-stroke-border)',
       borderRadius: 8,
       overflow: 'hidden',

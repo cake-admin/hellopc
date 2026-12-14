@@ -12,28 +12,28 @@ const HEIGHT: Record<ChipSize, number> = { sm: 24, lg: 32 };
 /** type → overlay background token (enabled) + its hover variant. */
 const TYPE_BACKGROUND: Record<ChipType, { base: string; hover: string }> = {
   primary: {
-    base: 'var(--color-primary-primary-overlay)',
-    hover: 'var(--color-primary-primary-overlay-hover)',
+    base: 'var(--color-primary-overlay)',
+    hover: 'var(--color-primary-overlay-hover)',
   },
   secondary: {
-    base: 'var(--color-secondary-secondary-overlay)',
-    hover: 'var(--color-secondary-secondary-overlay-hover)',
+    base: 'var(--color-secondary-overlay)',
+    hover: 'var(--color-secondary-overlay-hover)',
   },
   success: {
-    base: 'var(--color-success-success-overlay)',
-    hover: 'var(--color-success-success-overlay-hover)',
+    base: 'var(--color-success-overlay)',
+    hover: 'var(--color-success-overlay-hover)',
   },
   warn: {
-    base: 'var(--color-warning-warn-overlay)',
-    hover: 'var(--color-warning-warn-overlay-hover)',
+    base: 'var(--color-warning-overlay)',
+    hover: 'var(--color-warning-overlay-hover)',
   },
   error: {
-    base: 'var(--color-error-error-overlay)',
-    hover: 'var(--color-error-error-overlay-hover)',
+    base: 'var(--color-error-overlay)',
+    hover: 'var(--color-error-overlay-hover)',
   },
   info: {
-    base: 'var(--color-info-info-overlay)',
-    hover: 'var(--color-info-info-overlay-hover)',
+    base: 'var(--color-info-overlay)',
+    hover: 'var(--color-info-overlay-hover)',
   },
 };
 
@@ -44,13 +44,13 @@ const Root = styled.span<{ $type: ChipType; $size: ChipSize; $disabled: boolean;
   justify-content: center;
   box-sizing: border-box;
   height: ${(p) => HEIGHT[p.$size]}px;
-  padding: 0 var(--space-100);
-  gap: var(--space-050);
+  padding: 0 var(--spacing-100);
+  gap: var(--spacing-050);
   border-radius: var(--radius-1000);
   background: ${(p) => TYPE_BACKGROUND[p.$type].base};
   /* Content on an overlay: equal to text-icon-primary in light and dark, and
      dark on the solid highlight win hct paints for every overlay. */
-  color: var(--color-text-icon-on-surface);
+  color: var(--color-content-on-surface);
   font-family: var(--font-family);
   font-weight: var(--font-weight-bold);
   white-space: nowrap;
@@ -85,7 +85,7 @@ const Root = styled.span<{ $type: ChipType; $size: ChipSize; $disabled: boolean;
     content: '';
     position: absolute;
     inset: -2px;
-    border: var(--stroke-300) solid var(--color-primary-primary);
+    border: var(--border-width-300) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     pointer-events: none;
   }
@@ -93,8 +93,8 @@ const Root = styled.span<{ $type: ChipType; $size: ChipSize; $disabled: boolean;
   ${(p) =>
     p.$disabled
       ? css`
-          background: var(--color-disabled-disabled);
-          color: var(--color-disabled-disabled-inverse);
+          background: var(--color-disabled-fill);
+          color: var(--color-disabled-fill-inverse);
           cursor: not-allowed;
         `
       : ''}
@@ -110,7 +110,7 @@ const IconSlot = styled.span<{ $size: ChipSize }>`
   /* Optical offset: pull the leading glyph toward the edge so the icon's
      visible bounds — not its viewBox whitespace — sit ~8px from the edge
      (Figma offsets the leading asset the same way). */
-  margin-left: calc(-1 * var(--space-025));
+  margin-left: calc(-1 * var(--spacing-025));
   color: inherit;
 
   & > svg {
@@ -174,7 +174,7 @@ const RemoveButton = styled.button<{ $size: ChipSize }>`
   transition: background-color 120ms ease;
   /* Optical offset: the close glyph is inset within its viewBox, so nudge it
      toward the edge to keep the visible padding at ~8px (mirrors Figma). */
-  margin-right: calc(-1 * var(--space-025));
+  margin-right: calc(-1 * var(--spacing-025));
 
   & > svg {
     width: 100%;
@@ -182,7 +182,7 @@ const RemoveButton = styled.button<{ $size: ChipSize }>`
   }
 
   &:hover:not(:disabled) {
-    background: var(--color-secondary-secondary-overlay);
+    background: var(--color-secondary-overlay);
   }
   &:disabled {
     cursor: not-allowed;

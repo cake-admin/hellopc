@@ -22,14 +22,14 @@ import { Tabs as RadixTabs } from 'radix-ui';
  * use.
  *
  * Figma specs the rows and the block, not the surrounding rail, so the rail's
- * spacing follows the hello pc tokens used by the sidebar block (`--space-025`
- * between rows, `--space-050` inset).
+ * spacing follows the hello pc tokens used by the sidebar block (`--spacing-025`
+ * between rows, `--spacing-050` inset).
  */
 
 const Root = styled(RadixTabs.Root)`
   display: flex;
   align-items: flex-start;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   font-family: var(--font-family);
 `;
 
@@ -39,7 +39,7 @@ const List = styled(RadixTabs.List)`
   display: flex;
   flex-direction: column;
   flex: none;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
 `;
 
@@ -48,14 +48,14 @@ const Content = styled(RadixTabs.Content)`
   min-width: 0;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &:focus {
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 

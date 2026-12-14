@@ -12,14 +12,14 @@ import { HelperString, type HelperTone } from '../Elements/HelperString';
  * Figma auto-layout.
  *
  * State model (matching the Figma variants):
- *  - default: `--color-surfaces-on-container-high` fill, `--color-stroke-border`
+ *  - default: `--color-surface-on-container-high` fill, `--color-stroke-border`
  *    hairline; hover raises the border to `--color-stroke-border-high`.
- *  - typing (focus): white `--color-surfaces-container` fill with a
- *    `--stroke-150` `--color-primary-primary` border; the helper turns info.
+ *  - typing (focus): white `--color-surface-container` fill with a
+ *    `--border-width-150` `--color-primary-fill` border; the helper turns info.
  *  - finished typing (has value): keeps the white fill with the hairline.
- *  - success / error (`status`): tinted `…Overlay` fill + `--stroke-150`
+ *  - success / error (`status`): tinted `…Overlay` fill + `--border-width-150`
  *    semantic border; the helper matches.
- *  - disabled: flat `--color-disabled-disabled` fill, no border.
+ *  - disabled: flat `--color-disabled-fill` fill, no border.
  *
  * No Radix primitive exists for text fields — a native `<input>` (already
  * fully accessible) wired to the label via `htmlFor` and to the helper via
@@ -33,7 +33,7 @@ const SLOT_ICON = { md: 24, sm: 18 } as const;
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
   font-family: var(--font-family);
 `;
@@ -42,7 +42,7 @@ const Root = styled.div`
 const FieldGroup = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -52,10 +52,10 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
   align-items: center;
   width: 100%;
   height: ${(p) => HEIGHT[p.$size]}px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-on-container-high);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   transition: background 120ms ease, border-color 120ms ease;
 
   &:hover:not(:focus-within) {
@@ -64,13 +64,13 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
 
   /* Finished typing: a filled field rests on the white container surface. */
   &:has(input:not(:placeholder-shown)) {
-    background: var(--color-surfaces-container);
+    background: var(--color-surface-container);
   }
 
   /* Typing (focus): white surface + 1.5px primary border. */
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   /* Validation states override the resting/hover/focus chrome. */
@@ -78,42 +78,42 @@ const Box = styled.div<{ $size: 'sm' | 'md'; $status: 'default' | 'success' | 'e
     p.$status === 'success' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(input:not(:placeholder-shown)) {
-      background: var(--color-success-success-overlay);
-      border: var(--stroke-150) solid var(--color-success-success);
+      background: var(--color-success-overlay);
+      border: var(--border-width-150) solid var(--color-success-fill);
     }
     /* The validation overlay is solid highlight in win hct: content on it
        takes the on-overlay text tokens (same values as before in light/dark). */
-    & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+    & input:not(:disabled) { color: var(--color-content-on-surface); }
   `}
   ${(p) =>
     p.$status === 'error' &&
     `
     &, &:hover:not(:focus-within), &:focus-within, &:has(input:not(:placeholder-shown)) {
-      background: var(--color-error-error-overlay);
-      border: var(--stroke-150) solid var(--color-error-error);
+      background: var(--color-error-overlay);
+      border: var(--border-width-150) solid var(--color-error-fill);
     }
     /* The validation overlay is solid highlight in win hct: content on it
        takes the on-overlay text tokens (same values as before in light/dark). */
-    & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+    & input:not(:disabled) { color: var(--color-content-on-surface); }
   `}
 
   /* Disabled: flat fill, no border, everything dims. */
   &:has(input:disabled) {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
 
-/** Leading/trailing slots — icons inherit `--color-text-icon-secondary`. */
+/** Leading/trailing slots — icons inherit `--color-content-secondary`. */
 const Slot = styled.span<{ $size: 'sm' | 'md' }>`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  gap: var(--space-050);
-  color: var(--color-text-icon-secondary);
+  gap: var(--spacing-050);
+  color: var(--color-content-secondary);
 
   & > svg {
     width: ${(p) => SLOT_ICON[p.$size]}px;
@@ -121,7 +121,7 @@ const Slot = styled.span<{ $size: 'sm' | 'md' }>`
   }
 
   ${Box}:has(input:disabled) & {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
   }
 `;
 
@@ -129,22 +129,22 @@ const Input = styled.input`
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 var(--space-100);
+  padding: 0 var(--spacing-100);
   border: none;
   outline: none;
   background: transparent;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &::placeholder {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
   }
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
     &::placeholder {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;
@@ -171,7 +171,7 @@ export interface TextInputProps
   status?: 'default' | 'success' | 'error';
   /** Field height: `md` 40px (24px slot icons), `sm` 32px (18px icons). @default 'md' */
   size?: 'sm' | 'md';
-  /** Leading icon/content inside the field (inherits `--color-text-icon-secondary`). */
+  /** Leading icon/content inside the field (inherits `--color-content-secondary`). */
   startIcon?: React.ReactNode;
   /** Trailing icon/content inside the field. */
   endIcon?: React.ReactNode;

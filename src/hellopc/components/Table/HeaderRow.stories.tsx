@@ -87,11 +87,11 @@ import { IconButton } from '@/hellopc/components/Button';
 
 | Part | Tokens |
 | --- | --- |
-| header background | \`--color-surfaces-container\` |
-| cell rule | \`--stroke-100\` bottom, \`--color-stroke-border\` |
-| cell padding / gap | \`--space-100\` (8px) padding, \`--space-100\` label gap, \`--space-050\` action gap |
-| label | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| label · active | \`--color-primary-primary\` |
+| header background | \`--color-surface-container\` |
+| cell rule | \`--border-width-100\` bottom, \`--color-stroke-border\` |
+| cell padding / gap | \`--spacing-100\` (8px) padding, \`--spacing-100\` label gap, \`--spacing-050\` action gap |
+| label | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-content-primary\` |
+| label · active | \`--color-primary-fill\` |
 | column controls | **IconButton** \`size="xs"\` (24px, 16px icon) |
 | rail width / row height | 48px (intrinsic geometry, Figma 171:9834) |
 

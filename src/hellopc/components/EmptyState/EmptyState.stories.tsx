@@ -43,15 +43,15 @@ capped at 368px (\`sm\`) or 448px (\`lg\`).
 
 | Part | Tokens |
 | --- | --- |
-| Circle · first-use | \`--color-surfaces-primary\`, icon \`--color-primary-primary\` |
-| Circle · no-results | \`--color-secondary-secondary-overlay\`, icon \`--color-text-icon-secondary\` |
-| Circle · error | \`--color-error-error-overlay\`, icon \`--color-error-error\` |
-| Circle · no-access | \`--color-warning-warn-overlay\`, icon \`--color-warning-warn\` |
-| Circle · success | \`--color-success-success-overlay\`, icon \`--color-success-success\` |
-| Circle shape | \`--radius-1000\`; 48px (\`sm\`) / 64px (\`lg\`), icon \`--space-500\` / \`--space-600\` |
-| Title | \`--color-text-icon-primary\`; \`sm\` \`--type-size-subject\` medium, \`lg\` \`--type-size-title\` bold |
-| Description | \`--color-text-icon-secondary\`, regular, \`--type-size-body\` (\`sm\`) / \`--type-size-subject\` (\`lg\`) |
-| Layout | padding \`--space-500\`, stack gap \`--space-300\`, title ↔ description \`--space-050\`, action gap \`--space-100\` |
+| Circle · first-use | \`--color-surface-primary-tint\`, icon \`--color-primary-fill\` |
+| Circle · no-results | \`--color-secondary-overlay\`, icon \`--color-content-secondary\` |
+| Circle · error | \`--color-error-overlay\`, icon \`--color-error-fill\` |
+| Circle · no-access | \`--color-warning-overlay\`, icon \`--color-warning-fill\` |
+| Circle · success | \`--color-success-overlay\`, icon \`--color-success-fill\` |
+| Circle shape | \`--radius-1000\`; 48px (\`sm\`) / 64px (\`lg\`), icon \`--spacing-500\` / \`--spacing-600\` |
+| Title | \`--color-content-primary\`; \`sm\` \`--type-size-subject\` medium, \`lg\` \`--type-size-title\` bold |
+| Description | \`--color-content-secondary\`, regular, \`--type-size-body\` (\`sm\`) / \`--type-size-subject\` (\`lg\`) |
+| Layout | padding \`--spacing-500\`, stack gap \`--spacing-300\`, title ↔ description \`--spacing-050\`, action gap \`--spacing-100\` |
 | Actions | **Button** \`sm\` (\`sm\` size) / \`md\` (\`lg\` size) — primary fill, secondary outline |
 
 ## Accessibility

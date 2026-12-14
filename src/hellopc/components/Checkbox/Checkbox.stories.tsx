@@ -47,14 +47,14 @@ controlled-only.
 
 | Part | Tokens |
 | --- | --- |
-| Box border (unchecked) | \`--stroke-150\` \`--color-text-icon-secondary\` |
-| Box fill (checked / indeterminate) | \`--color-primary-primary\`, hover \`--color-primary-primary-hover\` |
-| Box fill (unchecked hover) | \`--color-primary-primary-overlay\` |
-| Mark (check / dash) | \`--color-text-icon-inverse\` |
-| Focus ring (22px) | \`--stroke-150\` \`--color-primary-primary\` |
-| Disabled | box \`--color-disabled-disabled-inverse\`, border + mark \`--color-disabled-disabled\` |
-| Label | \`--font-family\` + \`--type-size-body\`, \`--color-text-icon-primary\`; disabled \`--color-text-icon-disabled\` |
-| Shape / gap | \`--radius-50\` box, \`--radius-100\` target + ring, \`--space-100\` label gap |
+| Box border (unchecked) | \`--border-width-150\` \`--color-content-secondary\` |
+| Box fill (checked / indeterminate) | \`--color-primary-fill\`, hover \`--color-primary-fill-hover\` |
+| Box fill (unchecked hover) | \`--color-primary-overlay\` |
+| Mark (check / dash) | \`--color-content-inverse\` |
+| Focus ring (22px) | \`--border-width-150\` \`--color-primary-fill\` |
+| Disabled | box \`--color-disabled-fill-inverse\`, border + mark \`--color-disabled-fill\` |
+| Label | \`--font-family\` + \`--type-size-body\`, \`--color-content-primary\`; disabled \`--color-content-disabled\` |
+| Shape / gap | \`--radius-050\` box, \`--radius-100\` target + ring, \`--spacing-100\` label gap |
 
 ## Accessibility
 
@@ -109,8 +109,8 @@ export const Checked: Story = {
     docs: {
       description: {
         story:
-          'A checked box: solid `--color-primary-primary` fill with a white ' +
-          '(`--color-text-icon-inverse`) checkmark.',
+          'A checked box: solid `--color-primary-fill` fill with a white ' +
+          '(`--color-content-inverse`) checkmark.',
       },
     },
   },
@@ -167,7 +167,7 @@ export const Disabled: Story = {
       description: {
         story:
           'Disabled in every state: the box flattens to ' +
-          '`--color-disabled-disabled-inverse` with a `--color-disabled-disabled` ' +
+          '`--color-disabled-fill-inverse` with a `--color-disabled-fill` ' +
           'border and mark, and the label dims.',
       },
     },

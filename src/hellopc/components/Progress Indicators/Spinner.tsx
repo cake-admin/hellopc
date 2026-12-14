@@ -23,8 +23,8 @@ const FILL_PERCENTAGE: Record<SpinnerFill, number> = {
 };
 
 const COLOR: Record<SpinnerColor, string> = {
-  primary: 'var(--color-primary-primary)',
-  greyscale: 'var(--color-text-icon-primary)',
+  primary: 'var(--color-primary-fill)',
+  greyscale: 'var(--color-content-primary)',
 };
 
 const rotate = keyframes`
@@ -55,12 +55,12 @@ const Root = styled(RadixProgress.Root)<{ $animated: boolean; $size: SpinnerSize
     -webkit-mask: radial-gradient(
       farthest-side,
       transparent calc(100% - ${(p) => RING_WIDTH[p.$size]}px),
-      var(--color-text-icon-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
+      var(--color-content-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
     );
     mask: radial-gradient(
       farthest-side,
       transparent calc(100% - ${(p) => RING_WIDTH[p.$size]}px),
-      var(--color-text-icon-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
+      var(--color-content-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
     );
   }
 
@@ -85,12 +85,12 @@ const Indicator = styled(RadixProgress.Indicator)<{
   -webkit-mask: radial-gradient(
     farthest-side,
     transparent calc(100% - ${(p) => RING_WIDTH[p.$size]}px),
-    var(--color-text-icon-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
+    var(--color-content-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
   );
   mask: radial-gradient(
     farthest-side,
     transparent calc(100% - ${(p) => RING_WIDTH[p.$size]}px),
-    var(--color-text-icon-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
+    var(--color-content-primary) calc(100% - ${(p) => RING_WIDTH[p.$size]}px + 1px)
   );
 `;
 

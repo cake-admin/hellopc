@@ -11,25 +11,25 @@ const Root = styled(RadixSeparator.Root)<{ $direction: DividerDirection; $weight
   flex-shrink: 0;
   border: none;
   background: transparent;
-  padding: var(--space-025);
+  padding: var(--spacing-025);
 
   ${(p) =>
     p.$direction === 'horizontal'
       ? `
         width: 100%;
-        height: calc(var(--space-025) + var(--space-025) + var(--stroke-100));
+        height: calc(var(--spacing-025) + var(--spacing-025) + var(--border-width-100));
       `
       : `
         align-self: stretch;
-        width: calc(var(--space-025) + var(--space-025) + var(--stroke-100));
+        width: calc(var(--spacing-025) + var(--spacing-025) + var(--border-width-100));
         height: 100%;
       `}
 
   &::before {
     content: '';
     display: block;
-    width: ${(p) => (p.$direction === 'horizontal' ? '100%' : 'var(--stroke-100)')};
-    height: ${(p) => (p.$direction === 'horizontal' ? 'var(--stroke-100)' : '100%')};
+    width: ${(p) => (p.$direction === 'horizontal' ? '100%' : 'var(--border-width-100)')};
+    height: ${(p) => (p.$direction === 'horizontal' ? 'var(--border-width-100)' : '100%')};
     background: ${(p) =>
       p.$weight === 'primary' ? 'var(--color-stroke-border)' : 'var(--color-stroke-border-low)'};
   }

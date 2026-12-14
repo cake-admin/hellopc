@@ -9,16 +9,16 @@ The hello pc spacing tokens, generated from the Figma **Value** variable collect
 (`& spacing/Value.tokens.json` → `npm run build:hellopc-tokens` →
 `npm run build:hellopc-vars`). Each token is a CSS custom property whose name
 mirrors the Figma variable 1:1 — `Spacing/Small/space-100` ⇄
-`var(--space-100)`. Use these for every padding, gap, margin, corner, and
+`var(--spacing-100)`. Use these for every padding, gap, margin, corner, and
 border width — never arbitrary pixel values.
 
 export const spacing = tokens.value.spacing;
 export const radius = tokens.value.radius;
 export const stroke = tokens.value.stroke;
-export const MUTED = { fontSize: 12, color: 'var(--color-text-icon-secondary)' };
+export const MUTED = { fontSize: 12, color: 'var(--color-content-secondary)' };
 export const LINE = '1px solid var(--color-stroke-border)';
-export const SWATCH = 'var(--color-primary-primary)';
-export const SWATCH_SOFT = 'var(--color-primary-primary-overlay)';
+export const SWATCH = 'var(--color-primary-fill)';
+export const SWATCH_SOFT = 'var(--color-primary-overlay)';
 
 ## Spacing — `--space-*`
 
@@ -66,7 +66,7 @@ and Switch.
       />
       <div style={{ fontSize: 12, marginTop: 6 }}>
         <code>--{t.name}</code>
-        <div style={{ color: 'var(--color-text-icon-secondary)' }}>{t.px}px</div>
+        <div style={{ color: 'var(--color-content-secondary)' }}>{t.px}px</div>
       </div>
     </div>
   ))}
@@ -74,8 +74,8 @@ and Switch.
 
 ## Stroke widths — `--stroke-*`
 
-Border and outline widths (e.g. outline Buttons use `--stroke-200`, IconButton
-outlines `--stroke-100`, focus rings `--stroke-300`).
+Border and outline widths (e.g. outline Buttons use `--border-width-200`, IconButton
+outlines `--border-width-100`, focus rings `--border-width-300`).
 
 <table style={{ borderCollapse: 'collapse', width: '100%', marginTop: 8 }}>
   <thead>

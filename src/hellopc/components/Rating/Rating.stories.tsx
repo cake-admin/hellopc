@@ -53,15 +53,15 @@ per-option \`disabled\`.
 
 | Part | Tokens |
 | --- | --- |
-| Tile · default / hover / press | \`--color-control-fill\` / \`-fill-hover\` / \`-fill-press\`; ring \`--stroke-100\` \`--color-control-border\` (hover \`--stroke-200\` \`--color-control-border-hover\`) |
+| Tile · default / hover / press | \`--color-control-fill\` / \`-fill-hover\` / \`-fill-press\`; ring \`--border-width-100\` \`--color-control-border\` (hover \`--border-width-200\` \`--color-control-border-hover\`) |
 | Tile · selected | \`--color-control-selected-fill\` (hover \`-selected-fill-hover\`, press \`-selected-fill-press\`), value \`--color-control-on-selected\` |
-| Tile · disabled | \`--color-control-disabled-fill\`, \`--stroke-100\` \`--color-control-disabled-border\`, value \`--color-text-icon-disabled\`; selected + disabled: \`--stroke-200\` \`--color-text-icon-disabled\` ring |
+| Tile · disabled | \`--color-control-disabled-fill\`, \`--border-width-100\` \`--color-control-disabled-border\`, value \`--color-content-disabled\`; selected + disabled: \`--border-width-200\` \`--color-content-disabled\` ring |
 | Value | \`--type-size-subject\` (16px), \`--font-weight-bold\`, \`--color-control-on-fill\` |
-| Caption | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-text-icon-secondary\` (disabled \`--color-text-icon-disabled\`) |
-| Shape | 48×40 tile, \`--radius-200\`, padding \`--space-100\`; option 86px wide, tile ↔ caption \`--space-100\` |
-| Spacing | numbered options \`--space-600\` (32px) apart; N/A ↔ divider ↔ scale \`--space-300\` (16px) |
-| N/A divider | **Divider** vertical, \`--color-stroke-border\`, 64px (\`--space-900\`) tall |
-| Focus ring | \`--stroke-300\` \`--color-control-focus-ring\`, hugging the tile |
+| Caption | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-content-secondary\` (disabled \`--color-content-disabled\`) |
+| Shape | 48×40 tile, \`--radius-200\`, padding \`--spacing-100\`; option 86px wide, tile ↔ caption \`--spacing-100\` |
+| Spacing | numbered options \`--spacing-600\` (32px) apart; N/A ↔ divider ↔ scale \`--spacing-300\` (16px) |
+| N/A divider | **Divider** vertical, \`--color-stroke-border\`, 64px (\`--spacing-900\`) tall |
+| Focus ring | \`--border-width-300\` \`--color-control-focus-ring\`, hugging the tile |
 
 ## Accessibility
 
@@ -139,7 +139,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <Rating {...args} value={value} onValueChange={setValue} />
-        <span style={{ fontFamily: 'var(--font-family)', color: 'var(--color-text-icon-secondary)' }}>
+        <span style={{ fontFamily: 'var(--font-family)', color: 'var(--color-content-secondary)' }}>
           Answer: {value}
         </span>
       </div>

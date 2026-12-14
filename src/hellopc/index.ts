@@ -21,8 +21,8 @@ export { CakeProvider } from './theme/HellopcProvider';
 export type { CakeProviderProps } from './theme/HellopcProvider';
 export { CakeThemeProvider, CakeGlobalStyle } from './theme/ThemeProvider';
 export type { CakeThemeProviderProps } from './theme/ThemeProvider';
-export { themes } from './tokens/theme';
-export type { ThemeMode } from './tokens/theme';
+export { themes, winHctThemes } from './tokens/theme';
+export type { ThemeMode, WinHctTheme } from './tokens/theme';
 
 /* ── Elements (shared building blocks) ─────────────────────────────────── */
 export * from './components/Elements';

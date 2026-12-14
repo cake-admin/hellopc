@@ -59,12 +59,12 @@ and inherits the badge's text color, so the label text alone carries meaning.
 
 | Part | Tokens |
 | --- | --- |
-| shape · padding · gap | \`--radius-1000\` (pill), \`--space-050\` (4px horizontal padding + gap) |
-| status dot | \`--space-100\` (8px), \`currentColor\` |
+| shape · padding · gap | \`--radius-1000\` (pill), \`--spacing-050\` (4px horizontal padding + gap) |
+| status dot | \`--spacing-100\` (8px), \`currentColor\` |
 | label type | \`--type-size-caption\` (12px), \`--font-weight-bold\` |
-| semantic · solid fill | \`--color-primary-primary\`, \`--color-secondary-secondary\`, \`--color-error-error\`, \`--color-disabled-disabled-inverse\` on \`--color-text-icon-inverse\` / \`--color-disabled-disabled\` |
-| semantic · subtle wash | \`--color-primary-primary-overlay\`, \`--color-secondary-secondary-overlay\`, \`--color-error-error-overlay\`, \`--color-disabled-disabled\` with matching colored text |
-| palette · solid | \`--color-badge-<color>\` on \`--color-text-icon-inverse\` |
+| semantic · solid fill | \`--color-primary-fill\`, \`--color-secondary-fill\`, \`--color-error-fill\`, \`--color-disabled-fill-inverse\` on \`--color-content-inverse\` / \`--color-disabled-fill\` |
+| semantic · subtle wash | \`--color-primary-overlay\`, \`--color-secondary-overlay\`, \`--color-error-overlay\`, \`--color-disabled-fill\` with matching colored text |
+| palette · solid | \`--color-badge-<color>\` on \`--color-content-inverse\` |
 | palette · subtle | \`--color-badge-<color>-light\` on \`--color-badge-text-icon-on-<color>-light\` |
 
 ## Accessibility

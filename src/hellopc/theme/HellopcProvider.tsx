@@ -2,7 +2,7 @@ import React from 'react';
 import { createGlobalStyle } from 'styled-components';
 
 import { CakeThemeProvider, CakeGlobalStyle } from './ThemeProvider';
-import type { ThemeMode } from '../tokens/theme';
+import type { ThemeMode, WinHctTheme } from '../tokens/theme';
 
 /**
  * hello pc Provider — the single wrapper an app needs to consume the design system.
@@ -40,8 +40,8 @@ import type { ThemeMode } from '../tokens/theme';
  */
 
 /**
- * Indigo for the word “pc”. Dark on light canvases, light on dark.a and win hct.
- * HCT’s primary token is cyan, so this does not follow `--color-primary-primary`.
+ * Indigo for the word “pc”: dark on light.a, light on dark.a, and the window
+ * text color in win hct (any of the four contrast themes).
  */
 const BrandPcStyle = createGlobalStyle`
   :root,
@@ -49,9 +49,13 @@ const BrandPcStyle = createGlobalStyle`
     --brand-pc: #394edb;
   }
 
-  [data-theme='dark.a'],
-  [data-theme='win hct'] {
+  [data-theme='dark.a'] {
     --brand-pc: #bcc3ff;
+  }
+
+  /* High contrast allows only system colors; Desert is a light theme. */
+  [data-theme='win hct'] {
+    --brand-pc: var(--win-hct-window-text);
   }
 `;
 
@@ -66,6 +70,13 @@ export interface CakeProviderProps {
    * @default 'light.a'
    */
   mode?: ThemeMode;
+  /**
+   * Windows contrast theme when `mode` is `win hct`: `aquatic`, `desert`,
+   * `dusk`, `night-sky`, or `system` to follow the colors Windows is using.
+   * When Windows forces colors, the live system colors win regardless.
+   * @default 'aquatic'
+   */
+  winHct?: WinHctTheme;
   /** The application tree. */
   children: React.ReactNode;
   /**
@@ -91,6 +102,7 @@ export interface CakeProviderProps {
  */
 export const CakeProvider = ({
   mode = 'light.a',
+  winHct = 'aquatic',
   children,
   globalStyles = true,
   scope = 'document',
@@ -100,19 +112,29 @@ export const CakeProvider = ({
 
     const root = document.documentElement;
     const previous = root.getAttribute('data-theme');
+    const previousHct = root.getAttribute('data-win-hct');
     root.setAttribute('data-theme', mode);
+    root.setAttribute('data-win-hct', winHct);
 
     return () => {
       if (previous === null) root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', previous);
+      if (previousHct === null) root.removeAttribute('data-win-hct');
+      else root.setAttribute('data-win-hct', previousHct);
     };
-  }, [mode, scope]);
+  }, [mode, winHct, scope]);
 
   return (
     <CakeThemeProvider mode={mode}>
       <BrandPcStyle />
       {globalStyles ? <CakeGlobalStyle /> : null}
-      {scope === 'subtree' ? <div data-theme={mode}>{children}</div> : children}
+      {scope === 'subtree' ? (
+        <div data-theme={mode} data-win-hct={winHct}>
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </CakeThemeProvider>
   );
 };

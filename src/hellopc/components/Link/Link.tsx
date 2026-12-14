@@ -14,7 +14,7 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
   size?: LinkSize;
   /**
    * For links on a colored fill (banners, promos): text, icon and focus ring
-   * all use `--color-text-icon-on-primary` (Figma `hellopc.link.inverse`).
+   * all use `--color-content-on-primary` (Figma `hellopc.link.inverse`).
    * Never place the standard link on a colored surface.
    * @default false
    */
@@ -61,7 +61,7 @@ const sizeStyles = {
 const colorStyles = (inverse: boolean) =>
   inverse
     ? css`
-        --link-color: var(--color-text-icon-on-primary);
+        --link-color: var(--color-content-on-primary);
         color: var(--link-color);
         /* Figma: inverse disabled = onPrimary at 50%. The on-primary-disabled
            token doesn't hold that value in dark.a, so opacity carries it. */
@@ -70,16 +70,16 @@ const colorStyles = (inverse: boolean) =>
         }
       `
     : css`
-        --link-color: var(--color-text-icon-link);
+        --link-color: var(--color-content-link);
         color: var(--link-color);
         &:hover:not([aria-disabled='true']) {
-          color: var(--color-text-icon-link-hover);
+          color: var(--color-content-link-hover);
         }
         &:active:not([aria-disabled='true']) {
-          color: var(--color-text-icon-link-press);
+          color: var(--color-content-link-press);
         }
         &[aria-disabled='true'] {
-          color: var(--color-text-icon-disabled);
+          color: var(--color-content-disabled);
         }
       `;
 
@@ -87,7 +87,7 @@ const StyledLink = styled.a<{ $size: LinkSize; $inverse: boolean }>`
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   /* 24px minimum target (WCAG 2.5.8) — Figma hellopc.link frame height. */
   min-height: 24px;
   font-family: var(--font-family);
@@ -112,9 +112,9 @@ const StyledLink = styled.a<{ $size: LinkSize; $inverse: boolean }>`
   &:focus-visible::after {
     content: '';
     position: absolute;
-    inset: 0 calc(-1 * var(--space-050));
-    border: var(--stroke-300) solid var(--link-color);
-    border-radius: var(--radius-50);
+    inset: 0 calc(-1 * var(--spacing-050));
+    border: var(--border-width-300) solid var(--link-color);
+    border-radius: var(--radius-050);
     pointer-events: none;
   }
 `;

@@ -12,7 +12,7 @@ const ELEVATION: Record<CardElevation, string> = {
 /**
  * hello pc Card — an elevated surface that frames a slot of content (Figma
  * `&Card`, node 182:11794). It is a container and nothing more: a rounded
- * `--radius-400` (24px) `--color-surfaces-container` surface that lifts off the
+ * `--radius-400` (24px) `--color-surface-container` surface that lifts off the
  * page with a token drop shadow and clips its content to the rounded corners.
  * What goes inside is yours — plain content, or the card templates that slot in.
  *
@@ -34,7 +34,7 @@ const Root = styled.div<{ $elevation: CardElevation }>`
   /* Clip children to the rounded corners so media/backgrounds bleed to the edge. */
   overflow: hidden;
   border-radius: var(--radius-400);
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   box-shadow: ${(p) => ELEVATION[p.$elevation]};
 
   /*
@@ -43,7 +43,7 @@ const Root = styled.div<{ $elevation: CardElevation }>`
    */
   :root[data-theme='win hct'] &,
   [data-theme='win hct'] & {
-    border: var(--stroke-100) solid var(--color-stroke-border);
+    border: var(--border-width-100) solid var(--color-stroke-border);
     box-shadow: none;
   }
 `;

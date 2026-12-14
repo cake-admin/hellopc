@@ -5,7 +5,7 @@ import { addons } from 'storybook/preview-api';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
 
 import { CakeProvider } from '../src/hellopc/theme/HellopcProvider';
-import { themes, type ThemeMode } from '../src/hellopc/tokens/theme';
+import { themes, type ThemeMode, type WinHctTheme } from '../src/hellopc/tokens/theme';
 import {
   cakeManagerThemes,
   resolveManagerThemeKey,
@@ -25,6 +25,9 @@ const TOOLBAR_TO_MODE: Record<string, ThemeMode> = {
   light: 'light.a',
   dark: 'dark.a',
   hct: 'win hct',
+  'hct-desert': 'win hct',
+  'hct-dusk': 'win hct',
+  'hct-night-sky': 'win hct',
   // tolerate legacy / direct values
   'light.a': 'light.a',
   'dark.a': 'dark.a',
@@ -38,9 +41,18 @@ const resolveMode = (raw: unknown): ThemeMode => {
   return 'light.a';
 };
 
+/** Which Windows contrast theme a toolbar value picks (Aquatic is `hct`). */
+const resolveWinHct = (raw: unknown): WinHctTheme => {
+  if (raw === 'hct-desert') return 'desert';
+  if (raw === 'hct-dusk') return 'dusk';
+  if (raw === 'hct-night-sky') return 'night-sky';
+  return 'aquatic';
+};
+
 const applyHtmlDataTheme = (raw: unknown) => {
   if (typeof document === 'undefined') return;
   document.documentElement.setAttribute('data-theme', resolveMode(raw));
+  document.documentElement.setAttribute('data-win-hct', resolveWinHct(raw));
 };
 
 // Keep <html data-theme> in sync even when no decorator / DocsContainer mounts
@@ -105,8 +117,8 @@ const CakeDocsContainer = ({ children, context }: DocsContainerProps) => {
   const mode = resolveMode(themeGlobal);
 
   React.useLayoutEffect(() => {
-    applyHtmlDataTheme(mode);
-  }, [mode]);
+    applyHtmlDataTheme(themeGlobal);
+  }, [themeGlobal]);
 
   return (
     <DocsContainer context={context} theme={cakeManagerThemes[managerKey]}>
@@ -126,21 +138,24 @@ const CakeDocsContainer = ({ children, context }: DocsContainerProps) => {
  *   does not paint `body` (which was fighting Storybook's docs chrome).
  */
 const withTheme: Decorator = (Story, context) => {
-  const mode = resolveMode(context.globals.theme);
-  const canvas = themes[mode].color.surfaces.canvas;
+  const raw = context.globals.theme;
+  const mode = resolveMode(raw);
+  const winHct = resolveWinHct(raw);
   const isDocs = context.viewMode === 'docs';
 
   React.useLayoutEffect(() => {
-    applyHtmlDataTheme(mode);
-  }, [mode]);
+    applyHtmlDataTheme(raw);
+  }, [raw]);
 
   return (
-    <CakeProvider mode={mode} scope="subtree" globalStyles={false}>
+    <CakeProvider mode={mode} winHct={winHct} scope="subtree" globalStyles={false}>
       <div
         data-theme={mode}
+        data-win-hct={winHct}
         style={{
-          background: canvas,
-          color: themes[mode].color.textIcon.primary,
+          // CSS vars, not the JS theme: win hct has four palettes.
+          background: 'var(--color-surface-canvas)',
+          color: 'var(--color-content-primary)',
           width: '100%',
           alignSelf: 'stretch',
           minHeight: isDocs ? 'auto' : '100vh',
@@ -161,14 +176,17 @@ const preview: Preview = {
     theme: {
       description:
         'hello pc theme mode — sets data-theme on the preview <html> and the ' +
-        'styled-components theme (light.a / dark.a / win hct).',
+        'styled-components theme (light.a / dark.a / win hct in its four Windows contrast themes).',
       toolbar: {
         title: 'Theme',
         icon: 'contrast',
         items: [
           { value: 'light', title: 'Light A', icon: 'sun' },
           { value: 'dark', title: 'Dark A', icon: 'moon' },
-          { value: 'hct', title: 'Windows HCT', icon: 'accessibility' },
+          { value: 'hct', title: 'Windows HCT · Aquatic', icon: 'accessibility' },
+          { value: 'hct-desert', title: 'Windows HCT · Desert', icon: 'accessibility' },
+          { value: 'hct-dusk', title: 'Windows HCT · Dusk', icon: 'accessibility' },
+          { value: 'hct-night-sky', title: 'Windows HCT · Night sky', icon: 'accessibility' },
         ],
         dynamicTitle: true,
       },

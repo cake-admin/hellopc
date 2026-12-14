@@ -45,21 +45,21 @@ visuals.
 
 | Part · state | Background | Border | Text |
 | --- | --- | --- | --- |
-| trigger · resting | \`--color-surfaces-on-container-high\` | \`--stroke-100\` \`--color-stroke-border\` | \`--color-text-icon-placeholder\` |
-| trigger · hover | \`--color-surfaces-on-container-high\` | \`--color-stroke-border-high\` | – |
-| trigger · open | \`--color-surfaces-container\` | \`--stroke-150\` \`--color-primary-primary\` | \`--color-text-icon-primary\` |
-| trigger · has value | \`--color-surfaces-on-container-high\` | \`--color-stroke-border-high\` | \`--color-text-icon-primary\` |
-| trigger · disabled | \`--color-disabled-disabled\` | none | \`--color-disabled-disabled-inverse\` |
-| menu · container | \`--color-surfaces-container\` | \`--radius-200\`, \`--elevation-3\` | – |
-| menu item · resting | transparent | \`--radius-50\` | \`--color-text-icon-secondary\` |
-| menu item · highlighted | \`--color-tonal-tonal-secondary-overlay-hover\` | – | \`--color-text-icon-on-tonal-secondary\` |
-| menu item · selected | \`--color-tonal-tonal-overlay\` | – | \`--color-text-icon-on-tonal\` |
-| menu item · disabled | transparent | – | \`--color-text-icon-disabled\` |
+| trigger · resting | \`--color-surface-on-container-high\` | \`--border-width-100\` \`--color-stroke-border\` | \`--color-content-placeholder\` |
+| trigger · hover | \`--color-surface-on-container-high\` | \`--color-stroke-border-high\` | – |
+| trigger · open | \`--color-surface-container\` | \`--border-width-150\` \`--color-primary-fill\` | \`--color-content-primary\` |
+| trigger · has value | \`--color-surface-on-container-high\` | \`--color-stroke-border-high\` | \`--color-content-primary\` |
+| trigger · disabled | \`--color-disabled-fill\` | none | \`--color-disabled-fill-inverse\` |
+| menu · container | \`--color-surface-container\` | \`--radius-200\`, \`--elevation-3\` | – |
+| menu item · resting | transparent | \`--radius-050\` | \`--color-content-secondary\` |
+| menu item · highlighted | \`--color-tonal-secondary-overlay-hover\` | – | \`--color-content-on-tonal-secondary\` |
+| menu item · selected | \`--color-tonal-overlay\` | – | \`--color-content-on-tonal\` |
+| menu item · disabled | transparent | – | \`--color-content-disabled\` |
 
 Trigger shape is \`--radius-200\` (12px); fixed widths are 80px (\`md\`) /
 64px (\`sm\`); heights are 40px (\`md\`, 24px arrow) / 32px (\`sm\`, 18px
-arrow). Menu items are 36px tall, \`--space-100\` padding, \`--space-025\`
-gap, \`--space-050\` viewport padding.
+arrow). Menu items are 36px tall, \`--spacing-100\` padding, \`--spacing-025\`
+gap, \`--spacing-050\` viewport padding.
 
 **Deviations from Figma** (design corrections): menu item text is
 corrected from Figma's raw "Segoe UI" to \`--font-family\`; the selected item's
@@ -73,7 +73,7 @@ corrected from Figma's raw "Segoe UI" to \`--font-family\`; the selected item's
   jump, Enter to choose, Escape to close — all provided by Radix.
 - The label is a real \`<label htmlFor>\`; a labelless field must get an
   \`aria-label\`. The helper is wired via \`aria-describedby\`.
-- Focus is conveyed by the primary border (\`--stroke-150\`) — restyled, never
+- Focus is conveyed by the primary border (\`--border-width-150\`) — restyled, never
   removed.
 
 ## Do / Don't

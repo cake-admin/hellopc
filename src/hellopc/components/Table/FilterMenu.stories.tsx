@@ -61,12 +61,12 @@ uncontrolled (\`defaultValue\`).
 
 | Part | Tokens |
 | --- | --- |
-| panel | \`--color-surfaces-container\`, \`--stroke-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px), \`--elevation-3\` |
-| panel padding | \`--space-100\` (8px) top/bottom |
-| search / footer inset | \`--space-100\` × \`--space-200\` (8 × 12px) |
+| panel | \`--color-surface-container\`, \`--border-width-100\` · \`--color-stroke-border\`, \`--radius-150\` (8px), \`--elevation-3\` |
+| panel padding | \`--spacing-100\` (8px) top/bottom |
+| search / footer inset | \`--spacing-100\` × \`--spacing-200\` (8 × 12px) |
 | search field | **TextInput** \`size="sm"\` (32px) |
 | rows | **MenuItem** \`showCheckbox toggleRow\` (36px, \`--radius-200\`) |
-| count / summary | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-text-icon-primary\` |
+| count / summary | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-content-primary\` |
 | dividers | **Divider** \`weight="weak"\` (\`--color-stroke-border-low\`) |
 | Clear / Done | **Button** \`size="sm"\` secondary ghost / primary fill |
 | trigger | **Button** \`size="sm"\` secondary — \`outline\` idle, \`tonal\` applied |

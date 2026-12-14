@@ -71,12 +71,12 @@ there instead of recreating them.
 
 | Part | Tokens |
 | --- | --- |
-| content surface | \`--color-surfaces-container\` |
-| content inset | \`--space-300\` (16px vertical), \`--space-500\` (24px horizontal) |
-| subtitle-to-body gap | \`--space-100\` (8px) |
-| body content gap | \`--space-300\` (16px) |
-| subtitle | \`--color-text-icon-primary\`, \`--font-weight-medium\`, \`--type-size-subtitle\` |
-| description | \`--color-text-icon-secondary\`, \`--font-weight-regular\`, \`--type-size-body\` |
+| content surface | \`--color-surface-container\` |
+| content inset | \`--spacing-300\` (16px vertical), \`--spacing-500\` (24px horizontal) |
+| subtitle-to-body gap | \`--spacing-100\` (8px) |
+| body content gap | \`--spacing-300\` (16px) |
+| subtitle | \`--color-content-primary\`, \`--font-weight-medium\`, \`--type-size-subtitle\` |
+| description | \`--color-content-secondary\`, \`--font-weight-regular\`, \`--type-size-body\` |
 
 Figma node 97:5762 specifies the 16px by 24px content inset and a 446px
 reference width. Width belongs to the surrounding dialog surface, so the

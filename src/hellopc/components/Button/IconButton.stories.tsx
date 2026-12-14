@@ -44,24 +44,27 @@ it shows only a glyph. Icons inherit the button's state color via
 ## Design tokens used
 
 Custom-property names mirror the Figma variables (\`color/tonal/tonalOverlay\`
-⇄ \`--color-tonal-tonal-overlay\`).
+⇄ \`--color-tonal-overlay\`).
 
-| Variant · intent | Container | Icon | Hover / Press |
+| Variant · intent | Container (rest) | Icon (rest → hover/press) | Hover / Press container |
 | --- | --- | --- | --- |
-| fill · primary | \`--color-primary-primary\` | \`--color-text-icon-inverse\` | \`…primary-hover\` / \`…primary-press\` |
-| fill · secondary | \`--color-secondary-secondary\` | \`--color-text-icon-on-secondary\` | \`…secondary-hover\` / \`…secondary-press\` |
-| outline · primary | transparent + \`--stroke-100\` \`--color-primary-primary\` border | \`--color-primary-primary\` (hover/press \`--color-text-icon-primary-on-surface\`) | \`…primary-overlay\` / \`…primary-overlay-hover\` |
-| outline · secondary | transparent + \`--stroke-100\` \`--color-secondary-secondary\` border | \`--color-secondary-secondary\` (hover/press \`--color-text-icon-secondary-on-surface\`) | \`…secondary-overlay\` / \`…secondary-overlay-hover\` |
-| tonal · primary | \`--color-tonal-tonal-overlay\` | \`--color-text-icon-on-tonal\` | \`…tonal-overlay-hover\` / \`…tonal-overlay-press\` |
-| tonal · secondary | \`--color-tonal-tonal-secondary-overlay\` | \`--color-text-icon-on-tonal-secondary\` | \`…secondary-overlay-hover\` / \`…secondary-overlay-press\` |
-| ghost · primary | transparent | \`--color-primary-primary\` (hover/press \`--color-text-icon-primary-on-surface\`) | \`…primary-overlay\` / \`…primary-overlay-hover\` |
-| ghost · secondary | transparent | \`--color-secondary-secondary\` (hover/press \`--color-text-icon-secondary-on-surface\`) | \`…secondary-overlay\` / \`…secondary-overlay-hover\` |
-| disabled | \`--color-disabled-disabled\` fill (ghost stays transparent), border drops | \`--color-disabled-disabled-inverse\` (ghost \`--color-text-icon-disabled\`) | — |
-| inverse · ghost · secondary (\`tone="inverse"\`) | transparent | \`--color-inverse-text-icon-primary\` (disabled \`--color-inverse-text-icon-disabled\`) | \`--color-inverse-secondary-secondary-overlay\` / \`-overlay-hover\`; ring \`--color-inverse-primary-primary\` |
+| fill · primary | \`--color-button-primary-fill\` + 1px \`--color-button-primary-border\` | \`--color-button-on-primary-fill\` → \`--color-content-inverse\` | \`--color-primary-fill-hover\` / \`-press\` |
+| fill · secondary | \`--color-button-secondary-fill\` + 1px \`--color-button-secondary-border\` | \`--color-button-on-secondary-fill\` → \`--color-content-on-secondary\` | \`--color-secondary-fill-hover\` / \`-press\` |
+| outline · primary | transparent + 2px \`--color-button-primary-outline\` (hover 2px \`--color-primary-fill\`) | \`--color-button-primary-text\` → \`--color-on-tint-primary-fill\` | \`--color-primary-overlay\` / \`-overlay-hover\` |
+| outline · secondary | transparent + 2px \`--color-button-secondary-outline\` (hover 2px \`--color-secondary-fill\`) | \`--color-button-secondary-text\` → \`--color-on-tint-secondary-fill\` | \`--color-secondary-overlay\` / \`-overlay-hover\` |
+| tonal · primary | \`--color-button-tonal-fill\` + 1px \`--color-button-tonal-border\` | \`--color-button-on-tonal-fill\` → \`--color-content-on-tonal\` | \`--color-tonal-overlay-hover\` / \`-press\` |
+| tonal · secondary | \`--color-button-secondary-tonal-fill\` + 1px border | \`--color-button-on-secondary-tonal-fill\` → \`--color-on-tint-on-tonal-secondary\` | \`--color-tonal-secondary-overlay-hover\` / \`-press\` |
+| ghost · primary | transparent | \`--color-button-primary-text\` → \`--color-on-tint-primary-fill\` | \`--color-primary-overlay\` / \`-overlay-hover\` |
+| ghost · secondary | transparent | \`--color-button-secondary-text\` → \`--color-on-tint-secondary-fill\` | \`--color-secondary-overlay\` / \`-overlay-hover\` |
+| disabled | fill/tonal \`--color-disabled-fill\`; outline transparent + 2px \`--color-content-disabled\`; ghost transparent | \`--color-disabled-fill-inverse\` (outline/ghost \`--color-content-disabled\`) | — |
+| inverse · ghost · secondary (\`tone="inverse"\`) | transparent | \`--color-inverse-content-primary\` (disabled \`--color-inverse-content-disabled\`) | \`--color-inverse-secondary-overlay\` / \`-overlay-hover\`; ring \`--color-inverse-primary-fill\` |
 
-(\`…\` = the same family prefix as the row's container.) Shape is a
+Resting \`--color-button-*\` tokens equal the regular tokens in light and dark
+and map to ButtonFace / ButtonText in win hct, so icon buttons look like native
+Windows buttons. \`--color-on-tint-*\` glyphs become HighlightText on the
+Highlight hover fill. Shape is a
 \`--radius-1000\` circle — 24/32/40/48px across with a 16px icon at \`xs\` and
-24px otherwise; the focus ring is a \`--stroke-300\` \`--color-primary-primary\`
+24px otherwise; the focus ring is a \`--border-width-300\` \`--color-primary-fill\`
 outline drawn at −2px inset (same as Button).
 
 ## Accessibility
@@ -213,10 +216,10 @@ export const Disabled: Story = {
     docs: {
       description: {
         story:
-          'Disabled treatment: fill/outline/tonal flatten to ' +
-          '`--color-disabled-disabled` (the outline border drops); ghost keeps ' +
-          'its transparent container. The icon dims to ' +
-          '`--color-disabled-disabled-inverse` (ghost: `--color-text-icon-disabled`) and `pointer-events` is off.',
+          'Disabled treatment: fill/tonal flatten to `--color-disabled-fill` ' +
+          'with a `--color-disabled-fill-inverse` icon; outline keeps a 2px ' +
+          '`--color-content-disabled` stroke; ghost keeps its transparent ' +
+          'container. Outline and ghost icons dim to `--color-content-disabled`, and `pointer-events` is off.',
       },
     },
   },
@@ -238,9 +241,9 @@ export const Inverse: Story = {
         story:
           'Figma `hellopc.icon.button.inverse` — the toast and tooltip close ' +
           'button. On inverse surfaces set `tone="inverse"` with `secondary` · ' +
-          '`ghost`: the glyph is `--color-inverse-text-icon-primary`, hover and ' +
+          '`ghost`: the glyph is `--color-inverse-content-primary`, hover and ' +
           'press use the inverse secondary overlays, and the focus ring is ' +
-          '`--color-inverse-primary-primary`.',
+          '`--color-inverse-primary-fill`.',
       },
     },
   },
@@ -251,7 +254,7 @@ export const Inverse: Story = {
         gap: 16,
         padding: 16,
         borderRadius: 24,
-        background: 'var(--color-inverse-surfaces-container-blur)',
+        background: 'var(--color-inverse-surface-container-blur)',
       }}
     >
       <IconButton label="Close" icon={<Plus style={{ rotate: '45deg' }} />} size="sm" intent="secondary" variant="ghost" tone="inverse" />

@@ -12,11 +12,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 const tokensPath = join(here, '..', 'src', 'hellopc', 'tokens', 'tokens.json');
 const outPath = join(here, '..', 'src', 'hellopc', 'tokens', 'hellopc-vars.css');
 
-const { theme, value } = JSON.parse(readFileSync(tokensPath, 'utf8'));
+const { theme, value, winHct } = JSON.parse(readFileSync(tokensPath, 'utf8'));
 if (!value) {
   throw new Error(
-    '[cake-vars] tokens.json has no `value` section (spacing/radius/stroke) — run `npm run build:hellopc-tokens` first.'
+    '[cake-vars] tokens.json has no `value` section (spacing/radius/border width) — run `npm run build:hellopc-tokens` first.'
   );
+}
+if (!winHct) {
+  throw new Error('[cake-vars] tokens.json has no `winHct` section — run `npm run build:hellopc-tokens` first.');
 }
 
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
@@ -37,47 +40,37 @@ const heroHex = (group, tone) => {
 const FALLBACK_FILL = {
   'light.a': heroHex('blue', '95'),
   'dark.a': heroHex('black', 'black'),
-  'win hct': 'var(--color-surfaces-container-blur-high)',
+  'win hct': 'var(--color-surface-container-blur-high)',
 };
 const fallbackFill = (mode) => `\n  /* Surface fallback fill — see Foundations/Special Surfaces */\n  --surface-fallback-fill: ${FALLBACK_FILL[mode]};\n`;
 
-/** win hct override for the AI group. Figma's win hct mode still carries the
- *  brand AI gradients (same values as light.a), which breaks the rule that every
- *  high-contrast color is a Windows system color. Until design maps color/ai/*
- *  to system colors in Figma, each AI var points at a system-backed token,
- *  chosen by its suffix. An AI token no rule covers fails the build, so a new
- *  Figma token can't let a brand color through unnoticed. */
-const WIN_HCT_AI = [
-  [/-(primary|fill)-(start|end)$|-flat$/, 'var(--color-primary-primary)'],
-  [/-on-fill$/, 'var(--color-text-icon-inverse)'],
-  [/-surface-(start|end)$/, 'var(--color-primary-primary-overlay)'],
-  [/^canvas-base$|-?canvas-(start|end)$/, 'var(--color-surfaces-canvas)'],
-  [/^chip-thread$/, 'var(--color-surfaces-container)'],
-  [/^chip-thread-border$/, 'var(--color-stroke-border)'],
-];
-const winHctAi = (name) => {
-  const rule = WIN_HCT_AI.find(([re]) => re.test(name));
-  if (!rule) throw new Error(`[cake-vars] win hct: no system-color rule for --color-ai-${name} (add one to WIN_HCT_AI).`);
-  return rule[1];
+/** Windows high contrast. Figma's "win hct" collection maps every token to
+ *  one of the eight Windows system colors (tokens.json `winHct.system`, built
+ *  by build-hellopc-tokens). Each token points at a `--win-hct-<system>`
+ *  variable, and the four Windows contrast themes (Aquatic, Desert, Dusk,
+ *  Night sky) only swap those eight values. `data-win-hct="system"` uses the
+ *  CSS system colors, so an app follows whatever theme Windows is set to. */
+const winHctSystem = (group, name) => {
+  const system = winHct.system[group]?.[name];
+  if (!system) throw new Error(`[cake-vars] win hct: no system color for color/${group}/${name} — rebuild tokens.json.`);
+  return `var(--win-hct-${kebab(system)})`;
 };
 
-/** win hct override for the rating group (Figma 1.3.0 color/rating/*). Figma's
- *  win hct mode keeps brand gold for stars; high contrast needs system colors.
- *  Filled stars and their outline take Highlight, empty stars GrayText — the
- *  filled vs outline shape still separates them without relying on color. */
-const WIN_HCT_RATING = {
-  filled: 'var(--color-primary-primary)',
-  outline: 'var(--color-primary-primary)',
-  empty: 'var(--color-text-icon-disabled)',
+/** CSS system-color keywords for the live OS palette (forced-colors / Edge WebView2). */
+const CSS_SYSTEM_COLORS = {
+  window: 'Canvas',
+  windowText: 'CanvasText',
+  hotlight: 'LinkText',
+  grayText: 'GrayText',
+  highlight: 'Highlight',
+  highlightText: 'HighlightText',
+  buttonFace: 'ButtonFace',
+  buttonText: 'ButtonText',
 };
-const winHctRating = (name) => {
-  const out = WIN_HCT_RATING[name];
-  if (!out) throw new Error(`[cake-vars] win hct: no system-color rule for --color-rating-${name} (add one to WIN_HCT_RATING).`);
-  return out;
-};
-
-/** Groups whose win hct values are replaced by system-color rules. */
-const WIN_HCT_OVERRIDES = { ai: winHctAi, rating: winHctRating };
+const paletteLines = (palette) =>
+  Object.entries(palette)
+    .map(([name, value]) => `  --win-hct-${kebab(name)}: ${value};`)
+    .join('\n');
 
 /** One mode's color groups → sorted `--color-<group>-<token>: value;` lines. */
 function colorLines(mode) {
@@ -85,22 +78,21 @@ function colorLines(mode) {
   for (const [group, tokens] of Object.entries(theme[mode])) {
     for (const [name, value] of Object.entries(tokens)) {
       if (typeof value !== 'string') continue;
-      const override = mode === 'win hct' ? WIN_HCT_OVERRIDES[group] : undefined;
-      const out = override ? override(kebab(name)) : value;
+      const out = mode === 'win hct' ? winHctSystem(group, name) : value;
       lines.push(`  --color-${kebab(group)}-${kebab(name)}: ${out};`);
     }
   }
   return lines.sort();
 }
 
-/** Value tokens (spacing / radius / stroke) from the Figma "Value" export,
- *  flowing through tokens.json. Names map 1:1 to the Figma variables:
- *  `Spacing/Small/space-100` ⇄ `--space-100` · `Border/Radius/radius-200` ⇄
- *  `--radius-200` · `Border/Stroke/stroke-300` ⇄ `--stroke-300`. */
+/** Value tokens (spacing / radius / border width) from the Figma "hellopc
+ *  spacing" collection, flowing through tokens.json. Names map 1:1 to the
+ *  Figma variables: `spacing/100` ⇄ `--spacing-100` · `radius/050` ⇄
+ *  `--radius-050` · `borderWidth/100` ⇄ `--border-width-100`. */
 const valueLines = (items, comment) =>
   `\n  /* ${comment} */\n` + items.map((t) => `  --${t.name}: ${t.px}px;`).join('\n') + '\n';
 
-const structure = `${valueLines(value.spacing, 'Spacing — Figma Spacing/<bucket>/space-*')}${valueLines(value.radius, 'Radius — Figma Border/Radius/radius-*')}${valueLines(value.stroke, 'Stroke widths — Figma Border/Stroke/stroke-*')}
+const structure = `${valueLines(value.spacing, 'Spacing — Figma spacing/*')}${valueLines(value.radius, 'Radius — Figma radius/*')}${valueLines(value.borderWidth, 'Border width — Figma borderWidth/*')}
   /* Typography — theme.font / theme.typography (rem @ 16px root) */
   --font-family: 'Rookery New', 'Rookery', system-ui, sans-serif;
   --font-weight-regular: 400;
@@ -150,9 +142,44 @@ const elevation = `
 
   /* Surface fallback (no Mica / 16px radius / borders in the app shell) —
      Figma "Fallbacks": 4px radius, no stroke, container-blur-high shadow. */
-  --surface-fallback-radius: var(--radius-50);
+  --surface-fallback-radius: var(--radius-050);
   --surface-fallback-shadow: var(--elevation-5);
 `;
+
+/** Hello PC 1.4.0 renamed most tokens (text+icon → content, badge → accent,
+ *  surfaces → surface, space-* → spacing-*, stroke-* → border-width-*, …).
+ *  The old custom properties stay as aliases of the new ones for one release
+ *  so apps on the previous names keep their colors while they migrate.
+ *  Declared on every `[data-theme]` scope (not just :root) so each alias
+ *  resolves against that scope's theme. */
+const renames = JSON.parse(readFileSync(join(here, 'token-renames-1.4.0.json'), 'utf8')).renames;
+const legacyLines = Object.entries(renames)
+  .map(([oldName, newName]) => `  ${oldName}: var(${newName});`)
+  .sort()
+  .join('\n');
+
+const WIN_HCT_DEFAULT = 'aquatic';
+const winHctPalettes = Object.entries(winHct.themes)
+  .map(([key, palette]) => {
+    const selector =
+      key === WIN_HCT_DEFAULT
+        ? `[data-theme='win hct'],\n[data-win-hct='${key}'][data-theme='win hct'],\n[data-win-hct='${key}'] [data-theme='win hct']`
+        : `[data-win-hct='${key}'][data-theme='win hct'],\n[data-win-hct='${key}'] [data-theme='win hct']`;
+    const label = key === WIN_HCT_DEFAULT ? `${key} (default)` : key;
+    return `/* Windows contrast theme: ${label} */\n${selector} {\n${paletteLines(palette)}\n}`;
+  })
+  .join('\n\n');
+const winHctSystemPalette = `/* Live Windows colors: data-win-hct="system", or whenever the OS forces colors. */
+[data-win-hct='system'][data-theme='win hct'],
+[data-win-hct='system'] [data-theme='win hct'] {
+${paletteLines(CSS_SYSTEM_COLORS)}
+}
+
+@media (forced-colors: active) {
+  [data-theme='win hct'] {
+${paletteLines(CSS_SYSTEM_COLORS).replace(/^/gm, '  ')}
+  }
+}`;
 
 const banner = `/* GENERATED by scripts/build-hellopc-css-vars.mjs from tokens.json.
  * Do not edit by hand — run \`npm run build:hellopc-vars\`.
@@ -172,9 +199,23 @@ ${fallbackFill('dark.a')}}
 [data-theme='win hct'] {
 ${colorLines('win hct').join('\n')}
 ${fallbackFill('win hct')}}
+
+${winHctPalettes}
+
+${winHctSystemPalette}
+
+/* Deprecated (Hello PC 1.4.0): pre-1.4.0 names, kept as aliases for one release.
+ * Use the new names above. Map: scripts/token-renames-1.4.0.json */
+:root,
+[data-theme] {
+${legacyLines}
+}
 `;
 
 writeFileSync(outPath, css);
 const count = colorLines('light.a').length;
 const modeCount = Object.keys(theme).length;
-console.log(`[cake-vars] wrote src/hellopc/tokens/hellopc-vars.css — ${count} color vars × ${modeCount} modes + structure.`);
+console.log(
+  `[cake-vars] wrote src/hellopc/tokens/hellopc-vars.css — ${count} color vars × ${modeCount} modes + structure, ` +
+    `${Object.keys(winHct.themes).length} win hct themes, ${Object.keys(renames).length} deprecated aliases.`
+);

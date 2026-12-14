@@ -46,10 +46,10 @@ stretches to its container's width.
 
 | Part | Tokens |
 | --- | --- |
-| Title | \`--color-text-icon-primary\`; \`sm\` \`--type-size-subject\` medium, \`md\` \`--type-size-title\` bold, \`lg\` \`--type-size-page\` bold (−0.4px tracking); line-height 1.35 |
-| Description | \`--color-text-icon-secondary\`, regular; \`sm\` \`--type-size-caption\`, \`md\` \`--type-size-body\`, \`lg\` \`--type-size-subject\`; 0.2px tracking |
-| Count | **Counter** secondary · subtle (\`--color-secondary-secondary-overlay\` / \`--color-secondary-secondary\`) |
-| Gaps | title ↔ description \`--space-025\`; title ↔ count and between actions \`--space-100\`; title group ↔ actions \`--space-300\` (minimum) |
+| Title | \`--color-content-primary\`; \`sm\` \`--type-size-subject\` medium, \`md\` \`--type-size-title\` bold, \`lg\` \`--type-size-page\` bold (−0.4px tracking); line-height 1.35 |
+| Description | \`--color-content-secondary\`, regular; \`sm\` \`--type-size-caption\`, \`md\` \`--type-size-body\`, \`lg\` \`--type-size-subject\`; 0.2px tracking |
+| Count | **Counter** secondary · subtle (\`--color-secondary-overlay\` / \`--color-secondary-fill\`) |
+| Gaps | title ↔ description \`--spacing-025\`; title ↔ count and between actions \`--spacing-100\`; title group ↔ actions \`--spacing-300\` (minimum) |
 | Actions | **Button** / **IconButton** — their own tokens |
 
 ## Accessibility

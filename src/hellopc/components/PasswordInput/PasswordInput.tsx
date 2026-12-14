@@ -23,11 +23,11 @@ import {
  * between the input and the eye toggle.
  *
  * State model (matching Figma):
- * - default: `--color-surfaces-on-container-high` + hairline border.
+ * - default: `--color-surface-on-container-high` + hairline border.
  * - hover: border raises to `--color-stroke-border-high`.
- * - typing: white surface and `--stroke-150` primary border, with the
+ * - typing: white surface and `--border-width-150` primary border, with the
  *   PasswordMenu visible below the field.
- * - error / success: semantic overlay fill + `--stroke-150` semantic border;
+ * - error / success: semantic overlay fill + `--border-width-150` semantic border;
  *   error helper tone matches.
  * - disabled: the established hello pc disabled field treatment (not exported
  *   in this Figma component): disabled fill, no border, dim text/action.
@@ -42,7 +42,7 @@ type PasswordStatus = 'default' | 'success' | 'error';
 const Root = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   width: 100%;
   max-width: 320px;
   font-family: var(--font-family);
@@ -52,7 +52,7 @@ const FieldGroup = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
 `;
 
@@ -62,10 +62,10 @@ const Box = styled.div<{ $status: PasswordStatus }>`
   align-items: center;
   width: 100%;
   height: ${FIELD_HEIGHT}px;
-  padding: 0 var(--space-200);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  padding: 0 var(--spacing-200);
+  border: var(--border-width-100) solid var(--color-stroke-border);
   border-radius: var(--radius-200);
-  background: var(--color-surfaces-on-container-high);
+  background: var(--color-surface-on-container-high);
   transition: background 120ms ease, border-color 120ms ease;
 
   &:hover:not(:focus-within) {
@@ -73,38 +73,38 @@ const Box = styled.div<{ $status: PasswordStatus }>`
   }
 
   &:focus-within {
-    background: var(--color-surfaces-container);
-    border: var(--stroke-150) solid var(--color-primary-primary);
+    background: var(--color-surface-container);
+    border: var(--border-width-150) solid var(--color-primary-fill);
   }
 
   ${(p) =>
     p.$status === 'success' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-success-success-overlay);
-        border: var(--stroke-150) solid var(--color-success-success);
+        background: var(--color-success-overlay);
+        border: var(--border-width-150) solid var(--color-success-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
     `}
 
   ${(p) =>
     p.$status === 'error' &&
     `
       &, &:hover:not(:focus-within), &:focus-within {
-        background: var(--color-error-error-overlay);
-        border: var(--stroke-150) solid var(--color-error-error);
+        background: var(--color-error-overlay);
+        border: var(--border-width-150) solid var(--color-error-fill);
       }
       /* The validation overlay is solid highlight in win hct: content on it
          takes the on-overlay text tokens (same values as before in light/dark). */
-      & input:not(:disabled) { color: var(--color-text-icon-on-surface); }
+      & input:not(:disabled) { color: var(--color-content-on-surface); }
     `}
 
   &:has(input:disabled) {
-    background: var(--color-disabled-disabled);
+    background: var(--color-disabled-fill);
     border-color: transparent;
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 `;
@@ -113,25 +113,25 @@ const Input = styled(RadixPasswordToggleField.Input)`
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: 0 var(--space-100);
+  padding: 0 var(--spacing-100);
   border: none;
   outline: none;
   background: transparent;
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
 
   &::placeholder {
-    color: var(--color-text-icon-placeholder);
+    color: var(--color-content-placeholder);
   }
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
 
     &::placeholder {
-      color: var(--color-disabled-disabled-inverse);
+      color: var(--color-disabled-fill-inverse);
     }
   }
 `;
@@ -148,18 +148,18 @@ const Toggle = styled(RadixPasswordToggleField.Toggle)`
   border: none;
   border-radius: var(--radius-1000);
   background: transparent;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   cursor: pointer;
 
   &:disabled {
-    color: var(--color-disabled-disabled-inverse);
+    color: var(--color-disabled-fill-inverse);
     cursor: not-allowed;
   }
 
   &:focus-visible::after {
     position: absolute;
-    inset: calc(var(--space-025) * -1);
-    border: var(--stroke-200) solid var(--color-primary-primary);
+    inset: calc(var(--spacing-025) * -1);
+    border: var(--border-width-200) solid var(--color-primary-fill);
     border-radius: var(--radius-1000);
     content: '';
     pointer-events: none;
@@ -174,7 +174,7 @@ const Toggle = styled(RadixPasswordToggleField.Toggle)`
 /** PasswordMenu begins one stroke below the Figma field group (68px top). */
 const StrengthMenu = styled.div`
   position: absolute;
-  top: calc(100% + var(--stroke-100));
+  top: calc(100% + var(--border-width-100));
   left: 0;
   z-index: 1;
 `;

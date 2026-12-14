@@ -66,9 +66,9 @@ import { Button } from '@/hellopc/components/Button';
 
 | Part | Tokens |
 | --- | --- |
-| padding / gaps | \`--space-600\` (32px) padding + body gap, \`--space-300\` (16px), \`--space-100\` (8px) |
-| leading | \`--type-size-subject\` (16px), \`--font-weight-regular\`, \`--color-text-icon-primary\` |
-| title | \`--type-size-hero\` (42px), \`--font-weight-bold\`, \`--color-text-icon-primary\` |
+| padding / gaps | \`--spacing-600\` (32px) padding + body gap, \`--spacing-300\` (16px), \`--spacing-100\` (8px) |
+| leading | \`--type-size-subject\` (16px), \`--font-weight-regular\`, \`--color-content-primary\` |
+| title | \`--type-size-hero\` (42px), \`--font-weight-bold\`, \`--color-content-primary\` |
 | primary body | \`--type-size-title\` (20px), \`--font-weight-regular\` |
 | secondary body | \`--type-size-subject\` (16px), \`--font-weight-regular\` |
 | actions | hello pc **Button** (\`size="lg"\`; \`fill\` hero / \`tonal\` banner) |

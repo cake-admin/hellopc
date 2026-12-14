@@ -16,7 +16,7 @@ import { HorizontalTabsSizeContext, type HorizontalTabsSize } from './Horizontal
  * Despite sharing a Figma component name with the vertical row, this is a
  * distinctly different skin: a 48px pill-cornered tab whose selected indicator
  * is a **bottom underline** rather than a leading bar, and whose selected label
- * uses `--color-text-icon-on-tonal` rather than `--color-primary-primary`.
+ * uses `--color-content-on-tonal` rather than `--color-primary-fill`.
  *
  * Must be rendered inside `HorizontalTabsList` within `HorizontalTabs`.
  */
@@ -46,7 +46,7 @@ const IndicatorSlot = styled.span`
   align-items: flex-start;
   width: 100%;
   height: ${INDICATOR_HEIGHT}px;
-  padding: 0 var(--space-300);
+  padding: 0 var(--spacing-300);
 `;
 
 const LabelRow = styled.span<{ $size: HorizontalTabsSize }>`
@@ -54,12 +54,12 @@ const LabelRow = styled.span<{ $size: HorizontalTabsSize }>`
   flex: 1 1 0%;
   align-items: center;
   justify-content: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   min-height: 0;
   padding: ${(p) =>
     p.$size === 'compact'
-      ? 'var(--space-075) var(--space-100)'
-      : 'var(--space-150) var(--space-200) var(--space-100)'};
+      ? 'var(--spacing-075) var(--spacing-100)'
+      : 'var(--spacing-150) var(--spacing-200) var(--spacing-100)'};
   white-space: nowrap;
 `;
 
@@ -69,7 +69,7 @@ const Column = styled.span<{ $size: HorizontalTabsSize }>`
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding: 0 ${(p) => (p.$size === 'compact' ? 'var(--space-050)' : 'var(--space-100)')};
+  padding: 0 ${(p) => (p.$size === 'compact' ? 'var(--spacing-050)' : 'var(--spacing-100)')};
 `;
 
 const Trigger = styled(RadixTabs.Trigger)<{ $size: HorizontalTabsSize }>`
@@ -84,7 +84,7 @@ const Trigger = styled(RadixTabs.Trigger)<{ $size: HorizontalTabsSize }>`
   appearance: none;
   border-radius: var(--radius-300);
   background: transparent;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);
@@ -96,33 +96,33 @@ const Trigger = styled(RadixTabs.Trigger)<{ $size: HorizontalTabsSize }>`
 
   /* Not selected. */
   &:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
+    background: var(--color-tonal-secondary-overlay-hover);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
+    background: var(--color-tonal-secondary-overlay-press);
   }
   /* win hct paints the hover/press overlay solid white, so the unselected
      label switches to its on-overlay pair (same value as text-icon-primary
      in light and dark). */
   &[data-state='inactive']:hover:not(:disabled),
   &[data-state='inactive']:active:not(:disabled) {
-    color: var(--color-text-icon-on-tonal-secondary);
+    color: var(--color-content-on-tonal-secondary);
   }
 
   /* Selected — Radix owns data-state, so selection is never tracked here. */
   &[data-state='active'] {
-    background: var(--color-tonal-tonal-overlay);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-overlay);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-bold);
   }
   &[data-state='active']:hover:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-hover);
+    background: var(--color-tonal-overlay-hover);
   }
   &[data-state='active']:active:not(:disabled) {
-    background: var(--color-tonal-tonal-overlay-press);
+    background: var(--color-tonal-overlay-press);
   }
   &[data-state='active']:not(:disabled) ${Indicator} {
-    background: var(--color-primary-primary);
+    background: var(--color-primary-fill);
   }
 
   /* Disabled wins over the selected treatment: Figma drops both the fill and
@@ -130,7 +130,7 @@ const Trigger = styled(RadixTabs.Trigger)<{ $size: HorizontalTabsSize }>`
   &:disabled {
     cursor: not-allowed;
     background: transparent;
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
     font-weight: var(--font-weight-medium);
   }
 
@@ -138,8 +138,8 @@ const Trigger = styled(RadixTabs.Trigger)<{ $size: HorizontalTabsSize }>`
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: calc(-1 * var(--stroke-200));
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: calc(-1 * var(--border-width-200));
   }
 
   @media (prefers-reduced-motion: reduce) {

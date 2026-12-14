@@ -9,8 +9,8 @@ const TriggerLabel = ({ children }: { children: React.ReactNode }) => (
     style={{
       padding: '8px 12px',
       borderRadius: 8,
-      background: 'var(--color-surfaces-on-container)',
-      color: 'var(--color-text-icon-primary)',
+      background: 'var(--color-surface-on-container)',
+      color: 'var(--color-content-primary)',
       fontFamily: 'var(--font-family)',
     }}
   >
@@ -58,13 +58,13 @@ surface reuses hello pc **IconButton** for close and **Button** for default acti
 
 | Part | Tokens |
 | --- | --- |
-| blurred surface | \`--color-surfaces-container-blur-high\`, 45px backdrop blur |
-| title | \`--font-family\`, \`--type-size-subtitle\`, \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| body | \`--font-family\`, \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-text-icon-primary\` |
-| step text | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| padding / gaps / shape | \`--space-500\`, \`--space-300\`, \`--space-200\`, \`--space-100\`, \`--radius-400\` |
+| blurred surface | \`--color-surface-container-blur-high\`, 45px backdrop blur |
+| title | \`--font-family\`, \`--type-size-subtitle\`, \`--font-weight-medium\`, \`--color-content-primary\` |
+| body | \`--font-family\`, \`--type-size-body\` (14px), \`--font-weight-regular\`, \`--color-content-primary\` |
+| step text | \`--type-size-body\`, \`--font-weight-medium\`, \`--color-content-primary\` |
+| padding / gaps / shape | \`--spacing-500\`, \`--spacing-300\`, \`--spacing-200\`, \`--spacing-100\`, \`--radius-400\` |
 | elevation | \`--elevation-5\` (Figma \`elevation/5\`) |
-| trigger focus ring | \`--stroke-200\`, \`--color-primary-primary\`, \`--space-025\` offset |
+| trigger focus ring | \`--border-width-200\`, \`--color-primary-fill\`, \`--spacing-025\` offset |
 | actions | delegated to reusable \`Button\` and \`IconButton\` tokens |
 
 ## Accessibility

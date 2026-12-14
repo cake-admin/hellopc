@@ -45,19 +45,19 @@ input/eye group. \`status\` overlays validation chrome and suppresses the menu.
 
 | Part · state | Tokens |
 | --- | --- |
-| default field | \`--color-surfaces-on-container-high\`, \`--stroke-100\`, \`--color-stroke-border\` |
+| default field | \`--color-surface-on-container-high\`, \`--border-width-100\`, \`--color-stroke-border\` |
 | hover | \`--color-stroke-border-high\` |
-| typing / focus | \`--color-surfaces-container\`, \`--stroke-150\`, \`--color-primary-primary\` |
-| success | \`--color-success-success-overlay\`, \`--color-success-success\`; input text \`--color-text-icon-on-surface\` |
-| error | \`--color-error-error-overlay\`, \`--color-error-error\`; input text \`--color-text-icon-on-surface\` |
-| disabled | \`--color-disabled-disabled\`, \`--color-disabled-disabled-inverse\` |
-| text / placeholder / eye | \`--color-text-icon-primary\`, \`--color-text-icon-placeholder\`, \`--color-text-icon-secondary\`, \`--type-size-body\` |
-| layout / shape | \`--space-050\`, \`--space-100\`, \`--space-200\`, \`--radius-200\`, \`--radius-1000\` |
-| focusable eye action | \`--stroke-200\`, \`--color-primary-primary\`, \`--radius-1000\` |
-| policy overlay | Password Menu's token recipe: \`--color-surfaces-container\`, \`--elevation-3\`, semantic progress and requirement tokens |
+| typing / focus | \`--color-surface-container\`, \`--border-width-150\`, \`--color-primary-fill\` |
+| success | \`--color-success-overlay\`, \`--color-success-fill\`; input text \`--color-content-on-surface\` |
+| error | \`--color-error-overlay\`, \`--color-error-fill\`; input text \`--color-content-on-surface\` |
+| disabled | \`--color-disabled-fill\`, \`--color-disabled-fill-inverse\` |
+| text / placeholder / eye | \`--color-content-primary\`, \`--color-content-placeholder\`, \`--color-content-secondary\`, \`--type-size-body\` |
+| layout / shape | \`--spacing-050\`, \`--spacing-100\`, \`--spacing-200\`, \`--radius-200\`, \`--radius-1000\` |
+| focusable eye action | \`--border-width-200\`, \`--color-primary-fill\`, \`--radius-1000\` |
+| policy overlay | Password Menu's token recipe: \`--color-surface-container\`, \`--elevation-3\`, semantic progress and requirement tokens |
 
 Figma intrinsic geometry is a 320px-wide field, 40px input, and 24px visibility
-slot. Password Menu is placed one \`--stroke-100\` below the field group, which
+slot. Password Menu is placed one \`--border-width-100\` below the field group, which
 matches the 68px Figma typing-state offset.
 
 ## Accessibility

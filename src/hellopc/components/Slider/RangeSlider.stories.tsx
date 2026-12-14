@@ -49,14 +49,14 @@ Hover, keyboard focus, and dragging expose each thumb's current-value marker.
 
 | Part | Tokens |
 | --- | --- |
-| inactive track | \`--color-stroke-border\`; disabled \`--color-disabled-disabled\` |
-| selected range + thumbs | \`--color-primary-primary\`; disabled \`--color-disabled-disabled-inverse\` |
-| hover / focus / press state layer | \`--color-primary-primary-overlay-hover\`, \`--color-primary-primary-overlay-press\` |
+| inactive track | \`--color-stroke-border\`; disabled \`--color-disabled-fill\` |
+| selected range + thumbs | \`--color-primary-fill\`; disabled \`--color-disabled-fill-inverse\` |
+| hover / focus / press state layer | \`--color-primary-overlay-hover\`, \`--color-primary-overlay-press\` |
 | thumb elevation | \`--elevation-0\` |
-| markers | \`--color-primary-primary\`, \`--color-text-icon-on-primary\`, \`--radius-1000\`, \`--space-050\`, \`--space-100\` |
-| endpoint labels | \`--font-family\`, \`--type-size-body\`, \`--color-text-icon-primary\` |
-| track / tick shape | \`--radius-50\`, \`--radius-1000\`, \`--space-025\` |
-| row spacing | \`--space-100\` padding, \`--space-300\` gap |
+| markers | \`--color-primary-fill\`, \`--color-content-on-primary\`, \`--radius-1000\`, \`--spacing-050\`, \`--spacing-100\` |
+| endpoint labels | \`--font-family\`, \`--type-size-body\`, \`--color-content-primary\` |
+| track / tick shape | \`--radius-050\`, \`--radius-1000\`, \`--spacing-025\` |
+| row spacing | \`--spacing-100\` padding, \`--spacing-300\` gap |
 
 ## Accessibility
 

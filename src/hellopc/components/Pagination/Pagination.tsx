@@ -42,7 +42,7 @@ const Row = styled.ul`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-075);
+  gap: var(--spacing-075);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -67,14 +67,14 @@ const PageButton = styled.button<{ $current: boolean }>`
   appearance: none;
   height: ${PAGE_BUTTON_SIZE}px;
   min-width: ${PAGE_BUTTON_MIN_WIDTH}px;
-  padding: 0 var(--space-100);
+  padding: 0 var(--spacing-100);
   border: none;
   border-radius: var(--radius-1000);
-  background: ${(p) => (p.$current ? 'var(--color-secondary-secondary-overlay)' : 'transparent')};
+  background: ${(p) => (p.$current ? 'var(--color-secondary-overlay)' : 'transparent')};
   /* The current page sits on the secondary overlay, which win hct paints solid
      highlight; its label takes the on-overlay text token. */
   color: ${(p) =>
-    p.$current ? 'var(--color-text-icon-on-surface)' : 'var(--color-surfaces-inverse-container)'};
+    p.$current ? 'var(--color-content-on-surface)' : 'var(--color-surface-inverse-container)'};
   font-family: var(--font-family);
   font-size: var(--type-size-caption);
   font-weight: var(--font-weight-bold);
@@ -84,31 +84,31 @@ const PageButton = styled.button<{ $current: boolean }>`
   transition: background 120ms ease;
 
   &:hover:not(:disabled) {
-    background: var(--color-secondary-secondary-overlay-hover);
-    color: var(--color-text-icon-on-surface);
+    background: var(--color-secondary-overlay-hover);
+    color: var(--color-content-on-surface);
   }
   &:active:not(:disabled) {
-    background: var(--color-tonal-tonal-secondary-overlay-press);
-    color: var(--color-text-icon-on-tonal-secondary);
+    background: var(--color-tonal-secondary-overlay-press);
+    color: var(--color-content-on-tonal-secondary);
   }
   &:disabled {
     cursor: not-allowed;
-    color: var(--color-text-icon-disabled);
+    color: var(--color-content-disabled);
   }
 
   &:focus {
     outline: none;
   }
   &:focus-visible {
-    outline: var(--stroke-200) solid var(--color-primary-primary);
-    outline-offset: var(--space-025);
+    outline: var(--border-width-200) solid var(--color-primary-fill);
+    outline-offset: var(--spacing-025);
   }
 `;
 
 const Meta = styled.span`
   display: inline-flex;
   align-items: center;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-regular);
@@ -120,7 +120,7 @@ const Meta = styled.span`
 const DropdownGroup = styled.li`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
 `;
 
 export type PaginationVariant = 'numbers' | 'dropdown';

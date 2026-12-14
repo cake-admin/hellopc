@@ -8,28 +8,28 @@ const Panel = styled.div`
   box-sizing: border-box;
   width: 280px;
   border-radius: var(--radius-300);
-  border: var(--stroke-100) solid var(--color-stroke-border);
-  background: var(--color-surfaces-container);
+  border: var(--border-width-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
   overflow: hidden;
 `;
 
 const Rows = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-100);
-  padding: var(--space-300);
+  gap: var(--spacing-100);
+  padding: var(--spacing-300);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 `;
 
 const WideRow = styled.div`
   display: flex;
-  gap: var(--space-300);
-  padding: var(--space-300);
+  gap: var(--spacing-300);
+  padding: var(--spacing-300);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   white-space: nowrap;
 `;
 
@@ -108,10 +108,10 @@ hand-rolled scrollbars left:
 
 | Part | Tokens |
 | --- | --- |
-| thumb | \`--color-stroke-border-high\`, \`--radius-50\` (4px) |
+| thumb | \`--color-stroke-border-high\`, \`--radius-050\` (4px) |
 | thumb width | 4px at rest → 8px on hover/drag (Figma bar geometry, node 123:6261) |
-| track inset | \`--space-050\` (4px) around the thumb |
-| native fallback | \`nativeScrollbarStyles\` — same \`--color-stroke-border-high\` / \`--radius-50\` |
+| track inset | \`--spacing-050\` (4px) around the thumb |
+| native fallback | \`nativeScrollbarStyles\` — same \`--color-stroke-border-high\` / \`--radius-050\` |
 
 ## Accessibility
 
@@ -230,7 +230,7 @@ export const Both: Story = {
   render: () => (
     <Panel style={{ width: 320 }}>
       <Scrollbar orientation="both" maxHeight={220} maxWidth={320}>
-        <div style={{ padding: 'var(--space-300)', width: 560 }}>
+        <div style={{ padding: 'var(--spacing-300)', width: 560 }}>
           <Rows style={{ padding: 0 }}>{rows(20)}</Rows>
         </div>
       </Scrollbar>

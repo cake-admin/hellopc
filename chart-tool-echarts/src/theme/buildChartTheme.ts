@@ -103,8 +103,8 @@ function buildHctChartTheme(): ChartTheme {
       HCT.secondary,
       'hct',
       {
-        'primary.primary': HCT.primary,
-        'secondary.secondary': HCT.secondary,
+        'primary.fill': HCT.primary,
+        'secondary.fill': HCT.secondary,
       },
       [...HCT_CATEGORICAL],
       { ...HCT.semantic },

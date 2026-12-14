@@ -21,10 +21,10 @@ const Surface = styled.div`
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   /* Figma win.htc.border: transparent in light/dark, white in win hct, where
      forced colors strip the shadow — the edge keeps the menu visible. */
-  border: var(--stroke-100) solid var(--color-stroke-border-zero-win-hct);
+  border: var(--border-width-100) solid var(--color-stroke-border-hidden);
   border-radius: var(--radius-300);
   box-shadow: var(--elevation-3);
 `;
@@ -32,8 +32,8 @@ const Surface = styled.div`
 const Slot = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
-  padding: var(--space-100);
+  gap: var(--spacing-050);
+  padding: var(--spacing-100);
 `;
 
 export interface MenuContainerProps extends React.HTMLAttributes<HTMLDivElement> {

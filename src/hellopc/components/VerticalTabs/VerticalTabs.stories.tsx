@@ -11,14 +11,14 @@ import { VerticalTabsSectionHeader, VerticalTabsDivider } from './VerticalTabsSe
 const Panel = ({ title }: { title: string }) => (
   <div
     style={{
-      padding: 'var(--space-300)',
+      padding: 'var(--spacing-300)',
       borderRadius: 'var(--radius-300)',
-      background: 'var(--color-surfaces-on-container-high)',
+      background: 'var(--color-surface-on-container-high)',
       minWidth: 260,
     }}
   >
     <p style={{ margin: 0, fontWeight: 'var(--font-weight-medium)' as never }}>{title}</p>
-    <p style={{ margin: '8px 0 0', color: 'var(--color-text-icon-secondary)' }}>
+    <p style={{ margin: '8px 0 0', color: 'var(--color-content-secondary)' }}>
       Panel content for {title.toLowerCase()}.
     </p>
   </div>
@@ -55,8 +55,8 @@ rows, nested sub-items, and dividers stacked in one rail.
 | \`VerticalTabsDivider\` | — | A rule between groups (reuses \`Divider\`) |
 
 The rail's geometry comes from the assembled nav (node 147:8709):
-\`--space-050\` padding, \`--space-025\` between rows, \`--radius-200\` corners. Only
-the rail↔panel gap (\`--space-500\`) is a local choice, since Figma draws the nav
+\`--spacing-050\` padding, \`--spacing-025\` between rows, \`--radius-200\` corners. Only
+the rail↔panel gap (\`--spacing-500\`) is a local choice, since Figma draws the nav
 standalone without a panel beside it.
 
 ### Collapsible groups
@@ -94,13 +94,13 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| root layout | \`display: flex\`, \`--space-500\` (24px) rail↔panel gap |
-| rail | column, \`--space-025\` (2px) between rows, \`--space-050\` (4px) padding, \`--radius-200\` (12px) |
-| section header | \`--type-size-caption\` (12px), \`--font-weight-medium\`, \`--color-text-icon-secondary\`, 0.2px tracking; inset \`--space-100\`/\`--space-300\`/\`--space-050\` |
-| divider row | the **Divider** element (\`--color-stroke-border\`, matching Figma's \`#E3E3E3\`); inset \`--space-100\` / \`--space-300\` bottom |
+| root layout | \`display: flex\`, \`--spacing-500\` (24px) rail↔panel gap |
+| rail | column, \`--spacing-025\` (2px) between rows, \`--spacing-050\` (4px) padding, \`--radius-200\` (12px) |
+| section header | \`--type-size-caption\` (12px), \`--font-weight-medium\`, \`--color-content-secondary\`, 0.2px tracking; inset \`--spacing-100\`/\`--spacing-300\`/\`--spacing-050\` |
+| divider row | the **Divider** element (\`--color-stroke-border\`, matching Figma's \`#E3E3E3\`); inset \`--spacing-100\` / \`--spacing-300\` bottom |
 | group chevron | 24px, \`currentColor\` so it follows the row's label |
-| panel | \`--type-size-body\`, \`--color-text-icon-primary\` |
-| panel focus ring | \`--stroke-200\` \`--color-primary-primary\` at \`--space-025\` offset |
+| panel | \`--type-size-body\`, \`--color-content-primary\` |
+| panel focus ring | \`--border-width-200\` \`--color-primary-fill\` at \`--spacing-025\` offset |
 
 Row-level tokens live on **Vertical Tab Item** and **Vertical Tab Sub-item**.
 
@@ -317,7 +317,7 @@ export const SemanticSections: Story = {
             fontSize: 'var(--type-size-caption)',
             fontWeight: 500,
             letterSpacing: '0.2px',
-            color: 'var(--color-text-icon-secondary)',
+            color: 'var(--color-content-secondary)',
           }}
         >
           General
@@ -335,7 +335,7 @@ export const SemanticSections: Story = {
             fontSize: 'var(--type-size-caption)',
             fontWeight: 500,
             letterSpacing: '0.2px',
-            color: 'var(--color-text-icon-secondary)',
+            color: 'var(--color-content-secondary)',
           }}
         >
           Settings

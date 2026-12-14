@@ -37,16 +37,16 @@ const STAR = { sm: '28px', lg: '32px' } as const;
 const Root = styled.div<{ $size: StarRatingSize }>`
   display: inline-flex;
   align-items: center;
-  gap: ${(p) => (p.$size === 'lg' ? 'var(--space-100)' : 'var(--space-050)')};
+  gap: ${(p) => (p.$size === 'lg' ? 'var(--spacing-100)' : 'var(--spacing-050)')};
   font-family: var(--font-family);
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   line-height: 1.35;
 `;
 
 const Stars = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 /** Filled stars: rating-filled with a rating-outline edge; empty stars: a

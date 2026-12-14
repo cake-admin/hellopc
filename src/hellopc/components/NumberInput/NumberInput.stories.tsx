@@ -14,7 +14,7 @@ const meta = {
 A numeric stepper field, **composed from the reusable form elements**:
 [Input Label](?path=/docs/elements-input-label--docs) above and an optional
 [Helper String](?path=/docs/elements-helper-string--docs) below — stacked with
-a \`--space-100\` label gap per the Figma auto-layout. The decrement/increment
+a \`--spacing-100\` label gap per the Figma auto-layout. The decrement/increment
 buttons **reuse [Icon Button](?path=/docs/components-button-icon-button--docs)**
 (\`variant="ghost"\`, \`intent="secondary"\`) rather than reimplementing icon
 buttons from scratch.
@@ -49,16 +49,16 @@ in favor of the hello pc stepper buttons; arrow-key stepping still works for fre
 
 | State | Field | Value text |
 | --- | --- | --- |
-| resting / hover | \`--color-surfaces-on-container-high\` fill, \`--stroke-100\` \`--color-stroke-border\` (hover: \`-high\`) | \`--color-text-icon-secondary\` |
-| typing (focus) | \`--color-surfaces-container\` fill, \`--stroke-150\` \`--color-primary-primary\` | \`--color-text-icon-primary\` |
-| finished (has value) | \`--color-surfaces-container\` fill, \`--stroke-100\` \`--color-stroke-border-high\` | \`--color-text-icon-primary\` |
-| success | \`--color-success-success-overlay\` fill, \`--stroke-150\` \`--color-success-success\` | \`--color-text-icon-on-surface\` (steppers \`--color-text-icon-secondary-on-surface\`) |
-| error | \`--color-error-error-overlay\` fill, \`--stroke-150\` \`--color-error-error\` | \`--color-text-icon-on-surface\` (steppers \`--color-text-icon-secondary-on-surface\`) |
-| disabled | \`--color-disabled-disabled\` fill, \`--stroke-100\` \`--color-disabled-disabled-inverse\` border | \`--color-disabled-disabled-inverse\` |
+| resting / hover | \`--color-surface-on-container-high\` fill, \`--border-width-100\` \`--color-stroke-border\` (hover: \`-high\`) | \`--color-content-secondary\` |
+| typing (focus) | \`--color-surface-container\` fill, \`--border-width-150\` \`--color-primary-fill\` | \`--color-content-primary\` |
+| finished (has value) | \`--color-surface-container\` fill, \`--border-width-100\` \`--color-stroke-border-high\` | \`--color-content-primary\` |
+| success | \`--color-success-overlay\` fill, \`--border-width-150\` \`--color-success-fill\` | \`--color-content-on-surface\` (steppers \`--color-content-accent-secondary\`) |
+| error | \`--color-error-overlay\` fill, \`--border-width-150\` \`--color-error-fill\` | \`--color-content-on-surface\` (steppers \`--color-content-accent-secondary\`) |
+| disabled | \`--color-disabled-fill\` fill, \`--border-width-100\` \`--color-disabled-fill-inverse\` border | \`--color-disabled-fill-inverse\` |
 
 Shape is \`--radius-200\` (12px); heights are 40px (\`md\`) / 32px (\`sm\`), matching
 the stepper buttons' \`IconButton\` \`md\`/\`sm\` diameters 1:1; the value inset is
-\`--space-200\` leading / \`--space-100\` trailing.
+\`--spacing-200\` leading / \`--spacing-100\` trailing.
 
 ## Accessibility
 
@@ -70,7 +70,7 @@ the stepper buttons' \`IconButton\` \`md\`/\`sm\` diameters 1:1; the value inset
 - Native \`min\`/\`max\`/\`step\` attributes give the browser's own spinbutton
   semantics; arrow-key stepping keeps working even though the visual spin
   arrows are hidden. Buttons disable themselves at the \`min\`/\`max\` bound.
-- Focus is conveyed by the typing border (\`--stroke-150\` primary) — restyled,
+- Focus is conveyed by the typing border (\`--border-width-150\` primary) — restyled,
   never removed. \`status="error"\` also sets \`aria-invalid\`.
 
 ## Do / Don't

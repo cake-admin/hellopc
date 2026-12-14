@@ -43,7 +43,7 @@ Differences from the parent row, all from Figma:
 1. It indents past the parent's icon column so the labels line up.
 2. No leading icon, no indicator, no chevron — the indent carries the nesting.
 3. Selected-at-rest carries **no fill**, just the bold on-tonal label.
-4. Disabled paints a solid \`--color-disabled-disabled\` fill, where the parent
+4. Disabled paints a solid \`--color-disabled-fill\` fill, where the parent
    row stays transparent.
 
 > **Worth a designer's eye:** #4 is a real inconsistency between the two Figma
@@ -79,14 +79,14 @@ import {
 
 | Part | Tokens |
 | --- | --- |
-| row | \`--radius-150\` (8px); \`--space-200\` (12px) block, \`--space-300\` (16px) trailing |
-| leading inset | \`calc(--space-300 * 2 + 24px)\` = 56px — the parent's padding + icon + gap |
+| row | \`--radius-150\` (8px); \`--spacing-200\` (12px) block, \`--spacing-300\` (16px) trailing |
+| leading inset | \`calc(--spacing-300 * 2 + 24px)\` = 56px — the parent's padding + icon + gap |
 | label | \`--type-size-body\` (14px), 0.1px tracking; \`--font-weight-medium\`, \`--font-weight-bold\` when selected |
-| label color | \`--color-text-icon-primary\`; selected \`--color-text-icon-on-tonal\`; disabled \`--color-disabled-disabled-inverse\`; unselected hover/press \`--color-text-icon-on-tonal-secondary\` |
-| selected fill | none at rest → hover \`--color-tonal-tonal-overlay-hover\` → press \`--color-tonal-tonal-overlay-press\` |
-| unselected fill | transparent → hover \`--color-tonal-tonal-secondary-overlay-hover\` → press \`--color-tonal-tonal-secondary-overlay-press\` |
-| disabled fill | \`--color-disabled-disabled\` |
-| focus ring | \`--stroke-200\` \`--color-primary-primary\`, inset |
+| label color | \`--color-content-primary\`; selected \`--color-content-on-tonal\`; disabled \`--color-disabled-fill-inverse\`; unselected hover/press \`--color-content-on-tonal-secondary\` |
+| selected fill | none at rest → hover \`--color-tonal-overlay-hover\` → press \`--color-tonal-overlay-press\` |
+| unselected fill | transparent → hover \`--color-tonal-secondary-overlay-hover\` → press \`--color-tonal-secondary-overlay-press\` |
+| disabled fill | \`--color-disabled-fill\` |
+| focus ring | \`--border-width-200\` \`--color-primary-fill\`, inset |
 
 Two deliberate departures from the raw Figma values, both flagged so they're not
 silent:
@@ -205,7 +205,7 @@ export const Disabled: Story = {
       description: {
         story:
           'Unlike the parent row, a disabled sub-item paints a solid ' +
-          '`--color-disabled-disabled` fill — faithful to Figma, and flagged above ' +
+          '`--color-disabled-fill` fill — faithful to Figma, and flagged above ' +
           'as an inconsistency between the two components.',
       },
     },

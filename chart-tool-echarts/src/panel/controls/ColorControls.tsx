@@ -48,8 +48,8 @@ function kindOf(label: string): Kind {
 
 const displayValue = (color: string): string => (color.startsWith('#') ? color.toUpperCase() : color);
 const DEFAULT_TOKEN: Record<'primary' | 'secondary', string> = {
-  primary: 'primary.primary',
-  secondary: 'secondary.secondary',
+  primary: 'primary.fill',
+  secondary: 'secondary.fill',
 };
 
 export function ColorControls() {

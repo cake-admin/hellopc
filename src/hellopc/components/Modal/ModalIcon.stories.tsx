@@ -51,13 +51,13 @@ is decorative, because the dialog heading already communicates the meaning.
 
 | Type · part | Tokens |
 | --- | --- |
-| generic icon | \`--color-text-icon-primary\` |
-| info | \`--color-info-info\` |
-| success | \`--color-success-success\` |
-| warning | \`--color-warning-warn\` |
-| error | \`--color-error-error\` |
-| neutral | \`--color-text-icon-primary\` (info circle-i shape) |
-| glyph inset | \`--space-050\` (4px) |
+| generic icon | \`--color-content-primary\` |
+| info | \`--color-info-fill\` |
+| success | \`--color-success-fill\` |
+| warning | \`--color-warning-fill\` |
+| error | \`--color-error-fill\` |
+| neutral | \`--color-content-primary\` (info circle-i shape) |
+| glyph inset | \`--spacing-050\` (4px) |
 
 Figma node 97:5706 specifies a 24px glyph with 4px state-layer padding,
 producing a 32px leading item.

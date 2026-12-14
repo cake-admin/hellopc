@@ -17,20 +17,20 @@ import { Info } from 'lucide-react';
 const Root = styled(RadixLabel.Root)<{ $size: 'sm' | 'md'; $disabled: boolean }>`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
   width: 100%;
   font-family: var(--font-family);
   font-weight: var(--font-weight-medium);
   font-size: ${(p) => (p.$size === 'md' ? 'var(--type-size-subject)' : 'var(--type-size-body)')};
   line-height: 1.35;
   color: ${(p) =>
-    p.$disabled ? 'var(--color-text-icon-disabled)' : 'var(--color-text-icon-primary)'};
+    p.$disabled ? 'var(--color-content-disabled)' : 'var(--color-content-primary)'};
 `;
 
 const TextGroup = styled.span`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
   min-width: 0;
   flex: 1;
 `;
@@ -51,7 +51,7 @@ const InfoSlot = styled.span`
 const Required = styled.span`
   font-weight: var(--font-weight-regular);
   font-size: var(--type-size-helper);
-  color: var(--color-text-icon-placeholder);
+  color: var(--color-content-placeholder);
   white-space: nowrap;
 `;
 

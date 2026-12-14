@@ -33,14 +33,14 @@ const Track = styled(RadixToggleGroup.Root)<{
 }>`
   display: inline-flex;
   align-items: center;
-  gap: var(--space-025);
+  gap: var(--spacing-025);
   border-radius: var(--radius-1000);
   background: ${(p) =>
     p.$intent === 'primary'
-      ? 'var(--color-primary-primary-overlay)'
-      : 'var(--color-secondary-secondary-overlay)'};
+      ? 'var(--color-primary-overlay)'
+      : 'var(--color-secondary-overlay)'};
   /* Figma insets the medium track by 2px; the small track sits flush. */
-  padding: ${(p) => (p.$size === 'md' ? 'var(--space-025)' : '0')};
+  padding: ${(p) => (p.$size === 'md' ? 'var(--spacing-025)' : '0')};
 
   /*
    * Dark + Windows HCT: overlay washes collapse or sit too close to the canvas,
@@ -50,13 +50,13 @@ const Track = styled(RadixToggleGroup.Root)<{
    */
   :root[data-theme='dark.a'] &,
   [data-theme='dark.a'] & {
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-stroke-border);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-stroke-border);
   }
 
   :root[data-theme='win hct'] &,
   [data-theme='win hct'] & {
-    background: var(--color-surfaces-container);
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-stroke-border);
+    background: var(--color-surface-container);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-stroke-border);
   }
 `;
 
@@ -73,9 +73,9 @@ const segmentContrastFixes = css`
   [data-theme='dark.a'] &:not([data-state='on']):hover:not(:disabled),
   :root[data-theme='win hct'] &:not([data-state='on']):hover:not(:disabled),
   [data-theme='win hct'] &:not([data-state='on']):hover:not(:disabled) {
-    background: var(--color-surfaces-inverse-container);
-    color: var(--color-text-icon-inverse);
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-primary-primary);
+    background: var(--color-surface-inverse-container);
+    color: var(--color-content-inverse);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
   }
 
   /*
@@ -87,14 +87,14 @@ const segmentContrastFixes = css`
   [data-theme='dark.a'] &[data-state='on'],
   :root[data-theme='win hct'] &[data-state='on'],
   [data-theme='win hct'] &[data-state='on'] {
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-primary-primary);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
   }
 
   :root[data-theme='dark.a'] &[data-state='on']:hover:not(:disabled),
   [data-theme='dark.a'] &[data-state='on']:hover:not(:disabled),
   :root[data-theme='win hct'] &[data-state='on']:hover:not(:disabled),
   [data-theme='win hct'] &[data-state='on']:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 var(--stroke-100) var(--color-primary-primary);
+    box-shadow: inset 0 0 0 var(--border-width-100) var(--color-primary-fill);
   }
 `;
 

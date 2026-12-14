@@ -6,10 +6,10 @@ import { getActiveSection } from '../data/nav';
 const SubBar = styled.div`
   display: flex;
   align-items: center;
-  gap: var(--space-100);
-  padding: var(--space-200) var(--space-400);
-  background: var(--color-surfaces-canvas);
-  border-bottom: var(--stroke-100) solid var(--color-stroke-border);
+  gap: var(--spacing-100);
+  padding: var(--spacing-200) var(--spacing-400);
+  background: var(--color-surface-canvas);
+  border-bottom: var(--border-width-100) solid var(--color-stroke-border);
   font-family: var(--font-family);
   overflow-x: auto;
 `;
@@ -18,22 +18,22 @@ const Tab = styled(NavLink)`
   display: inline-flex;
   align-items: center;
   height: 32px;
-  padding: 0 var(--space-200);
+  padding: 0 var(--spacing-200);
   border-radius: var(--radius-200);
   text-decoration: none;
   white-space: nowrap;
   font-size: var(--type-size-body);
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
 
   &:hover {
-    background: var(--color-tonal-tonal-secondary-overlay-hover);
-    color: var(--color-text-icon-primary);
+    background: var(--color-tonal-secondary-overlay-hover);
+    color: var(--color-content-primary);
     text-decoration: none;
   }
 
   &.active {
-    background: var(--color-tonal-tonal-lightest);
-    color: var(--color-text-icon-on-tonal);
+    background: var(--color-tonal-fill-lightest);
+    color: var(--color-content-on-tonal);
     font-weight: var(--font-weight-medium);
   }
 `;

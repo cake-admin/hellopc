@@ -21,7 +21,7 @@ const meta = {
 A single-select field, **composed from the reusable form elements**:
 [Input Label](?path=/docs/elements-input-label--docs) above, the select
 trigger, and [Helper String](?path=/docs/elements-helper-string--docs) below —
-stacked with a \`--space-100\` label gap and a \`--space-050\` helper gap per
+stacked with a \`--spacing-100\` label gap and a \`--spacing-050\` helper gap per
 the Figma auto-layout. Use [Radio](?path=/docs/components-radio--docs) instead
 when there are only a few options and they should all be visible at once.
 
@@ -61,28 +61,28 @@ Builder**. A labelless Dropdown needs \`aria-label\`.
 
 | Part · state | Background | Border | Text |
 | --- | --- | --- | --- |
-| trigger · resting | \`--color-surfaces-on-container-high\` | \`--stroke-100\` \`--color-stroke-border\` | \`--color-text-icon-placeholder\` |
-| trigger · hover | \`--color-surfaces-on-container-high\` | \`--color-stroke-border-high\` | – |
-| trigger · open | \`--color-surfaces-container\` | \`--stroke-150\` \`--color-primary-primary\` | \`--color-text-icon-primary\` |
-| trigger · has value | \`--color-surfaces-on-container-high\` | \`--color-stroke-border-high\` | \`--color-text-icon-primary\` |
-| trigger · disabled | \`--color-disabled-disabled\` | none | \`--color-disabled-disabled-inverse\` |
-| menu · container | \`--color-surfaces-container\` | \`--radius-300\`, \`--elevation-3\` | – |
-| menu item · resting | transparent | \`--radius-200\` | \`--color-secondary-secondary\` |
-| menu item · highlighted | \`--color-tonal-tonal-secondary-overlay-hover\` | – | \`--color-text-icon-on-tonal-secondary\` |
-| menu item · press | \`--color-tonal-tonal-secondary-overlay-press\` | – | – |
-| menu item · disabled | transparent | – | \`--color-text-icon-disabled\` |
+| trigger · resting | \`--color-surface-on-container-high\` | \`--border-width-100\` \`--color-stroke-border\` | \`--color-content-placeholder\` |
+| trigger · hover | \`--color-surface-on-container-high\` | \`--color-stroke-border-high\` | – |
+| trigger · open | \`--color-surface-container\` | \`--border-width-150\` \`--color-primary-fill\` | \`--color-content-primary\` |
+| trigger · has value | \`--color-surface-on-container-high\` | \`--color-stroke-border-high\` | \`--color-content-primary\` |
+| trigger · disabled | \`--color-disabled-fill\` | none | \`--color-disabled-fill-inverse\` |
+| menu · container | \`--color-surface-container\` | \`--radius-300\`, \`--elevation-3\` | – |
+| menu item · resting | transparent | \`--radius-200\` | \`--color-secondary-fill\` |
+| menu item · highlighted | \`--color-tonal-secondary-overlay-hover\` | – | \`--color-content-on-tonal-secondary\` |
+| menu item · press | \`--color-tonal-secondary-overlay-press\` | – | – |
+| menu item · disabled | transparent | – | \`--color-content-disabled\` |
 
 On Windows HCT (\`data-theme="win hct"\`), stroke/surface tokens collapse, so the
-trigger hover/open states use \`--color-surfaces-inverse-container\` +
-\`--color-primary-primary\`, highlighted items use the inverse surface, and a
-checked (non-highlighted) item keeps \`--color-text-icon-primary\` so it stays
+trigger hover/open states use \`--color-surface-inverse-container\` +
+\`--color-primary-fill\`, highlighted items use the inverse surface, and a
+checked (non-highlighted) item keeps \`--color-content-primary\` so it stays
 readable on the dark menu.
 Trigger shape is \`--radius-200\` (12px); height is 40px with a 24px arrow;
-paddings are \`--space-200\` trigger + \`--space-100\` inner text inset. Menu
-items are 36px tall with \`--space-100\` padding; text is \`--type-size-body\`.
+paddings are \`--spacing-200\` trigger + \`--spacing-100\` inner text inset. Menu
+items are 36px tall with \`--spacing-100\` padding; text is \`--type-size-body\`.
 
 **Deviations from Figma** (design corrections): the chosen value renders in
-\`--color-text-icon-primary\` rather than Figma's placeholder grey.
+\`--color-content-primary\` rather than Figma's placeholder grey.
 
 ## Accessibility
 
@@ -92,7 +92,7 @@ items are 36px tall with \`--space-100\` padding; text is \`--type-size-body\`.
   jump, Enter to choose, Escape to close — all provided by Radix.
 - The label is a real \`<label htmlFor>\`; a labelless field must get an
   \`aria-label\`. The helper is wired via \`aria-describedby\`.
-- Focus is conveyed by the primary border (\`--stroke-150\`) — restyled, never
+- Focus is conveyed by the primary border (\`--border-width-150\`) — restyled, never
   removed. \`required\` renders the visible "(required)" suffix.
 
 ## Do / Don't
@@ -195,7 +195,7 @@ export const WithValue: Story = {
         story:
           'A `defaultValue` puts the field in the "finish selecting" state: the ' +
           'greyish surface keeps a `--color-stroke-border-high` border and the ' +
-          'chosen value renders in `--color-text-icon-primary`.',
+          'chosen value renders in `--color-content-primary`.',
       },
     },
   },
@@ -213,7 +213,7 @@ export const DisabledOption: Story = {
       description: {
         story:
           'Individual options can be disabled — they render in ' +
-          '`--color-disabled-disabled-inverse` and cannot be highlighted or ' +
+          '`--color-disabled-fill-inverse` and cannot be highlighted or ' +
           'chosen. Open the menu to see the third item blocked.',
       },
     },

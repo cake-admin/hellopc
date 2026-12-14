@@ -29,9 +29,9 @@ const Root = styled.div`
   flex-direction: column;
   isolation: isolate;
   width: 100%;
-  border-radius: var(--radius-50);
+  border-radius: var(--radius-050);
   overflow: hidden;
-  background: var(--color-surfaces-container);
+  background: var(--color-surface-container);
   font-family: var(--font-family);
 `;
 
@@ -151,11 +151,11 @@ const FooterRoot = styled.div`
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-500);
+  gap: var(--spacing-500);
   width: 100%;
   /* p-8 from Figma 178:10140 */
-  padding: var(--space-100);
-  background: var(--color-surfaces-container);
+  padding: var(--spacing-100);
+  background: var(--color-surface-container);
 `;
 
 const Range = styled.p`
@@ -166,7 +166,7 @@ const Range = styled.p`
   /* Figma regular.14.body tracking; no token carries letter-spacing. */
   letter-spacing: 0.2px;
   line-height: 1.35;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   white-space: nowrap;
 `;
 

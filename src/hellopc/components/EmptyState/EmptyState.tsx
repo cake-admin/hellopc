@@ -52,22 +52,22 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 /** Circle fill + icon color per scenario (Figma hellopc.empty.state 17977:531).
  *  first-use uses surfaces/primary as bound in Figma (the others use *Overlay). */
 const SCENARIO: Record<EmptyStateType, { bg: string; fg: string; icon: React.ReactNode }> = {
-  'first-use': { bg: 'var(--color-surfaces-primary)', fg: 'var(--color-primary-primary)', icon: <Plus /> },
+  'first-use': { bg: 'var(--color-surface-primary-tint)', fg: 'var(--color-primary-fill)', icon: <Plus /> },
   'no-results': {
-    bg: 'var(--color-secondary-secondary-overlay)',
-    fg: 'var(--color-text-icon-secondary)',
+    bg: 'var(--color-secondary-overlay)',
+    fg: 'var(--color-content-secondary)',
     icon: <SearchX />,
   },
-  error: { bg: 'var(--color-error-error-overlay)', fg: 'var(--color-error-error)', icon: <CircleAlert /> },
-  'no-access': { bg: 'var(--color-warning-warn-overlay)', fg: 'var(--color-warning-warn)', icon: <Lock /> },
-  success: { bg: 'var(--color-success-success-overlay)', fg: 'var(--color-success-success)', icon: <CircleCheck /> },
+  error: { bg: 'var(--color-error-overlay)', fg: 'var(--color-error-fill)', icon: <CircleAlert /> },
+  'no-access': { bg: 'var(--color-warning-overlay)', fg: 'var(--color-warning-fill)', icon: <Lock /> },
+  success: { bg: 'var(--color-success-overlay)', fg: 'var(--color-success-fill)', icon: <CircleCheck /> },
 };
 
 /** Per-size geometry: circle 48/64 with a 24/32 icon (Figma sm/lg), width cap
  *  368/448 (Figma frame widths, used as max-width). */
 const SIZE = {
-  sm: { circle: '48px', icon: 'var(--space-500)', maxWidth: '368px' },
-  lg: { circle: '64px', icon: 'var(--space-600)', maxWidth: '448px' },
+  sm: { circle: '48px', icon: 'var(--spacing-500)', maxWidth: '368px' },
+  lg: { circle: '64px', icon: 'var(--spacing-600)', maxWidth: '448px' },
 } as const;
 
 const Root = styled.div<{ $size: EmptyStateSize }>`
@@ -75,11 +75,11 @@ const Root = styled.div<{ $size: EmptyStateSize }>`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-300);
+  gap: var(--spacing-300);
   width: 100%;
   max-width: ${(p) => SIZE[p.$size].maxWidth};
   margin-inline: auto;
-  padding: var(--space-500);
+  padding: var(--spacing-500);
   font-family: var(--font-family);
   text-align: center;
 `;
@@ -104,7 +104,7 @@ const Circle = styled.span<{ $size: EmptyStateSize; $type: EmptyStateType }>`
 const Text = styled.div`
   display: flex;
   flex-direction: column;
-  gap: var(--space-050);
+  gap: var(--spacing-050);
 `;
 
 const titleStyles = {
@@ -120,14 +120,14 @@ const titleStyles = {
 
 const Title = styled.h3<{ $size: EmptyStateSize }>`
   margin: 0;
-  color: var(--color-text-icon-primary);
+  color: var(--color-content-primary);
   line-height: 1.35;
   ${(p) => titleStyles[p.$size]}
 `;
 
 const Description = styled.p<{ $size: EmptyStateSize }>`
   margin: 0;
-  color: var(--color-text-icon-secondary);
+  color: var(--color-content-secondary);
   font-size: ${(p) => (p.$size === 'lg' ? 'var(--type-size-subject)' : 'var(--type-size-body)')};
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
@@ -138,7 +138,7 @@ const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-100);
+  gap: var(--spacing-100);
 `;
 
 /**

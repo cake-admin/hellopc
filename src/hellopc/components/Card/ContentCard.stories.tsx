@@ -15,7 +15,7 @@ const MediaFill = (
     style={{
       width: '100%',
       height: '100%',
-      background: 'linear-gradient(135deg, var(--color-tonal-tonal), var(--color-surfaces-on-container))',
+      background: 'linear-gradient(135deg, var(--color-tonal-fill), var(--color-surface-on-container))',
     }}
   />
 );
@@ -77,11 +77,11 @@ import { Button } from '@/hellopc/components/Button';
 
 | Part | Tokens |
 | --- | --- |
-| padding / column gap | \`--space-500\` (24px) padding, \`--space-600\` (32px) between text and media |
-| text stack gaps | \`--space-300\` (16px), \`--space-200\` (12px) header, \`--space-500\` (24px) body group |
-| leading | \`--type-size-subject\` (16px), \`--color-text-icon-secondary\` |
-| title | \`--type-size-subtitle\` (18px), \`--font-weight-bold\`, \`--color-text-icon-primary\` |
-| body | \`--type-size-body\` (14px), \`--color-text-icon-secondary\` |
+| padding / column gap | \`--spacing-500\` (24px) padding, \`--spacing-600\` (32px) between text and media |
+| text stack gaps | \`--spacing-300\` (16px), \`--spacing-200\` (12px) header, \`--spacing-500\` (24px) body group |
+| leading | \`--type-size-subject\` (16px), \`--color-content-secondary\` |
+| title | \`--type-size-subtitle\` (18px), \`--font-weight-bold\`, \`--color-content-primary\` |
+| body | \`--type-size-body\` (14px), \`--color-content-secondary\` |
 | media | 200px square, \`--radius-300\` (16px), \`overflow: hidden\` |
 | actions | hello pc **Button** group (secondary before primary) |
 | surface + elevation | provided by the enclosing **Card** |

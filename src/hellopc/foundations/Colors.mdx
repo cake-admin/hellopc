@@ -25,9 +25,9 @@ export const MODE_LABELS = {
   winHct: 'Win HCT',
 };
 
-export const MUTED = 'var(--color-text-icon-secondary)';
+export const MUTED = 'var(--color-content-secondary)';
 export const BORDER = 'var(--color-stroke-border)';
-export const CONTAINER = 'var(--color-surfaces-container)';
+export const CONTAINER = 'var(--color-surface-container)';
 
 export const MODE_EXPORT_KEYS = {
   lightA: 'light.a',
@@ -219,9 +219,9 @@ export const Group = ({ name }) => (
 import styled from 'styled-components';
 
 const Card = styled.div`
-  background: var(--color-surfaces-container);
-  color: var(--color-text-icon-primary);
-  border: var(--stroke-100) solid var(--color-stroke-border);
+  background: var(--color-surface-container);
+  color: var(--color-content-primary);
+  border: var(--border-width-100) solid var(--color-stroke-border);
 `;
 ```
 

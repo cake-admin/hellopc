@@ -40,11 +40,11 @@ double-click. The row lays out as: text ·4px· optional info icon, with the
 
 | Part | Tokens |
 | --- | --- |
-| Text | \`--font-weight-medium\`, \`--color-text-icon-primary\`; \`md\` \`--type-size-subject\` (16px) / \`sm\` \`--type-size-body\` (14px) |
+| Text | \`--font-weight-medium\`, \`--color-content-primary\`; \`md\` \`--type-size-subject\` (16px) / \`sm\` \`--type-size-body\` (14px) |
 | Info icon (16px) | inherits the text color via \`currentColor\` |
-| "(required)" suffix | \`--font-weight-regular\` \`--type-size-helper\`, \`--color-text-icon-placeholder\` |
-| Disabled | text + icon \`--color-text-icon-disabled\` (the suffix keeps its color) |
-| Gaps | \`--space-050\` text↔icon, \`--space-100\` before the suffix |
+| "(required)" suffix | \`--font-weight-regular\` \`--type-size-helper\`, \`--color-content-placeholder\` |
+| Disabled | text + icon \`--color-content-disabled\` (the suffix keeps its color) |
+| Gaps | \`--spacing-050\` text↔icon, \`--spacing-100\` before the suffix |
 
 ## Accessibility
 
@@ -146,8 +146,8 @@ export const Disabled: Story = {
     docs: {
       description: {
         story:
-          'Disabled dims the text + icon to `--color-text-icon-disabled`; ' +
-          'the "(required)" suffix keeps `--color-text-icon-placeholder` per spec.',
+          'Disabled dims the text + icon to `--color-content-disabled`; ' +
+          'the "(required)" suffix keeps `--color-content-placeholder` per spec.',
       },
     },
   },

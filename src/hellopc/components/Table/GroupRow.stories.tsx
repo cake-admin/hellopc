@@ -85,13 +85,13 @@ while expanded. There is no count and no select-all on the group row.
 
 | Part | Tokens |
 | --- | --- |
-| row background | \`--color-surfaces-on-container-low\` |
-| bottom rule | \`--stroke-100\` · \`--color-stroke-border\` |
-| padding | \`--space-100\` top/bottom/left (8px), \`--space-300\` right (16px) |
-| item gap | \`--space-200\` (12px) |
-| title | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-text-icon-primary\` |
-| meta | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-text-icon-secondary\` |
-| title ↔ meta gap | \`--space-025\` (2px) |
+| row background | \`--color-surface-on-container-low\` |
+| bottom rule | \`--border-width-100\` · \`--color-stroke-border\` |
+| padding | \`--spacing-100\` top/bottom/left (8px), \`--spacing-300\` right (16px) |
+| item gap | \`--spacing-200\` (12px) |
+| title | \`--type-size-body\` (14px), \`--font-weight-medium\`, \`--color-content-primary\` |
+| meta | \`--type-size-caption\` (12px), \`--font-weight-regular\`, \`--color-content-secondary\` |
+| title ↔ meta gap | \`--spacing-025\` (2px) |
 | toggle / more | **IconButton** \`size="sm"\` (32px) \`variant="ghost"\` \`intent="secondary"\` |
 | action | **Button** \`size="sm"\` \`intent="secondary"\` \`variant="outline"\` |
 | status | **Badge** (own tokens) |

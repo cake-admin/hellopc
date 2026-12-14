@@ -24,8 +24,8 @@ nothing is hardcoded.
 
 The header reuses **IconButton** (prev/next, \`xs\`) and **Button** (Month,
 Year \`xs\`; Today / Cancel / OK \`sm\`). Day cells are 32×24 token-sized hit
-targets (\`--space-600\` × \`--space-500\`) with \`--space-025\` gutters. Range
-mode paints a contiguous \`--color-tonal-tonal-lightest\` ribbon that wraps
+targets (\`--spacing-600\` × \`--spacing-500\`) with \`--spacing-025\` gutters. Range
+mode paints a contiguous \`--color-tonal-fill-lightest\` ribbon that wraps
 across rows, with start/end as tonal chips on top. Selection is a draft until
 OK; Cancel discards it.
 
@@ -44,24 +44,24 @@ OK; Cancel discards it.
 
 | Part · state | Tokens |
 | --- | --- |
-| panel | \`--color-surfaces-container\`, \`--radius-400\`, \`--elevation-3\` |
-| header / footer rules | \`--stroke-100\`, \`--color-stroke-border\`; header inset \`--space-300\` / \`--space-100\`; footer inset \`--space-300\` / \`--space-200\` |
+| panel | \`--color-surface-container\`, \`--radius-400\`, \`--elevation-3\` |
+| header / footer rules | \`--border-width-100\`, \`--color-stroke-border\`; header inset \`--spacing-300\` / \`--spacing-100\`; footer inset \`--spacing-300\` / \`--spacing-200\` |
 | month / year (resting) | **Button** \`xs\` \`tonal\` \`secondary\` |
 | month / year (active picker) | **Button** \`xs\` \`fill\` \`primary\` |
 | prev / next | **IconButton** \`xs\` \`ghost\` \`secondary\` |
-| weekday labels | \`--type-size-body\`, \`--font-weight-bold\`, \`--color-text-icon-primary\` |
-| day (resting) | transparent, \`--type-size-caption\`, \`--color-text-icon-primary\` |
-| day (outside month) | \`--color-text-icon-placeholder\` |
-| day (hover) | \`--color-secondary-secondary-overlay\`, label \`--color-text-icon-on-surface\` |
-| day (selected / range ends) | \`--color-tonal-tonal\`, \`--color-text-icon-on-tonal-inverse\`, \`--radius-1000\` |
-| day (in range ribbon) | \`--color-tonal-tonal-lightest\`; row-wrap rounding via \`--radius-1000\` |
+| weekday labels | \`--type-size-body\`, \`--font-weight-bold\`, \`--color-content-primary\` |
+| day (resting) | transparent, \`--type-size-caption\`, \`--color-content-primary\` |
+| day (outside month) | \`--color-content-placeholder\` |
+| day (hover) | \`--color-secondary-overlay\`, label \`--color-content-on-surface\` |
+| day (selected / range ends) | \`--color-tonal-fill\`, \`--color-content-on-tonal-inverse\`, \`--radius-1000\` |
+| day (in range ribbon) | \`--color-tonal-fill-lightest\`; row-wrap rounding via \`--radius-1000\` |
 | Today | **Button** \`sm\` \`tonal\` \`secondary\` |
 | Cancel | **Button** \`sm\` \`ghost\` \`secondary\` |
 | OK | **Button** \`sm\` \`fill\` \`primary\` |
-| picker grid | 3 columns, \`--space-100\` gaps |
+| picker grid | 3 columns, \`--spacing-100\` gaps |
 
-Figma intrinsic geometry is a 252px-wide panel (7×\`--space-600\` columns +
-6×\`--space-025\` gutters + body padding). Header and footer size to their
+Figma intrinsic geometry is a 252px-wide panel (7×\`--spacing-600\` columns +
+6×\`--spacing-025\` gutters + body padding). Header and footer size to their
 \`xs\` / \`sm\` buttons.
 
 ## Accessibility

@@ -7,8 +7,8 @@ const Root = styled(DropdownMenu.Label)`
   display: flex;
   align-items: center;
   width: 100%;
-  padding: var(--space-075) var(--space-150);
-  color: var(--color-text-icon-primary);
+  padding: var(--spacing-075) var(--spacing-150);
+  color: var(--color-content-primary);
   font-family: var(--font-family);
   font-size: var(--type-size-body);
   font-weight: var(--font-weight-medium);

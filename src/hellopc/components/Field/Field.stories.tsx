@@ -43,15 +43,15 @@ any node — a Badge, a Rating, an Avatar — and wraps rather than truncating.
 
 | Part | Tokens |
 | --- | --- |
-| Label | \`--color-text-icon-secondary\`, \`--type-size-body\` regular, 0.2px tracking |
-| Value | \`--color-text-icon-primary\`, \`--type-size-body\` medium, 0.1px tracking |
-| Value · link | **Link** \`md\` — \`--color-text-icon-link\` |
-| Meta | \`--color-text-icon-placeholder\`, \`--type-size-caption\` regular (Figma 10px; no 10px token yet) |
-| Info icon | 16px (\`--space-300\`), label color; **SimpleTooltip** |
-| Inline layout | 160px label column, \`--space-300\` gap |
-| Stacked layout | label ↔ value \`--space-050\` |
-| Value ↔ meta | \`--space-025\` |
-| Between fields | **FieldGroup** \`--space-200\` |
+| Label | \`--color-content-secondary\`, \`--type-size-body\` regular, 0.2px tracking |
+| Value | \`--color-content-primary\`, \`--type-size-body\` medium, 0.1px tracking |
+| Value · link | **Link** \`md\` — \`--color-content-link\` |
+| Meta | \`--color-content-placeholder\`, \`--type-size-caption\` regular (Figma 10px; no 10px token yet) |
+| Info icon | 16px (\`--spacing-300\`), label color; **SimpleTooltip** |
+| Inline layout | 160px label column, \`--spacing-300\` gap |
+| Stacked layout | label ↔ value \`--spacing-050\` |
+| Value ↔ meta | \`--spacing-025\` |
+| Between fields | **FieldGroup** \`--spacing-200\` |
 
 ## Accessibility
 

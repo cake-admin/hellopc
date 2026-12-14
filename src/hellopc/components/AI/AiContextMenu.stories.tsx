@@ -46,12 +46,12 @@ files are handed back as \`File[]\` — uploading them is the app's job.
 
 | Part | Tokens |
 | --- | --- |
-| Trigger | \`IconButton\` sm · ghost · secondary (\`--color-secondary-secondary\`, overlay hover / press) |
-| Surface | \`MenuContainer\`: \`--color-surfaces-container\`, \`--radius-300\`, \`--elevation-3\`, padding \`--space-100\`, row gap \`--space-050\` |
-| Row | \`MenuItem\`: \`--font-family\`, \`--type-size-body\`, \`--color-secondary-secondary\`; hover / press \`--color-tonal-tonal-secondary-overlay-hover\` / \`-press\`; \`--radius-200\`, padding \`--space-100\`, gap \`--space-100\` |
-| Selected row | \`--color-tonal-tonal-overlay\` (hover / press \`-hover\` / \`-press\`), text \`--color-text-icon-on-tonal\`, \`--font-weight-medium\`, trailing check |
-| Divider | \`Divider\` primary: \`--stroke-100\` \`--color-stroke-border\` |
-| Focus ring | \`--stroke-200\` \`--color-primary-primary\`, offset \`--space-025\` |
+| Trigger | \`IconButton\` sm · ghost · secondary (\`--color-secondary-fill\`, overlay hover / press) |
+| Surface | \`MenuContainer\`: \`--color-surface-container\`, \`--radius-300\`, \`--elevation-3\`, padding \`--spacing-100\`, row gap \`--spacing-050\` |
+| Row | \`MenuItem\`: \`--font-family\`, \`--type-size-body\`, \`--color-secondary-fill\`; hover / press \`--color-tonal-secondary-overlay-hover\` / \`-press\`; \`--radius-200\`, padding \`--spacing-100\`, gap \`--spacing-100\` |
+| Selected row | \`--color-tonal-overlay\` (hover / press \`-hover\` / \`-press\`), text \`--color-content-on-tonal\`, \`--font-weight-medium\`, trailing check |
+| Divider | \`Divider\` primary: \`--border-width-100\` \`--color-stroke-border\` |
+| Focus ring | \`--border-width-200\` \`--color-primary-fill\`, offset \`--spacing-025\` |
 | Position | 8px above the trigger (Figma 19163:8542), 8px collision padding |
 
 ## Accessibility
@@ -144,7 +144,7 @@ export const ContextOnly: Story = { args: { onFilesSelected: undefined } };
 /** Files only: an empty `options` list leaves just File — rename the trigger to match. */
 export const FilesOnly: Story = { args: { options: [], triggerLabel: 'Attach files' } };
 
-/** Disabled: the + trigger is inert (`--color-disabled-disabled-inverse` glyph). */
+/** Disabled: the + trigger is inert (`--color-disabled-fill-inverse` glyph). */
 export const Disabled: Story = { args: { disabled: true } };
 
 /** Opening the menu and choosing a type fires onToggle with its value. */

@@ -26,7 +26,7 @@ const Stack = ({ children }: { children: React.ReactNode }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>{children}</div>
 );
 const Caption = ({ children }: { children: React.ReactNode }) => (
-  <div style={{ fontFamily: 'var(--font-family)', fontSize: 12, color: 'var(--color-text-icon-secondary)', marginBottom: 8 }}>
+  <div style={{ fontFamily: 'var(--font-family)', fontSize: 12, color: 'var(--color-content-secondary)', marginBottom: 8 }}>
     {children}
   </div>
 );
@@ -40,7 +40,7 @@ const meta = {
       description: {
         component: `
 A file or generated document — a report, an export, an attachment, an upload.
-Use the \`tile\` layout in grids (3–4 columns with \`--space-500\` gaps) where a
+Use the \`tile\` layout in grids (3–4 columns with \`--spacing-500\` gaps) where a
 preview helps people recognise the file, and the \`compact\` layout in lists,
 side panels, attachments, and upload results. Use \`Card\` for content that is
 not a file, and \`FileUpload\` for the drop zone that *starts* an upload.
@@ -77,22 +77,22 @@ multi-select \`Checkbox\` are the existing hello pc components.
 
 | Part · state | Tokens |
 | --- | --- |
-| surface | \`--color-surfaces-container\`, border \`--stroke-100\` \`--color-stroke-border\`, \`--elevation-0\` |
-| shape | tile \`--radius-300\`; compact \`--radius-200\`; icon block / photo badge (tile) \`--radius-150\`; photo badge (compact) \`--radius-50\` |
-| tile thumbnail (icon) | \`--color-surfaces-on-container\`, glyph \`--color-text-icon-secondary\` (160px tall, 48px glyph) |
-| compact icon block | \`--color-tonal-tonal\`, glyph \`--color-text-icon-on-tonal\` (40px, 24px glyph) |
-| compact icon block · error | \`--color-error-error-overlay\`, glyph \`--color-error-error\` |
-| photo file-type badge | \`--color-surfaces-container\`, \`--color-stroke-border\`, glyph \`--color-text-icon-secondary\` |
+| surface | \`--color-surface-container\`, border \`--border-width-100\` \`--color-stroke-border\`, \`--elevation-0\` |
+| shape | tile \`--radius-300\`; compact \`--radius-200\`; icon block / photo badge (tile) \`--radius-150\`; photo badge (compact) \`--radius-050\` |
+| tile thumbnail (icon) | \`--color-surface-on-container\`, glyph \`--color-content-secondary\` (160px tall, 48px glyph) |
+| compact icon block | \`--color-tonal-fill\`, glyph \`--color-content-on-tonal\` (40px, 24px glyph) |
+| compact icon block · error | \`--color-error-overlay\`, glyph \`--color-error-fill\` |
+| photo file-type badge | \`--color-surface-container\`, \`--color-stroke-border\`, glyph \`--color-content-secondary\` |
 | hover (with \`href\` / \`onOpen\`) | \`--elevation-2\`; photo previews also \`--color-stroke-border-high\` |
-| focus | \`--stroke-300\` outline in \`--color-control-focus-ring\`, outside the tile |
-| selected | 2px \`--color-primary-primary\` (border + inset \`--stroke-100\` outline), no elevation |
-| tag | Badge \`violet\` · \`subtle\` (\`--color-badge-violet-light\`, \`--color-badge-text-icon-on-violet-light\`) |
-| file name | \`--color-text-icon-primary\`, \`--type-size-body\`, \`--font-weight-medium\`, 0.1px tracking |
-| meta | \`--color-text-icon-secondary\`, \`--type-size-caption\`, \`--font-weight-regular\`, 0.2px tracking |
+| focus | \`--border-width-300\` outline in \`--color-control-focus-ring\`, outside the tile |
+| selected | 2px \`--color-primary-fill\` (border + inset \`--border-width-100\` outline), no elevation |
+| tag | Badge \`violet\` · \`subtle\` (\`--color-accent-violet-light\`, \`--color-accent-on-violet-light\`) |
+| file name | \`--color-content-primary\`, \`--type-size-body\`, \`--font-weight-medium\`, 0.1px tracking |
+| meta | \`--color-content-secondary\`, \`--type-size-caption\`, \`--font-weight-regular\`, 0.2px tracking |
 | actions | IconButton \`sm\` · \`ghost\` · \`secondary\` |
-| upload bar | ProgressBar \`hairline\`: track \`--color-stroke-border\`; fill \`--color-primary-primary\` / \`--color-success-success\` / \`--color-error-error\` |
+| upload bar | ProgressBar \`hairline\`: track \`--color-stroke-border\`; fill \`--color-primary-fill\` / \`--color-success-fill\` / \`--color-error-fill\` |
 | upload helper | HelperString \`info\` / \`success\` / \`error\` tones |
-| spacing | tile body \`--space-300\` padding, \`--space-100\` gaps; compact \`--space-200\` padding + gap (\`--space-100\` end), \`--space-025\` name-to-meta; photo badge inset \`--space-200\` |
+| spacing | tile body \`--spacing-300\` padding, \`--spacing-100\` gaps; compact \`--spacing-200\` padding + gap (\`--spacing-100\` end), \`--spacing-025\` name-to-meta; photo badge inset \`--spacing-200\` |
 
 ## Accessibility
 
@@ -225,7 +225,7 @@ export const Previews: Story = {
     docs: {
       description: {
         story:
-          '`icon` shows the file-type glyph on `--color-surfaces-on-container` (tile) or `--color-tonal-tonal` (compact). `photo` shows `thumbnailSrc` cropped to fill, with the file-type glyph as a bordered badge so the type stays clear. Swap `fileTypeIcon` for an app icon when the product has one.',
+          '`icon` shows the file-type glyph on `--color-surface-on-container` (tile) or `--color-tonal-fill` (compact). `photo` shows `thumbnailSrc` cropped to fill, with the file-type glyph as a bordered badge so the type stays clear. Swap `fileTypeIcon` for an app icon when the product has one.',
       },
     },
   },
@@ -296,7 +296,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'Hover lifts to `--elevation-2` (photo previews also darken the border to `--color-stroke-border-high`) and only applies when the tile opens something (`href` or `onOpen`). Focus is a 3px `--color-control-focus-ring` outline outside the tile — tab to a tile to see it. `selected` is a flat 2px `--color-primary-primary` border; add `onSelectedChange` to show a Checkbox for multi-select.',
+          'Hover lifts to `--elevation-2` (photo previews also darken the border to `--color-stroke-border-high`) and only applies when the tile opens something (`href` or `onOpen`). Focus is a 3px `--color-control-focus-ring` outline outside the tile — tab to a tile to see it. `selected` is a flat 2px `--color-primary-fill` border; add `onSelectedChange` to show a Checkbox for multi-select.',
       },
     },
   },
@@ -340,7 +340,7 @@ export const UploadStates: Story = {
     docs: {
       description: {
         story:
-          '`status="uploading"` shows a 4px primary bar with `timeLeft` and "NN% uploaded" in the info tone, plus cancel. `uploaded` shows a full success bar, "Uploaded successfully." and remove (×). `error` shows a full error bar, the `errorMessage` with an error icon, and retry; the compact icon block turns `--color-error-error-overlay`. Meta, download, and more are hidden while a status is shown.',
+          '`status="uploading"` shows a 4px primary bar with `timeLeft` and "NN% uploaded" in the info tone, plus cancel. `uploaded` shows a full success bar, "Uploaded successfully." and remove (×). `error` shows a full error bar, the `errorMessage` with an error icon, and retry; the compact icon block turns `--color-error-overlay`. Meta, download, and more are hidden while a status is shown.',
       },
     },
   },
