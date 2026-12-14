@@ -65,7 +65,7 @@ const segmentColors = (intent: ContentSwitcherIntent, iconOnly: boolean) => css`
           box-shadow: ${SELECTED_SHADOW}, inset 0 0 0 var(--border-width-100) var(--color-button-secondary-border);
         `}
   }
-  &&[data-state='off']:not(:disabled):not(:hover):not(:active) {
+  &&[data-state='off']:not(:disabled):not(:hover):not(:active):not(:focus-visible) {
     color: ${intent === 'primary'
       ? 'var(--color-content-accent-primary)'
       : iconOnly

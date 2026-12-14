@@ -106,9 +106,9 @@ const colorStyles = (intent: IconButtonIntent, variant: IconButtonVariant) => {
           bg: v('button-primary-fill'),
           fg: v('button-on-primary-fill'),
           ring: thin('button-primary-border'),
-          hover: [v('primary-fill-hover'), v('content-inverse')],
-          press: [v('primary-fill-press'), v('content-inverse')],
-          focus: [v('primary-fill-hover'), v('content-inverse')],
+          hover: [v('primary-fill-hover'), v('content-on-primary')],
+          press: [v('primary-fill-press'), v('content-on-primary')],
+          focus: [v('primary-fill-hover'), v('content-on-primary')],
         })
       : ladder({
           bg: v('button-secondary-fill'),
