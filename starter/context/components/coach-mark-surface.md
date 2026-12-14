@@ -21,8 +21,8 @@ Coach Mark points at one part of the interface to teach a feature or walk throug
 | `actions` | `React.ReactNode` | — | Replaces the default action Buttons (Figma slot button group). Pass null to hide the footer actions (Figma Show actions off). |
 | `secondaryActionLabel` | `string` | `'Got it'` | Secondary ghost Button label. |
 | `primaryActionLabel` | `string` | — | Primary Button label. Omit for a single "Got it" action. |
-| `onSecondaryAction` | `React.MouseEventHandler<HTMLButtonElement>` | — |  |
-| `onPrimaryAction` | `React.MouseEventHandler<HTMLButtonElement>` | — |  |
+| `onSecondaryAction` | `React.MouseEventHandler<HTMLButtonElement>` | — | Secondary action. On CoachMark, leaving it out makes the button dismiss. |
+| `onPrimaryAction` | `React.MouseEventHandler<HTMLButtonElement>` | — | Primary action. On CoachMark, leaving it out makes the button dismiss. |
 | `arrow` | `\| 'none' \| 'top start' \| 'top' \| 'top end' \| 'bottom start' \| 'bottom' \| 'bottom end' \| 'left start' \| 'left' \| 'left end' \| 'right start' \| 'right' \| 'right end'` | `'none'` | Arrow position (Figma arrow): the edge the arrow sits on, pointing at the target. arrow="left" means the target is to the left. |
 | `width` | `number \| string` | `400` | Surface width (number = px). |
 | `titleId` | `string` | — | Id for the title, for aria-labelledby. |

@@ -43,7 +43,7 @@ Side Sheet is a full-height panel that slides in from the right edge over the mo
 
 ## Design tokens used
 
-`--color-surface-container`, `--elevation-5`, `--radius-300`, `--color-overlay-scrim`, `--spacing-400`, `--spacing-500`, `--spacing-100`, `--spacing-200`, `--spacing-300`, `--type-size-title`, `--font-weight-bold`, `--color-content-primary`, `--type-size-subject`, `--type-size-body`, `--font-weight-regular`, `--color-content-secondary`, `--spacing-050`, `--border-width-100`, `--color-stroke-border`, `--spacing-075`
+`--color-surface-container`, `--elevation-5`, `--radius-300`, `--color-overlay-scrim`, `--spacing-400`, `--spacing-500`, `--spacing-100`, `--spacing-200`, `--spacing-300`, `--type-size-title`, `--font-weight-bold`, `--color-content-primary`, `--type-size-subject`, `--type-size-body`, `--font-weight-regular`, `--color-content-secondary`, `--spacing-050`, `--border-width-100`, `--color-stroke-border`, `--color-stroke-border-pop`, `--spacing-075`
 
 ## Accessibility
 

@@ -34,7 +34,7 @@ Also accepts all `React.HTMLAttributes<HTMLDivElement>` props.
 
 ## Design tokens used
 
-`--color-surface-container`, `--radius-300`, `--elevation-3`, `--border-width-100`, `--color-stroke-border-hidden`, `--spacing-100`, `--spacing-050`, `--color-stroke-border-high`, `--radius-050`
+`--color-surface-container`, `--radius-300`, `--elevation-3`, `--border-width-100`, `--color-stroke-border-pop`, `--spacing-100`, `--spacing-050`, `--color-stroke-border-high`, `--radius-050`
 
 ## Accessibility
 
