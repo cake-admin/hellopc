@@ -266,8 +266,10 @@ const colorStyles = (intent: ButtonIntent, variant: ButtonVariant) => {
           bg: v('button-secondary-fill'),
           fg: v('button-on-secondary-fill'),
           ring: thin('button-secondary-border'),
-          hover: [v('secondary-fill-hover'), v('content-inverse')],
-          press: [v('secondary-fill-press'), v('content-inverse')],
+          /* onTint/inverse = content/inverse in light and dark, and
+             HighlightText on the Highlight hover/press fill in win hct. */
+          hover: [v('secondary-fill-hover'), v('on-tint-inverse')],
+          press: [v('secondary-fill-press'), v('on-tint-inverse')],
           focus: [v('surface-inverse-container'), v('content-inverse')],
         });
   }

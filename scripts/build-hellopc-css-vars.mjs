@@ -161,23 +161,23 @@ const legacyLines = Object.entries(renames)
   .join('\n');
 
 const WIN_HCT_DEFAULT = 'aquatic';
-const winHctPalettes = Object.entries(winHct.themes)
+const allWinHct = [...Object.entries(winHct.themes), ['system', CSS_SYSTEM_COLORS]];
+const hctLabel = (key) =>
+  key === 'system' ? 'system (live Windows colors)' : key === WIN_HCT_DEFAULT ? `${key} (default)` : key;
+/* Each data-win-hct element declares its palette and the --win-hct-* values
+   inherit down, so the nearest data-win-hct wins (a nested Aquatic scope
+   inside Desert stays Aquatic, and so does everything inside it). A
+   win hct scope with no data-win-hct on it or above it gets Aquatic. */
+const winHctPalettes = allWinHct
   .map(([key, palette]) => {
     const selector =
       key === WIN_HCT_DEFAULT
-        ? `[data-theme='win hct'],\n[data-win-hct='${key}'][data-theme='win hct'],\n[data-win-hct='${key}'] [data-theme='win hct']`
-        : `[data-win-hct='${key}'][data-theme='win hct'],\n[data-win-hct='${key}'] [data-theme='win hct']`;
-    const label = key === WIN_HCT_DEFAULT ? `${key} (default)` : key;
-    return `/* Windows contrast theme: ${label} */\n${selector} {\n${paletteLines(palette)}\n}`;
+        ? `[data-theme='win hct']:not([data-win-hct]):not([data-win-hct] *),\n[data-win-hct='${key}']`
+        : `[data-win-hct='${key}']`;
+    return `/* Windows contrast theme: ${hctLabel(key)} */\n${selector} {\n${paletteLines(palette)}\n}`;
   })
   .join('\n\n');
-const winHctSystemPalette = `/* Live Windows colors: data-win-hct="system", or whenever the OS forces colors. */
-[data-win-hct='system'][data-theme='win hct'],
-[data-win-hct='system'] [data-theme='win hct'] {
-${paletteLines(CSS_SYSTEM_COLORS)}
-}
-
-/* Same specificity as the named palettes above (and later in the file), so
+const winHctSystemPalette = `/* Same specificity as the palettes above (and later in the file), so
    live system colors win whichever data-win-hct the provider wrote. */
 @media (forced-colors: active) {
   [data-theme='win hct'],
