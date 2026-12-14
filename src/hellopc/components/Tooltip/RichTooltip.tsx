@@ -3,7 +3,7 @@ import { Popover as RadixPopover } from 'radix-ui';
 import { X } from 'lucide-react';
 import styled from 'styled-components';
 
-import { SoftArrowSvg } from './SoftArrow';
+import { ArrowAnchor, SoftArrowSvg } from './SoftArrow';
 import { Button } from '../Button/Button';
 import { IconButton } from '../Button/IconButton';
 
@@ -21,6 +21,7 @@ const Trigger = styled(RadixPopover.Trigger)`
 `;
 
 const Content = styled(RadixPopover.Content)`
+  position: relative;
   z-index: 1100;
   box-sizing: border-box;
   display: flex;
@@ -268,8 +269,7 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
             ref={ref}
             side={side}
             align={align}
-            sideOffset={sideOffset}
-            arrowPadding={20}
+            sideOffset={arrow ? sideOffset + 9 : sideOffset}
             aria-labelledby={showHeader && showTitle ? titleId : undefined}
             aria-describedby={bodyId}
             style={{ width, maxWidth: 'calc(100vw - var(--spacing-500) * 2)' }}
@@ -297,9 +297,12 @@ export const RichTooltip = React.forwardRef<HTMLDivElement, RichTooltipProps>(
               <Body id={bodyId}>{children}</Body>
             </Main>
             {arrow ? (
-              <RadixPopover.Arrow asChild width={22} height={9}>
-                <SoftArrowSvg surface="var(--color-inverse-surface-container-blur)" />
-              </RadixPopover.Arrow>
+              <ArrowAnchor $w={22} $h={9} $inset={20} aria-hidden>
+                <SoftArrowSvg
+                  surface="var(--color-inverse-surface-container-blur)"
+                  stroke="var(--color-inverse-stroke-border-hidden)"
+                />
+              </ArrowAnchor>
             ) : null}
             {showFooter ? (
               <Footer>

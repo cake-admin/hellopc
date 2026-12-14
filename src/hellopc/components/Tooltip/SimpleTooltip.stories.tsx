@@ -182,7 +182,7 @@ export const ArrowPlacements: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 200px)', gap: 96, padding: 96 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 320px)', justifyItems: 'center', rowGap: 120, padding: '96px 160px' }}>
       {(['top', 'bottom', 'left', 'right'] as const).flatMap((side) =>
         (['start', 'center', 'end'] as const).map((align) => (
           <SimpleTooltip

@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip as RadixTooltip } from 'radix-ui';
 import styled from 'styled-components';
 
-import { ARROW_HEIGHT, ARROW_WIDTH, SoftArrowSvg } from './SoftArrow';
+import { ARROW_HEIGHT, ARROW_WIDTH, ArrowAnchor, SoftArrowSvg } from './SoftArrow';
 
 const Trigger = styled(RadixTooltip.Trigger)`
   all: unset;
@@ -18,6 +18,7 @@ const Trigger = styled(RadixTooltip.Trigger)`
 `;
 
 const Content = styled(RadixTooltip.Content)`
+  position: relative;
   z-index: 1100;
   box-sizing: border-box;
   padding: var(--spacing-100) var(--spacing-200);
@@ -150,16 +151,18 @@ export const SimpleTooltip = React.forwardRef<HTMLDivElement, SimpleTooltipProps
             ref={ref}
             side={side}
             align={align}
-            sideOffset={sideOffset}
-            /* Keeps the arrow 9px from the corner at start/end, like Figma. */
-            arrowPadding={9}
+            sideOffset={arrow ? sideOffset + ARROW_HEIGHT : sideOffset}
             style={{ maxWidth }}
           >
             {children}
             {arrow ? (
-              <RadixTooltip.Arrow asChild width={ARROW_WIDTH} height={ARROW_HEIGHT}>
-                <SoftArrowSvg surface="var(--color-inverse-surface-container-blur)" />
-              </RadixTooltip.Arrow>
+              /* Figma: 9px from the corner at start/end (20px art at x=6). */
+              <ArrowAnchor $w={ARROW_WIDTH} $h={ARROW_HEIGHT} $inset={9} aria-hidden>
+                <SoftArrowSvg
+                  surface="var(--color-inverse-surface-container-blur)"
+                  stroke="var(--color-inverse-stroke-border-hidden)"
+                />
+              </ArrowAnchor>
             ) : null}
           </Content>
         </RadixTooltip.Portal>
