@@ -532,7 +532,7 @@ export const CoachMark = React.forwardRef<HTMLDivElement, CoachMarkProps>(
             so block-level targets keep their layout. Anything else gets an
             inline wrapper. */}
         <RadixPopover.Anchor asChild>
-          {React.isValidElement(target) ? target : <span style={{ display: 'inline-flex' }}>{target}</span>}
+          {React.isValidElement(target) && target.type !== React.Fragment ? target : <span style={{ display: 'inline-flex' }}>{target}</span>}
         </RadixPopover.Anchor>
         <RadixPopover.Portal>
           <Content
