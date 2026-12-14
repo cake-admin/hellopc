@@ -1085,8 +1085,12 @@
   --win-hct-button-text: ButtonText;
 }
 
+/* Same specificity as the named palettes above (and later in the file), so
+   live system colors win whichever data-win-hct the provider wrote. */
 @media (forced-colors: active) {
-  [data-theme='win hct'] {
+  [data-theme='win hct'],
+  [data-win-hct][data-theme='win hct'],
+  [data-win-hct] [data-theme='win hct'] {
     --win-hct-window: Canvas;
     --win-hct-window-text: CanvasText;
     --win-hct-hotlight: LinkText;

@@ -177,8 +177,12 @@ const winHctSystemPalette = `/* Live Windows colors: data-win-hct="system", or w
 ${paletteLines(CSS_SYSTEM_COLORS)}
 }
 
+/* Same specificity as the named palettes above (and later in the file), so
+   live system colors win whichever data-win-hct the provider wrote. */
 @media (forced-colors: active) {
-  [data-theme='win hct'] {
+  [data-theme='win hct'],
+  [data-win-hct][data-theme='win hct'],
+  [data-win-hct] [data-theme='win hct'] {
 ${paletteLines(CSS_SYSTEM_COLORS).replace(/^/gm, '  ')}
   }
 }`;
