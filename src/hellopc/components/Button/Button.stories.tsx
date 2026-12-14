@@ -60,10 +60,10 @@ Custom-property names mirror the Figma variables (\`color/primary/primaryHover\`
 | tonal · secondary | \`--color-button-secondary-tonal-fill\` + 1px border | \`--color-button-on-secondary-tonal-fill\` (hover/press \`--color-on-tint-on-tonal-secondary\`) | \`--color-tonal-secondary-overlay-hover\` / \`-press\` |
 | ghost · primary | transparent | \`--color-button-primary-text\` (hover/press \`--color-on-tint-primary-fill\`) | \`--color-primary-overlay\` / \`-overlay-hover\` |
 | ghost · secondary | transparent | \`--color-button-secondary-text\` (label underlined; hover/press \`--color-on-tint-surface-inverse-container\`) | \`--color-secondary-overlay\` / \`-overlay-hover\` |
-| fill · destructive | \`--color-error-fill\` | \`--color-content-inverse\` | \`--color-error-fill-hover\` / \`-press\` |
-| outline · destructive | transparent + \`--border-width-200\` \`--color-error-fill\` inset stroke | \`--color-content-error-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
-| tonal · destructive | \`--color-error-overlay\` | \`--color-on-tint-error-text\` | \`…-overlay-hover\` / \`…-overlay-press\` |
-| ghost · destructive | transparent | \`--color-content-error-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
+| fill · destructive | \`--color-button-destructive-fill\` + 1px \`--color-button-destructive-border\` | \`--color-button-on-destructive-fill\` (hover/press \`--color-on-tint-inverse\`) | \`--color-error-fill-hover\` / \`-press\` |
+| outline · destructive | transparent + \`--border-width-200\` \`--color-button-destructive-outline\` inset stroke | \`--color-button-destructive-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
+| tonal · destructive | \`--color-button-destructive-tonal-fill\` + 1px \`--color-button-destructive-tonal-border\` | \`--color-button-on-destructive-tonal-fill\` (hover/press \`--color-on-tint-error-text\`) | \`…-overlay-hover\` / \`…-overlay-press\` |
+| ghost · destructive | transparent | \`--color-button-destructive-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
 | inverse · fill · primary | \`--color-inverse-button-primary-fill\` + \`--color-inverse-button-primary-border\` | \`--color-inverse-button-on-primary-fill\` (hover/press/focus \`--color-inverse-content-on-primary\`) | \`--color-inverse-primary-fill-hover\` / \`-press\` |
 | inverse · ghost · secondary | transparent | \`--color-inverse-content-primary\` (underlined; hover/press \`--color-on-tint-inverse-surface-container\`) | \`--color-inverse-secondary-overlay\` / \`-overlay-hover\` |
 | disabled · fill / tonal | \`--color-disabled-fill\` | \`--color-disabled-fill-inverse\` | — |
@@ -79,6 +79,11 @@ paddings use \`--spacing-050\`…\`--spacing-400\`.
 **Icon sizes** (Figma "Icon Size Guidance"): the icon slot is 18px
 (\`--spacing-350\`) for \`xs\` and \`sm\`, 24px (\`--spacing-500\`) for \`md\` and \`lg\`.
 Pass glyphs without a size — the slot sizes them.
+
+In win hct every button at rest, destructive included, uses ButtonFace with a
+ButtonText border and label (the native Windows look). Windows has no error
+system color, so the label says what is destructive. Hover, press and focus use
+Highlight with HighlightText.
 
 ## Accessibility
 

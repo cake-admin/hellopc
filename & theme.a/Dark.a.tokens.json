@@ -4429,6 +4429,195 @@
             "targetVariableSetName": "hellopc"
           }
         }
+      },
+      "destructiveFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.7058823704719543,
+            0.6941176652908325
+          ],
+          "alpha": 1,
+          "hex": "#FEB4B1"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11776",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/error/fill",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "destructiveBorder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.7058823704719543,
+            0.6941176652908325
+          ],
+          "alpha": 1,
+          "hex": "#FEB4B1"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11778",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/error/fill",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "onDestructiveFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.14509804546833038,
+            0.14901961386203766,
+            0.16078431904315948
+          ],
+          "alpha": 1,
+          "hex": "#252629"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11780",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/content/inverse",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "destructiveOutline": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.7058823704719543,
+            0.6941176652908325
+          ],
+          "alpha": 1,
+          "hex": "#FEB4B1"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11782",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/error/fill",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "destructiveText": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.7058823704719543,
+            0.6941176652908325
+          ],
+          "alpha": 1,
+          "hex": "#FEB4B1"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11784",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/content/errorText",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "destructiveTonalFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.32549020648002625,
+            0.3529411852359772
+          ],
+          "alpha": 0.20000000298023224,
+          "hex": "#FE535A"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11786",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/error/overlay",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "destructiveTonalBorder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.32549020648002625,
+            0.3529411852359772
+          ],
+          "alpha": 0.20000000298023224,
+          "hex": "#FE535A"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11788",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/error/overlay",
+            "targetVariableSetName": "hellopc"
+          }
+        }
+      },
+      "onDestructiveTonalFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9960784316062927,
+            0.7058823704719543,
+            0.6941176652908325
+          ],
+          "alpha": 1,
+          "hex": "#FEB4B1"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11790",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "color/onTint/errorText",
+            "targetVariableSetName": "hellopc"
+          }
+        }
       }
     },
     "inverse": {

@@ -161,23 +161,28 @@ const thin = (name: string) => `var(--border-width-100) ${v(name)}`;
 const thick = (name: string) => `var(--border-width-200) ${v(name)}`;
 
 /** destructive × variant (Figma hellopc.button.destructive, node 14748:4249).
- *  Labels on the error tints use onTint/errorText (HighlightText in win hct). */
+ *  Resting states use color/button/destructive* (the error colors in light and
+ *  dark; ButtonFace / ButtonText in win hct, like every other button, since
+ *  Windows has no error system color and the label carries the meaning).
+ *  Hover / press / focus stay on the error tints, which are Highlight in win
+ *  hct, so their labels use onTint/* (HighlightText). */
 const destructiveStyles = (variant: ButtonVariant) => {
   const onTint = v('on-tint-error-text');
   if (variant === 'fill') {
     return ladder({
-      bg: v('error-fill'),
-      fg: v('content-inverse'),
-      hover: [v('error-fill-hover'), v('content-inverse')],
-      press: [v('error-fill-press'), v('content-inverse')],
-      focus: [v('error-fill'), v('content-inverse')],
+      bg: v('button-destructive-fill'),
+      fg: v('button-on-destructive-fill'),
+      ring: thin('button-destructive-border'),
+      hover: [v('error-fill-hover'), v('on-tint-inverse')],
+      press: [v('error-fill-press'), v('on-tint-inverse')],
+      focus: [v('error-fill'), v('on-tint-inverse')],
     });
   }
   if (variant === 'outline') {
     return ladder({
       bg: 'transparent',
-      fg: v('content-error-text'),
-      ring: thick('error-fill'),
+      fg: v('button-destructive-text'),
+      ring: thick('button-destructive-outline'),
       hover: [v('error-overlay-hover'), onTint],
       press: [v('error-overlay-press'), onTint],
       focus: [v('error-overlay'), onTint],
@@ -186,8 +191,9 @@ const destructiveStyles = (variant: ButtonVariant) => {
   }
   if (variant === 'tonal') {
     return ladder({
-      bg: v('error-overlay'),
-      fg: onTint,
+      bg: v('button-destructive-tonal-fill'),
+      fg: v('button-on-destructive-tonal-fill'),
+      ring: thin('button-destructive-tonal-border'),
       hover: [v('error-overlay-hover'), onTint],
       press: [v('error-overlay-press'), onTint],
       focus: [v('error-overlay'), onTint],
@@ -195,7 +201,7 @@ const destructiveStyles = (variant: ButtonVariant) => {
   }
   return ladder({
     bg: 'transparent',
-    fg: v('content-error-text'),
+    fg: v('button-destructive-text'),
     hover: [v('error-overlay-hover'), onTint],
     press: [v('error-overlay-press'), onTint],
     focus: [v('error-overlay'), onTint],

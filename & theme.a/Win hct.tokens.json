@@ -4457,6 +4457,195 @@
             "targetVariableSetName": "win hct system"
           }
         }
+      },
+      "destructiveFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11776",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonFaceColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "destructiveBorder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11778",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "onDestructiveFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11780",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "destructiveOutline": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11782",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "destructiveText": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11784",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "destructiveTonalFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.12549019607843137,
+            0.12549019607843137,
+            0.12549019607843137
+          ],
+          "alpha": 1,
+          "hex": "#202020"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11786",
+          "com.figma.scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonFaceColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "destructiveTonalBorder": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11788",
+          "com.figma.scopes": [
+            "STROKE_COLOR"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
+      },
+      "onDestructiveTonalFill": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$extensions": {
+          "com.figma.variableId": "VariableID:21964:11790",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableName": "SystemColorButtonTextColor",
+            "targetVariableSetName": "win hct system"
+          }
+        }
       }
     },
     "inverse": {
