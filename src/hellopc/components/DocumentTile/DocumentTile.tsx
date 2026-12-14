@@ -156,7 +156,8 @@ const TileThumb = styled.div<{ $preview: DocumentTilePreview }>`
   height: ${TILE_THUMB_HEIGHT}px;
   overflow: hidden;
   background: ${(p) => (p.$preview !== 'photo' ? 'var(--color-surface-on-container)' : 'transparent')};
-  color: var(--color-content-secondary);
+  /* System icons match the compact / list rows (Figma content/primary). */
+  color: ${(p) => (p.$preview === 'system-icon' ? 'var(--color-content-primary)' : 'var(--color-content-secondary)')};
 `;
 
 const CompactThumb = styled.div<{ $preview: DocumentTilePreview; $error: boolean }>`

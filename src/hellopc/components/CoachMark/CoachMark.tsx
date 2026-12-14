@@ -460,8 +460,10 @@ function usePlacement(side: Edge, align: Align) {
 export interface CoachMarkProps
   extends Omit<CoachMarkSurfaceProps, 'arrow' | 'titleId' | 'bodyId' | 'onClose'> {
   /**
-   * The element the coach mark points at. It is rendered as-is (not wrapped
-   * in a button), so any existing control or region can be highlighted.
+   * The element the coach mark points at, rendered as-is so any existing
+   * control or region keeps its layout. A single element must forward its
+   * ref (hello pc components and DOM elements do); text or fragments are
+   * wrapped in an inline span.
    */
   target: React.ReactNode;
   /** Whether the coach mark is shown. Tours usually control this. */
@@ -526,8 +528,11 @@ export const CoachMark = React.forwardRef<HTMLDivElement, CoachMarkProps>(
 
     return (
       <RadixPopover.Root open={currentOpen} onOpenChange={setOpen}>
+        {/* A single element is the anchor itself (it must forward its ref),
+            so block-level targets keep their layout. Anything else gets an
+            inline wrapper. */}
         <RadixPopover.Anchor asChild>
-          <span style={{ display: 'inline-flex' }}>{target}</span>
+          {React.isValidElement(target) ? target : <span style={{ display: 'inline-flex' }}>{target}</span>}
         </RadixPopover.Anchor>
         <RadixPopover.Portal>
           <Content
