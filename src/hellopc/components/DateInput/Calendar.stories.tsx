@@ -51,8 +51,10 @@ OK; Cancel discards it.
 | prev / next | **IconButton** \`xs\` \`ghost\` \`secondary\` |
 | weekday labels | \`--type-size-body\`, \`--font-weight-bold\`, \`--color-content-primary\` |
 | day (resting) | transparent, \`--type-size-caption\`, \`--color-content-primary\` |
-| day (outside month) | \`--color-content-placeholder\` |
-| day (hover) | \`--color-secondary-overlay\`, label \`--color-content-on-surface\` |
+| day (outside month) | \`--color-content-disabled\` |
+| day (hover / press) | \`--color-secondary-overlay\` / \`-overlay-hover\`, label \`--color-on-tint-surface-inverse-container\` |
+| today | label and 4px dot \`--color-primary-fill\` (hover/press \`--color-on-tint-primary-fill\`; selected \`--color-content-on-tonal-inverse\`) |
+| alert (\`alert\`) | **InlineNotification** \`info\` \`stacked\`, 12px side/bottom inset |
 | day (selected / range ends) | \`--color-tonal-fill\`, \`--color-content-on-tonal-inverse\`, \`--radius-1000\` |
 | day (in range ribbon) | \`--color-tonal-fill-lightest\`; row-wrap rounding via \`--radius-1000\` |
 | Today | **Button** \`sm\` \`tonal\` \`secondary\` |
@@ -68,7 +70,8 @@ Figma intrinsic geometry is a 252px-wide panel (7×\`--spacing-600\` columns +
 
 - The panel is a \`role="dialog"\` labelled "Choose date" (override with
   \`aria-label\`). Days sit in a \`role="grid"\` named by the visible month.
-- Selected days set \`aria-selected\`; today sets \`aria-current="date"\`.
+- Selected days set \`aria-selected\`; today sets \`aria-current="date"\` and
+  shows a dot under the number, so it isn't marked by color alone.
 - Month and Year buttons are \`aria-pressed\` while that picker is open.
   Prev/next IconButtons have view-specific names (month, year, or year page).
 - Footer actions are real hello pc Buttons. Focus rings use the primary stroke
@@ -104,6 +107,7 @@ Figma intrinsic geometry is a 252px-wide panel (7×\`--spacing-600\` columns +
     defaultValue: { control: false, table: { category: 'Behavior' } },
     rangeValue: { control: false, table: { category: 'Behavior' } },
     defaultRangeValue: { control: false, table: { category: 'Behavior' } },
+    alert: { control: 'text', table: { category: 'Content' } },
     'aria-label': { control: 'text', table: { category: 'Accessibility' } },
     onValueChange: { action: 'valueChange', table: { category: 'Events' } },
     onRangeValueChange: { action: 'rangeValueChange', table: { category: 'Events' } },
@@ -160,6 +164,25 @@ export const Pickers: Story = {
   ),
 };
 
+export const TodayAndAlert: Story = {
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          'Today shows a primary label with a 4px dot (Figma 1.4.0 `today`). `alert` adds an inline ' +
+          'notification above the footer — a string renders as an info InlineNotification.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32 }}>
+      <Calendar />
+      <Calendar alert="Dates after Dec 31 can't be booked yet." />
+    </div>
+  ),
+};
+
 export const AllVariants: Story = {
   parameters: {
     controls: { disable: true },
@@ -180,6 +203,7 @@ export const AllVariants: Story = {
       />
       <Calendar defaultView="month" defaultValue={new Date(2026, 2, 1)} />
       <Calendar defaultView="year" defaultValue={new Date(2026, 2, 1)} />
+      <Calendar alert="Dates after Dec 31 can't be booked yet." />
     </div>
   ),
 };

@@ -2,6 +2,7 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+import { InlineNotification } from '../Notification/InlineNotification';
 import { Button } from '../Button/Button';
 import { IconButton } from '../Button/IconButton';
 import { addMonths, isSameDay, startOfMonth } from './dateParse';
@@ -80,6 +81,13 @@ export interface CalendarProps {
   onCancel?: () => void;
   /** Footer OK. Receives the draft single date or range. */
   onConfirm?: (next: Date | CalendarRangeValue | null) => void;
+  /**
+   * Inline alert above the footer (Figma 1.4.0 `show alert`), e.g. "Dates
+   * after Dec 31 can't be booked." A string renders as an info
+   * `InlineNotification`; pass your own `InlineNotification` for another
+   * status, a title or actions.
+   */
+  alert?: React.ReactNode;
 }
 
 type DayTone = 'empty' | 'outside' | 'inRange' | 'start' | 'end' | 'selected';
@@ -188,7 +196,7 @@ const DayCell = styled.div<{
     `}
 `;
 
-const DayButton = styled.button<{ $tone: DayTone }>`
+const DayButton = styled.button<{ $tone: DayTone; $today: boolean }>`
   box-sizing: border-box;
   position: relative;
   z-index: 1;
@@ -212,7 +220,27 @@ const DayButton = styled.button<{ $tone: DayTone }>`
   ${(p) =>
     p.$tone === 'outside' &&
     css`
-      color: var(--color-content-placeholder);
+      color: var(--color-content-disabled);
+    `}
+
+  /* Today (Figma .calendar.day today=true): primary label plus a 4px dot
+     under it, both in the label color so they follow every state. */
+  ${(p) =>
+    p.$today &&
+    css`
+      color: var(--color-primary-fill);
+      padding-bottom: 4px;
+      &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: 1px;
+        width: 4px;
+        height: 4px;
+        margin-left: -2px;
+        border-radius: var(--radius-1000);
+        background: currentColor;
+      }
     `}
 
   ${(p) =>
@@ -222,21 +250,20 @@ const DayButton = styled.button<{ $tone: DayTone }>`
       color: var(--color-content-on-tonal-inverse);
     `}
 
-  &:hover:not(:disabled) {
-    ${(p) =>
-      p.$tone === 'empty'
-        ? css`
-            background: var(--color-secondary-overlay);
-            /* Equal to text-icon-primary in light and dark; dark on the solid
-               highlight win hct paints for the overlay. */
-            color: var(--color-on-tint-on-surface);
-          `
-        : p.$tone === 'outside'
-          ? css`
-              background: var(--color-secondary-overlay);
-            `
-          : ''}
-  }
+  /* Hover / press (Figma .calendar.day): secondary overlay ladder with the
+     onTint label (HighlightText on Highlight in win hct). */
+  ${(p) =>
+    (p.$tone === 'empty' || p.$tone === 'outside') &&
+    css`
+      &:hover:not(:disabled) {
+        background: var(--color-secondary-overlay);
+        color: ${p.$today ? 'var(--color-on-tint-primary-fill)' : 'var(--color-on-tint-surface-inverse-container)'};
+      }
+      &:active:not(:disabled) {
+        background: var(--color-secondary-overlay-hover);
+        color: ${p.$today ? 'var(--color-on-tint-primary-fill)' : 'var(--color-on-tint-surface-inverse-container)'};
+      }
+    `}
 
   &:focus {
     outline: none;
@@ -253,6 +280,11 @@ const PickerGrid = styled.div`
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-100);
   width: 100%;
+`;
+
+/** Figma "Alert" frame: 12px side/bottom inset, no top inset. */
+const AlertSlot = styled.div`
+  padding: 0 var(--spacing-200) var(--spacing-200);
 `;
 
 const Footer = styled.div`
@@ -317,6 +349,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
       defaultView = 'day',
       'aria-label': ariaLabel = 'Choose date',
       onToday,
+      alert,
       onCancel,
       onConfirm,
     },
@@ -496,6 +529,7 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
                       <DayButton
                         type="button"
                         $tone={tone}
+                        $today={isToday}
                         aria-label={date.toLocaleDateString(undefined, {
                           weekday: 'long',
                           month: 'long',
@@ -567,6 +601,16 @@ export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             </PickerGrid>
           )}
         </Body>
+
+        {alert ? (
+          <AlertSlot>
+            {typeof alert === 'string' ? (
+              <InlineNotification status="info" layout="stacked" description={alert} />
+            ) : (
+              alert
+            )}
+          </AlertSlot>
+        ) : null}
 
         <Footer>
           <Button type="button" size="sm" intent="secondary" variant="tonal" onClick={goToday}>
