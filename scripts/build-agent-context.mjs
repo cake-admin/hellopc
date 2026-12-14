@@ -71,7 +71,7 @@ const STATE_ENUM = new Set([
  */
 const CATEGORIES = {
   Button: 'Actions', Chip: 'Actions',
-  Card: 'Surfaces', SectionHeader: 'Surfaces', EmptyState: 'Feedback', Modal: 'Surfaces', Tooltip: 'Surfaces',
+  Card: 'Surfaces', SectionHeader: 'Surfaces', EmptyState: 'Feedback', Modal: 'Surfaces', Tooltip: 'Surfaces', CoachMark: 'Surfaces',
   Notification: 'Feedback', NotificationPanel: 'Feedback', Toast: 'Feedback',
   'Progress Indicators': 'Feedback',
   Table: 'Data', Pagination: 'Data', Badge: 'Data', Counter: 'Data', Field: 'Data', Avatar: 'Data',
@@ -90,7 +90,7 @@ const CATEGORY_ORDER = ['Actions', 'Forms', 'AI', 'Surfaces', 'Navigation', 'Dat
 
 /** Components that render through a Radix portal into document.body. */
 const PORTALLED = new Set([
-  'Modal', 'Dropdown', 'SimpleTooltip', 'RichTooltip', 'Breadcrumb',
+  'Modal', 'Dropdown', 'SimpleTooltip', 'RichTooltip', 'CoachMark', 'Breadcrumb',
   'NumberDropdown', 'Pagination', 'DateInput', 'DateRangePicker',
 ]);
 
