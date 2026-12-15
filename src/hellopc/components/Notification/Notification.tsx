@@ -132,9 +132,9 @@ const MetaLine = styled.span`
   line-height: 1.35;
 `;
 
-/** The unread indicator — "New" in the error/red token per Figma. */
+/** The unread indicator — "New" in the error text token (4.5:1; the error fill is for icons/shapes). */
 const Unread = styled.span`
-  color: var(--color-error-fill);
+  color: var(--color-content-error-text);
   font-weight: var(--font-weight-medium);
   letter-spacing: 0.1px;
   white-space: nowrap;
