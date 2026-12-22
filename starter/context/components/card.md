@@ -38,7 +38,7 @@ import { Card } from '@/hellopc/components/Card';
 
 ## Design tokens used
 
-`--color-surface-container`, `--radius-400`, `--elevation-0`
+`--color-surface-container`, `--radius-400`, `--border-width-100`, `--color-stroke-border-container`, `--elevation-0`
 
 ## Accessibility
 
