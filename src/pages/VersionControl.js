@@ -280,30 +280,43 @@ const StrategyGrid = styled.div`
   gap: var(--spacing-400);
 `;
 
-/** Matches the WhatsNew hello pc 1.3.0 entry (Nov 25, 2026). */
+/** Matches the WhatsNew hello pc 1.5.0 entry (Dec 22, 2026). */
 const CURRENT_RELEASE = {
-  version: '1.4.0',
-  date: 'December 14, 2026',
-  title: 'hello pc 1.4.0',
-  release: 'major',
+  version: '1.5.0',
+  date: 'December 22, 2026',
+  title: 'hello pc 1.5.0',
+  release: 'minor',
   summary:
-    'Code library aligned with the Figma 1.4.0 library; React package @cake-admin/cakeand 4.5.0.',
+    'Selection Card, plus dark mode and contrast theme fixes; React package @cake-admin/cakeand 4.6.0.',
   body: [
-    'hello pc 1.4.0 brings the code library in line with the Figma 1.4.0 library, and the React package @cake-admin/cakeand 4.5.0 is now available.',
-    'It renames the color tokens to role-based names and remaps every component for Windows high contrast, with Aquatic, Desert, Dusk, and Night sky themes. It also adds Coach Mark and File Type Icon. Old token names still work as aliases in this release, so existing projects can update in place.',
+    'hello pc 1.5.0 adds Selection Card and a round of fixes for dark mode, contrast themes, and text contrast. The React package @cake-admin/cakeand 4.6.0 is now available.',
+    'Nothing was removed, so existing projects can update in place.',
   ],
   changes: [
-    { type: 'Added', text: 'Coach Mark and File Type Icon components' },
-    { type: 'Added', text: 'Windows contrast themes (Aquatic, Desert, Dusk, Night sky) and a winHct prop on CakeProvider' },
-    { type: 'Added', text: 'Inline Notification AI status, Rating xs size with half stars, Calendar today marker and alert' },
-    { type: 'Changed', text: 'Color tokens renamed to role-based names; old names kept as aliases for one release' },
-    { type: 'Changed', text: 'Document Tile list layout and system icon preview; tooltip arrow placements' },
-    { type: 'Changed', text: 'Icon button outlines are 2px; menus, modals, and side sheets get a visible edge in dark' },
-    { type: 'Fixed', text: 'Every component maps to Windows system colors in high contrast' },
+    { type: 'Added', text: 'Selection Card component with radio and checkbox groups' },
+    { type: 'Changed', text: 'Cards show a border in dark mode' },
+    { type: 'Changed', text: 'Contrast themes no longer use drop shadows' },
+    { type: 'Fixed', text: 'Inverse ghost button labels stay readable on hover, press, and focus' },
+    { type: 'Fixed', text: 'Helper text and the Notification "New" label use higher-contrast status text colors' },
   ],
 };
 
 const PRIOR_RELEASES = [
+  {
+    version: '1.4.0',
+    date: 'December 14, 2026',
+    description:
+      'Code library aligned with the Figma 1.4.0 library; React package @cake-admin/cakeand 4.5.0.',
+    changes: [
+      { type: 'Added', text: 'Coach Mark and File Type Icon components' },
+      { type: 'Added', text: 'Windows contrast themes (Aquatic, Desert, Dusk, Night sky) and a winHct prop on CakeProvider' },
+      { type: 'Added', text: 'Inline Notification AI status, Rating xs size with half stars, Calendar today marker and alert' },
+      { type: 'Changed', text: 'Color tokens renamed to role-based names; old names kept as aliases' },
+      { type: 'Changed', text: 'Document Tile list layout and system icon preview; tooltip arrow placements' },
+      { type: 'Changed', text: 'Icon button outlines are 2px; menus, modals, and side sheets get a visible edge in dark' },
+      { type: 'Fixed', text: 'Every component maps to Windows system colors in high contrast' },
+    ],
+  },
   {
     version: '1.3.0',
     date: 'November 25, 2026',
@@ -465,7 +478,7 @@ const VersionControl = () => (
             </VersionEntry>
 
             {PRIOR_RELEASES.map((release) => (
-              <VersionEntry key={release.version}>
+              <VersionEntry key={`${release.version}-${release.date}`}>
                 <VersionHeader>
                   <VersionNumber>v{withBrand(release.version)}</VersionNumber>
                   <VersionDate>{release.date}</VersionDate>
