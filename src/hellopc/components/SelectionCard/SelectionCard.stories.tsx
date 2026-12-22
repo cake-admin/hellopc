@@ -371,3 +371,19 @@ export const CheckboxCardsToggle: Story = {
     await expect(grid).not.toBeChecked();
   },
 };
+
+/** Pure interaction test (hidden from the docs page). */
+export const CompactBadgeClearsLabel: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <SelectionCardRadioGroup layout="compact" showControl={false} defaultValue="a" aria-label="No graphic">
+      <SelectionCard value="a" label="Automatic" />
+    </SelectionCardRadioGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const card = within(canvasElement).getByRole('radio', { name: 'Automatic' });
+    const badge = card.querySelector('svg')!.parentElement!.getBoundingClientRect();
+    const label = card.querySelector('[id$="-label"]')!.getBoundingClientRect();
+    await expect(label.top).toBeGreaterThanOrEqual(badge.bottom);
+  },
+};
