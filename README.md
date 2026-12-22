@@ -86,10 +86,22 @@ up in this install **only after someone publishes a package version**.
 
 ### Prototyping with AI agents
 
-[`cake-admin/ai-lab`](https://github.com/cake-admin/ai-lab) is a Lenovo-internal
-workspace (Cursor / Claude Code skills plus hello pc). Clone it and ask for a
-prototype; it installs hello pc for you. Access is restricted — ask the hello pc
-team.
+You can build a prototype with Claude from the public starter, which carries its own
+agent instructions:
+
+1. On GitHub, create a repo with a README for your prototype.
+2. Open it in [Claude Code](https://claude.ai/code) and ask:
+
+   > Copy the `starter/` folder from the public `cake-admin/hellopc` repo into this
+   > repo, then follow its AGENTS.md.
+
+3. Describe the screen you want.
+
+Something in hello pc broken or missing?
+[Open an issue](https://github.com/cake-admin/hellopc/issues).
+
+`cake-admin/ai-lab` is a private workspace for the hello pc design systems team, with
+extra skills and standards. You don't need it to build with hello pc.
 
 ---
 
@@ -101,7 +113,6 @@ project pins one exact version:
 | Your project | What to run |
 |---|---|
 | Started from the starter | `npm run hellopc:update` |
-| A prototype inside ai-lab | `node scripts/install-cake.mjs prototypes/<name>` |
 | Your own app | `npm install` with the newer release's `.tgz` URL |
 
 `npm outdated` will not notice a new hello pc — this package is not installed from
