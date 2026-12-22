@@ -218,6 +218,31 @@ const LegacyHeading = styled.h2`
 /** Posts at or after the AI guidelines announcement (and the 1.0.0 release). */
 const CURRENT_POSTS = [
   {
+    id: 'hellopc-1-5-0',
+    title: 'hello pc 1.5.0',
+    date: 'December 22, 2026',
+    release: 'minor',
+    body: [
+      'hello pc 1.5.0 adds Selection Card and a round of fixes for dark mode, contrast themes, and text contrast. The React package @cake-admin/cakeand 4.6.0 is now available.',
+      'Nothing was removed, so existing projects can update in place. Storybook is already updated; install 4.6.0 to get everything in your project.',
+    ],
+    changes: [
+      'New Selection Card: radio and checkbox cards in tile, compact, and row layouts',
+      'Cards show a border in dark mode',
+      'Contrast themes: drop shadows are removed',
+      'Buttons on tooltips and other inverse surfaces keep readable labels on hover, press, and focus',
+      'Helper text and the Notification "New" label use higher-contrast status text colors',
+    ],
+    links: [
+      { label: 'Browse components', to: '/components' },
+      { label: 'Open Storybook', href: STORYBOOK_PATH },
+      {
+        label: 'Get package 4.6.0',
+        href: 'https://github.com/cake-admin/cakev2/releases/tag/v4.6.0',
+      },
+    ],
+  },
+  {
     id: 'hellopc-1-4-0',
     title: 'hello pc 1.4.0',
     date: 'December 14, 2026',

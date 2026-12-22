@@ -591,7 +591,7 @@ const HomePage = () => (
               <p className="meta">
                 See what&apos;s new with <BrandName />
               </p>
-              <p className="title">{withBrand('hello pc 1.4.0 adds Coach Mark and all four Windows contrast themes')}</p>
+              <p className="title">{withBrand('hello pc 1.5.0 adds Selection Card and improves dark mode and contrast themes')}</p>
             </ToastCopy>
             <ToastActions>
               <Button size="sm" intent="secondary" variant="ghost" onClick={goChangelog}>
