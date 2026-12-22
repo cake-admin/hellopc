@@ -87,6 +87,11 @@ const layoutStyles: Record<SelectionCardLayout, ReturnType<typeof css>> = {
     &[data-no-control] {
       --card-pad-block-start: var(--spacing-200);
     }
+
+    /* With no graphic the label is at the top, so it has to clear the badge. */
+    &[data-no-control][data-no-graphic] {
+      --card-pad-block-start: var(--spacing-600);
+    }
   `,
   row: css`
     flex-direction: row;
@@ -496,6 +501,7 @@ export const SelectionCard = React.forwardRef<HTMLButtonElement, SelectionCardPr
       'aria-describedby': description ? descriptionId : undefined,
       'data-indicator-host': '',
       'data-no-control': showControl ? undefined : '',
+      'data-no-graphic': graphic ? undefined : '',
     };
 
     return type === 'radio' ? (
