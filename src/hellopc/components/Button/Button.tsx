@@ -231,7 +231,7 @@ const inverseStyles = (intent: ButtonIntent, variant: ButtonVariant) => {
     `;
   }
   if (intent === 'secondary' && variant === 'ghost') {
-    const onTint = v('on-tint-inverse-surface-container');
+    const onTint = v('on-tint-inverse-primary');
     return css`
       ${ladder({
         bg: 'transparent',

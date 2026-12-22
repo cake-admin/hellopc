@@ -2206,22 +2206,18 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.12549019607843137,
-            0.12549019607843137,
-            0.12549019607843137
+            0,
+            0,
+            0
           ],
-          "alpha": 1,
-          "hex": "#202020"
+          "alpha": 0,
+          "hex": "#000000"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:2339:23984",
           "com.figma.scopes": [
             "EFFECT_COLOR"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "SystemColorWindowColor",
-            "targetVariableSetName": "win hct system"
-          }
+          ]
         }
       },
       "dropShadowHeavy": {
@@ -2229,22 +2225,18 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.12549019607843137,
-            0.12549019607843137,
-            0.12549019607843137
+            0,
+            0,
+            0
           ],
-          "alpha": 1,
-          "hex": "#202020"
+          "alpha": 0,
+          "hex": "#000000"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:2339:23982",
           "com.figma.scopes": [
             "EFFECT_COLOR"
-          ],
-          "com.figma.aliasData": {
-            "targetVariableName": "SystemColorWindowColor",
-            "targetVariableSetName": "win hct system"
-          }
+          ]
         }
       }
     },

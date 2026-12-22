@@ -217,6 +217,13 @@ const buildWinHctMap = () => {
     out[gKey] = {};
     for (const leaf of leafPaths(winHct[group])) {
       const system = winHctSystemOf(group, leaf);
+      /* A literal, fully transparent value means "draw nothing" in every
+         contrast theme (the drop shadows), so it needs no system color. */
+      const token = tokenAt(winHct, group, leaf);
+      if (!system && !token?.$extensions?.['com.figma.aliasData'] && token?.$value?.alpha === 0) {
+        out[gKey][camel(leaf)] = 'transparent';
+        continue;
+      }
       if (!system && WIN_HCT_FIXED_GROUPS.has(group)) {
         const hex = tokenAt(winHct, group, leaf)?.$value?.hex;
         if (!hex) throw new Error(`[build:hellopc-tokens] win hct: color/${group}/${leaf} has no value.`);

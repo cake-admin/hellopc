@@ -204,6 +204,24 @@ const IndicatorRoot = styled.span`
   pointer-events: none;
 
   ${stateStyles}
+
+  /* The host element (the real control) sets data-indicator-host to pass its
+     own hover and focus through, so the drawn box never lags behind it. */
+  [data-indicator-host]:hover:not([data-disabled]) &[data-state='unchecked'] ${Box} {
+    background: var(--color-primary-overlay);
+  }
+  [data-indicator-host]:hover:not([data-disabled]) &[data-state='checked'] ${Box},
+  [data-indicator-host]:hover:not([data-disabled]) &[data-state='indeterminate'] ${Box} {
+    background: var(--color-primary-fill-hover);
+    border-color: var(--color-primary-fill-hover);
+  }
+  [data-indicator-host]:focus-visible &::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border: var(--border-width-150) solid var(--color-primary-fill);
+    border-radius: var(--radius-100);
+  }
 `;
 
 export interface CheckboxIndicatorProps {

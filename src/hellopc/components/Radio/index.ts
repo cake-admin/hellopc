@@ -1,2 +1,2 @@
-export { RadioGroup, Radio } from './Radio';
-export type { RadioGroupProps, RadioProps } from './Radio';
+export { RadioGroup, Radio, RadioIndicator } from './Radio';
+export type { RadioGroupProps, RadioProps, RadioIndicatorProps } from './Radio';

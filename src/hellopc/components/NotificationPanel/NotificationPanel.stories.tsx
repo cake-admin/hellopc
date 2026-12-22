@@ -101,7 +101,7 @@ controls.
 | --- | --- |
 | panel surface | \`--color-surface-container-blur\` + 45px backdrop blur, \`--radius-400\` (24px) |
 | panel elevation | \`--elevation-3\` (Figma \`elevation/3\`) |
-| panel edge (forced-colors) | \`--border-width-100\` \`--color-stroke-border-container\` (transparent in light/dark) |
+| panel edge | \`--border-width-100\` \`--color-stroke-border-container\` (transparent in light, gray in dark, WindowText in win hct) |
 | header title | \`--type-size-subject\` (16px), \`--font-weight-medium\`, \`--color-content-primary\` |
 | list container | \`--radius-400\` (24px), \`--border-width-100\` \`--color-stroke-border-low\` border + item dividers |
 | footer alert | \`--color-primary-overlay\` fill, rounded bottom \`--radius-400\`; message \`--color-content-primary\` |

@@ -32,8 +32,7 @@ const Panel = styled.section`
   background: var(--color-surface-container-blur);
   backdrop-filter: blur(45px);
   -webkit-backdrop-filter: blur(45px);
-  /* Figma "win.htc.border": transparent in light/dark, repainted by
-     forced-colors so the blurred surface keeps an edge. */
+  /* Transparent in light, a gray edge in dark, WindowText in win hct. */
   border: var(--border-width-100) solid var(--color-stroke-border-container);
   /* pop-out elevation (Figma elevation/3, same as Toast pop-out). */
   box-shadow: var(--elevation-3);
