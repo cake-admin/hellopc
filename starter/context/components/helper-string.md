@@ -32,7 +32,7 @@ Also accepts all `React.HTMLAttributes<HTMLDivElement>` props.
 
 ## Design tokens used
 
-`--color-content-secondary`, `--color-info-fill`, `--color-success-fill`, `--color-warning-fill`, `--color-error-fill`, `--color-content-disabled`, `--type-size-helper`, `--spacing-100`
+`--color-content-secondary`, `--color-content-info`, `--color-info-fill`, `--color-content-success`, `--color-success-fill`, `--color-content-warning`, `--color-warning-fill`, `--color-content-error-text`, `--color-error-fill`, `--color-content-disabled`, `--type-size-helper`, `--spacing-100`
 
 ## Accessibility
 

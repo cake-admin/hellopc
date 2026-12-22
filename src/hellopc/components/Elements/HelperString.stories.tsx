@@ -40,17 +40,18 @@ wires this automatically.
 
 ## Design tokens used
 
-| Tone | Text + icon |
-| --- | --- |
-| greyscale | \`--color-content-secondary\` |
-| info | \`--color-info-fill\` |
-| success | \`--color-success-fill\` |
-| warning | \`--color-warning-fill\` |
-| error | \`--color-error-fill\` |
-| disabled | \`--color-content-disabled\` |
+| Tone | Text | Icon |
+| --- | --- | --- |
+| greyscale | \`--color-content-secondary\` | \`--color-content-secondary\` |
+| info | \`--color-content-info\` | \`--color-info-fill\` |
+| success | \`--color-content-success\` | \`--color-success-fill\` |
+| warning | \`--color-content-warning\` | \`--color-warning-fill\` |
+| error | \`--color-content-error-text\` | \`--color-error-fill\` |
+| disabled | \`--color-content-disabled\` | \`--color-content-disabled\` |
 
-Text is \`--type-size-helper\` regular; icon is 16px and inherits the tone via
-\`currentColor\`; icon↔text and text↔counter gaps are \`--spacing-100\`. The
+Text is \`--type-size-helper\` regular and uses the status **text** tokens
+(4.5:1 on surfaces); the 16px icon keeps the status **fill** via
+\`currentColor\`, matching Figma 1.4.0; icon↔text and text↔counter gaps are \`--spacing-100\`. The
 counter uses the same tone color and the hello pc type (the Figma layer still
 carried a legacy non-hello pc counter style — corrected here, flagged to design).
 
