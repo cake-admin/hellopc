@@ -40,7 +40,7 @@ export const Table = ({ head, children }) => (
 
 export const LEVELS = [
   { n: 0, name: 'Resting', key: '0 1px 2px', ambient: '0 0 4px', use: 'Cards and notifications at rest; small in-place lifts', users: 'Content Switcher, Notification, Card, Data Row' },
-  { n: 1, name: 'Raised', key: '0 1px 4px', ambient: '0 1px 8px', use: 'A surface that has been picked up — dragged, expanded', users: '—' },
+  { n: 1, name: 'Raised', key: '0 1px 4px', ambient: '0 1px 8px', use: 'A surface that has been picked up — hovered, dragged, expanded', users: 'Selection Card (hover)' },
   { n: 2, name: 'Floating', key: '0 2px 8px', ambient: '0 2px 16px', use: 'Transients anchored to a trigger — tooltips, small popovers', users: 'Simple Tooltip' },
   { n: 3, name: 'Overlay', key: '0 4px 12px', ambient: '0 3px 24px', use: 'Detached surfaces — menus, toasts, panels', users: 'Toast, Notification Panel, Dropdown, Number Dropdown, Menu, Password Menu' },
   { n: 4, name: 'Prominent', key: '0 6px 18px', ambient: '0 4px 36px', use: 'Large detached surfaces — drawers, sheets', users: '—' },
@@ -128,8 +128,9 @@ box-shadow: ${(p) => p.theme.elevation[2]};
   ))}
 </Table>
 
-Elevation is decorative: in Win HCT both layers collapse to opaque `#202020`,
-and it conveys nothing to a screen reader.
+Elevation is decorative: in Win HCT both shadow colors are transparent, so no
+level draws a shadow and surfaces keep their edge with a `--color-stroke-*`
+border instead. It conveys nothing to a screen reader.
 
 ## Legacy tokens
 
@@ -158,5 +159,5 @@ approximation of one.
 - **Rich Tooltip sits at level 5**, the same depth as Modal. Its inline shadow
   matches exactly, so the token changes nothing — but level 2 (where Simple
   Tooltip sits) or 3 would be the conventional choice.
-- **Nothing uses level 1 or 4.** Gaps in the component set, not dead tokens —
-  level 4 waits on a drawer or sheet.
+- **Nothing uses level 4.** A gap in the component set, not a dead token — it
+  waits on a drawer or sheet.

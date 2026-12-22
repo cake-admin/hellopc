@@ -689,7 +689,7 @@
   --color-secondary-overlay-hover: #393a3d;
   --color-secondary-overlay: #2f3033;
   --color-stroke-border-container-os: rgba(0, 0, 0, 0.05);
-  --color-stroke-border-container: #322f30;
+  --color-stroke-border-container: #464646;
   --color-stroke-border-hidden: rgba(94, 94, 94, 0);
   --color-stroke-border-high: #777777;
   --color-stroke-border-low: #322f30;
@@ -923,8 +923,8 @@
   --color-disabled-fill-hidden: var(--win-hct-window);
   --color-disabled-fill-inverse: var(--win-hct-window);
   --color-disabled-fill: var(--win-hct-gray-text);
-  --color-elevation-drop-shadow-heavy: var(--win-hct-window);
-  --color-elevation-drop-shadow-light: var(--win-hct-window);
+  --color-elevation-drop-shadow-heavy: transparent;
+  --color-elevation-drop-shadow-light: transparent;
   --color-error-fill-hover: var(--win-hct-highlight);
   --color-error-fill-press: var(--win-hct-highlight);
   --color-error-fill: var(--win-hct-highlight);

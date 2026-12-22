@@ -15,8 +15,19 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from 'lucide-react';
 
 export type HelperTone = 'greyscale' | 'info' | 'success' | 'warning' | 'error' | 'disabled';
 
-/** tone → text/icon color token (Figma "type" variants, 1:1). */
+/** tone → text color token (Figma "type" variants, 1:1). Status tones use the
+ *  content/* text tokens, which meet 4.5:1 on surfaces (the *-fill tokens don't). */
 const TONE_COLOR: Record<HelperTone, string> = {
+  greyscale: 'var(--color-content-secondary)',
+  info: 'var(--color-content-info)',
+  success: 'var(--color-content-success)',
+  warning: 'var(--color-content-warning)',
+  error: 'var(--color-content-error-text)',
+  disabled: 'var(--color-content-disabled)',
+};
+
+/** tone → icon color token. Icons keep the status fills (3:1 non-text). */
+const TONE_ICON_COLOR: Record<HelperTone, string> = {
   greyscale: 'var(--color-content-secondary)',
   info: 'var(--color-info-fill)',
   success: 'var(--color-success-fill)',
@@ -53,9 +64,10 @@ const TextGroup = styled.span`
   min-width: 0;
 `;
 
-/** 16px tone icon — inherits the tone color via currentColor. */
-const IconSlot = styled.span`
+/** 16px tone icon — the status fill color, applied via currentColor. */
+const IconSlot = styled.span<{ $tone: HelperTone }>`
   display: inline-flex;
+  color: ${(p) => TONE_ICON_COLOR[p.$tone]};
   flex-shrink: 0;
   width: 16px;
   height: 16px;
@@ -102,7 +114,7 @@ export const HelperString = React.forwardRef<HTMLDivElement, HelperStringProps>(
         {children != null ? (
           <TextGroup>
             {showIcon ? (
-              <IconSlot aria-hidden>
+              <IconSlot aria-hidden $tone={tone}>
                 <IconGlyph />
               </IconSlot>
             ) : null}

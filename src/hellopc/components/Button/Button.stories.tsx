@@ -65,7 +65,7 @@ Custom-property names mirror the Figma variables (\`color/primary/primaryHover\`
 | tonal · destructive | \`--color-button-destructive-tonal-fill\` + 1px \`--color-button-destructive-tonal-border\` | \`--color-button-on-destructive-tonal-fill\` (hover/press \`--color-on-tint-error-text\`) | \`…-overlay-hover\` / \`…-overlay-press\` |
 | ghost · destructive | transparent | \`--color-button-destructive-text\` (hover/press \`--color-on-tint-error-text\`) | \`--color-error-overlay-hover\` / \`-overlay-press\` (focus \`-overlay\`) |
 | inverse · fill · primary | \`--color-inverse-button-primary-fill\` + \`--color-inverse-button-primary-border\` | \`--color-inverse-button-on-primary-fill\` (hover/press/focus \`--color-inverse-content-on-primary\`) | \`--color-inverse-primary-fill-hover\` / \`-press\` |
-| inverse · ghost · secondary | transparent | \`--color-inverse-content-primary\` (underlined; hover/press \`--color-on-tint-inverse-surface-container\`) | \`--color-inverse-secondary-overlay\` / \`-overlay-hover\` |
+| inverse · ghost · secondary | transparent | \`--color-inverse-content-primary\` (underlined; hover/press/focus \`--color-on-tint-inverse-primary\`) | \`--color-inverse-secondary-overlay\` / \`-overlay-hover\` |
 | disabled · fill / tonal | \`--color-disabled-fill\` | \`--color-disabled-fill-inverse\` | — |
 | disabled · outline / ghost | transparent (outline ring \`--color-content-disabled\`) | \`--color-content-disabled\` | — |
 | disabled · inverse | \`--color-inverse-disabled-fill\` (fill) | \`--color-inverse-disabled-fill-inverse\` | — |

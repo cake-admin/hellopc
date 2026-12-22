@@ -1538,12 +1538,12 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.19607843458652496,
-            0.18431372940540314,
-            0.1882352977991104
+            0.27450981736183167,
+            0.27450981736183167,
+            0.27450981736183167
           ],
           "alpha": 1,
-          "hex": "#322F30"
+          "hex": "#464646"
         },
         "$extensions": {
           "com.figma.variableId": "VariableID:3848:18202",
@@ -1551,8 +1551,8 @@
             "STROKE_COLOR"
           ],
           "com.figma.aliasData": {
-            "targetVariableName": "color/stroke/borderLow",
-            "targetVariableSetName": "hellopc"
+            "targetVariableName": "pure neutral/30",
+            "targetVariableSetName": "hellopc hero"
           }
         }
       },

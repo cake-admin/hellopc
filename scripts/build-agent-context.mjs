@@ -80,7 +80,7 @@ const CATEGORIES = {
   Breadcrumb: 'Navigation', Link: 'Navigation', ContentSwitcher: 'Navigation', Accordion: 'Navigation',
   Menu: 'Navigation', Stepper: 'Navigation',
   TextInput: 'Forms', PasswordInput: 'Forms', NumberInput: 'Forms', PinInput: 'Forms',
-  DateInput: 'Forms', TimeInput: 'Forms', Checkbox: 'Forms', Radio: 'Forms',
+  DateInput: 'Forms', TimeInput: 'Forms', Checkbox: 'Forms', Radio: 'Forms', SelectionCard: 'Forms',
   Switch: 'Forms', Slider: 'Forms', Dropdown: 'Forms', NumberDropdown: 'Forms',
   FileUpload: 'Forms', Rating: 'Forms', Textarea: 'Forms',
   AI: 'AI',

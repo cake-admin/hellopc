@@ -206,3 +206,81 @@ export const Radio = React.forwardRef<HTMLButtonElement, RadioProps>(
 );
 
 Radio.displayName = 'Radio';
+
+/** The static dot for `RadioIndicator` (no Radix context). */
+const StaticDot = styled.span`
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-1000);
+  background: var(--color-primary-fill);
+  transition: background 120ms ease;
+`;
+
+const IndicatorRoot = styled.span`
+  position: relative;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: var(--radius-1000);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+
+  &[data-state='checked'] ${Glyph} {
+    border-color: var(--color-primary-fill);
+  }
+  &[data-disabled] ${Glyph} {
+    border-color: var(--color-disabled-fill);
+    background: var(--color-disabled-fill-inverse);
+  }
+  &[data-disabled] ${StaticDot} {
+    background: var(--color-disabled-fill);
+  }
+
+  /* The host element (the real control) sets data-indicator-host to pass its
+     own hover and focus through, so the drawn radio never lags behind it. */
+  [data-indicator-host]:hover:not([data-disabled]) & {
+    background: var(--color-surface-primary-tint);
+  }
+  [data-indicator-host]:hover:not([data-disabled]) &[data-state='checked'] ${Glyph} {
+    border-color: var(--color-primary-fill-hover);
+  }
+  [data-indicator-host]:hover:not([data-disabled]) &[data-state='checked'] ${StaticDot} {
+    background: var(--color-primary-fill-hover);
+  }
+  [data-indicator-host]:focus-visible &::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: var(--border-width-200) solid var(--color-primary-fill);
+    border-radius: var(--radius-1000);
+  }
+`;
+
+export interface RadioIndicatorProps {
+  /** Draw the selected dot. */
+  checked: boolean;
+  /** Draw the disabled treatment. @default false */
+  disabled?: boolean;
+}
+
+/**
+ * The Radio's visual only — a non-interactive, `aria-hidden` `<span>` with the
+ * same ring, dot and state colors as **Radio**. Use it where another element
+ * *is* the radio (e.g. a **SelectionCard**), so there is exactly one interactive
+ * target. Never use it as a stand-alone control.
+ */
+export const RadioIndicator = ({ checked, disabled = false }: RadioIndicatorProps) => (
+  <IndicatorRoot
+    aria-hidden
+    data-state={checked ? 'checked' : 'unchecked'}
+    data-disabled={disabled ? '' : undefined}
+  >
+    <Glyph>{checked ? <StaticDot /> : null}</Glyph>
+  </IndicatorRoot>
+);
+
+RadioIndicator.displayName = 'RadioIndicator';

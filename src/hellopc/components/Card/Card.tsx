@@ -13,7 +13,8 @@ const ELEVATION: Record<CardElevation, string> = {
  * hello pc Card — an elevated surface that frames a slot of content (Figma
  * `&Card`, node 182:11794). It is a container and nothing more: a rounded
  * `--radius-400` (24px) `--color-surface-container` surface that lifts off the
- * page with a token drop shadow and clips its content to the rounded corners.
+ * page with a token drop shadow, edges it with `--color-stroke-border-container`,
+ * and clips its content to the rounded corners.
  * What goes inside is yours — plain content, or the card templates that slot in.
  *
  * Being presentational, Card wraps no Radix primitive (there is none for a
@@ -27,6 +28,7 @@ const ELEVATION: Record<CardElevation, string> = {
  */
 
 const Root = styled.div<{ $elevation: CardElevation }>`
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -38,13 +40,18 @@ const Root = styled.div<{ $elevation: CardElevation }>`
   box-shadow: ${(p) => ELEVATION[p.$elevation]};
 
   /*
-   * Windows HCT collapses elevation + container surfaces onto the canvas, so
-   * cards lose their edge. Match Dropdown: a real stroke token border.
+   * Edge stroke (Figma: 1px inside stroke): transparent in light, a gray edge in
+   * dark where the shadow barely shows, WindowText in win hct where shadows are
+   * transparent. An overlay rather than a border, so it takes no layout space
+   * and flush media still reaches the corners underneath it.
    */
-  :root[data-theme='win hct'] &,
-  [data-theme='win hct'] & {
-    border: var(--border-width-100) solid var(--color-stroke-border);
-    box-shadow: none;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: var(--border-width-100) solid var(--color-stroke-border-container);
+    border-radius: inherit;
+    pointer-events: none;
   }
 `;
 

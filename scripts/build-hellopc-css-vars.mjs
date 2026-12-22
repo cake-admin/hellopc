@@ -55,6 +55,8 @@ const winHctSystem = (group, name) => {
   if (!system) throw new Error(`[cake-vars] win hct: no system color for color/${group}/${name} — rebuild tokens.json.`);
   // Brand-fixed tokens (e.g. fileType/*) carry a literal hex instead.
   if (system.startsWith('#')) return system;
+  // Transparent in every contrast theme (e.g. elevation/dropShadow*).
+  if (system === 'transparent') return system;
   return `var(--win-hct-${kebab(system)})`;
 };
 

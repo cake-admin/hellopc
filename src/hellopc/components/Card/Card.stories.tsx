@@ -100,7 +100,8 @@ import { Card } from '@/hellopc/components/Card';
 | --- | --- |
 | surface | \`--color-surface-container\` |
 | corner radius | \`--radius-400\` (24px) |
-| elevation · low, high | \`--elevation-0\` (Figma \`elevation/0\`, resting) |
+| edge | \`--border-width-100\` \`--color-stroke-border-container\`, drawn inside (transparent in light, gray in dark, WindowText in win hct) |
+| elevation · low, high | \`--elevation-0\` (Figma \`elevation/0\`, resting; no shadow in win hct) |
 | clipping | \`overflow: hidden\` (media bleeds to the rounded corners) |
 | slot padding | none — content owns its insets |
 
