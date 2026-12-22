@@ -1,10 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
-import { AudioLines, ExternalLink, Github, Package } from 'lucide-react';
+import { AudioLines, ExternalLink, Package } from 'lucide-react';
 import { Card } from '../hellopc/components/Card';
 import { Button } from '../hellopc/components/Button';
-import { Badge } from '../hellopc/components/Badge';
 import { STORYBOOK_PATH } from '../data/nav';
 import { pageGutterX } from '../styles/pageChrome';
 import { StickyWallpaper } from './HomePage';
@@ -135,8 +134,6 @@ const MEDIA_GRADIENTS = {
     'linear-gradient(12.3deg, #840075 0%, #fb565c 100%)',
   dataviz:
     'linear-gradient(12.3deg, #541cb8 0%, #e758cc 100%)',
-  'ai-labs':
-    'linear-gradient(12.3deg, #91061c 0%, #fb911c 100%)',
   devkit:
     'linear-gradient(12.3deg, #004e5e 0%, #3b92f9 100%)',
   sound:
@@ -261,15 +258,6 @@ const CardBody = styled.p`
   color: var(--color-content-secondary);
 `;
 
-const AccessNote = styled.p`
-  margin: 0;
-  font-size: var(--type-size-caption);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: 0.2px;
-  line-height: 1.35;
-  color: var(--color-content-secondary);
-`;
-
 const RESOURCES = [
   {
     id: 'figma',
@@ -315,19 +303,6 @@ const RESOURCES = [
     iconKind: 'chart',
   },
   {
-    id: 'ai-labs',
-    title: 'hello pc AI Labs',
-    subtitle: 'Prototype with hello pc AI workflows.',
-    body:
-      'Access our AI-powered starter project with hello pc design skills, Storybook context, and custom rules for faster prototyping and higher-quality output.',
-    accessNote:
-      'Available to Lenovo employees. Contact the hello pc team to request access.',
-    action: 'View on GitHub',
-    href: 'https://github.com/cake-admin/ai-lab',
-    iconKind: 'github',
-    restricted: true,
-  },
-  {
     id: 'sound',
     title: 'hello pc Sound',
     subtitle: 'A library of sound and audio design.',
@@ -371,11 +346,7 @@ const ResourceCard = ({ resource }) => {
   return (
     <StretchCard elevation="low">
       <MediaBand $gradient={MEDIA_GRADIENTS[resource.id]}>
-        {resource.iconKind === 'github' ? (
-          <GithubTile aria-hidden>
-            <Github />
-          </GithubTile>
-        ) : resource.iconKind === 'package' ? (
+        {resource.iconKind === 'package' ? (
           <GithubTile aria-hidden>
             <Package />
           </GithubTile>
@@ -396,18 +367,10 @@ const ResourceCard = ({ resource }) => {
       <Body>
         <TextBlock>
           <TitleStack>
-            {resource.restricted ? (
-              <Badge color="red" tone="solid" dot={false}>
-                Restricted access
-              </Badge>
-            ) : null}
             <CardTitle>{withBrand(resource.title)}</CardTitle>
           </TitleStack>
           <CardSubtitle>{withBrand(resource.subtitle)}</CardSubtitle>
           <CardBody>{withBrand(resource.body)}</CardBody>
-          {resource.accessNote ? (
-            <AccessNote>{withBrand(resource.accessNote)}</AccessNote>
-          ) : null}
         </TextBlock>
         <CardActions>
           <Button
